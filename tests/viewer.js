@@ -32,6 +32,12 @@ try {
   await page.click('#explode')
   assert.equal(await page.locator('#explode').textContent(),'Mate joints')
   await capture('cart_exploded')
+  await page.click('[data-mode=cyclone]')
+  assert.equal(await page.locator('#explode').textContent(),'Assemble sections')
+  await capture('cyclone_sections')
+  await page.click('#explode')
+  assert.equal(await page.locator('#explode').textContent(),'Separate sections')
+  await capture('cyclone_assembled')
   await page.click('[data-mode=service]')
   await capture('cart_service')
   await page.click('[data-mode=full]')
@@ -46,11 +52,12 @@ try {
   await page.click('#parts')
   const files=await page.locator('#panel a[download]').evaluateAll(items=>items.map(el=>el.href))
   const archive=unzipSync(await (await page.request.get(new URL('/model/leafire-cart.zip',base).href)).body())
-  assert.equal(files.length,Object.keys(archive).filter(k=>k.endsWith('.stl')).length+1)
+  assert.equal(files.length,Object.keys(archive).filter(k=>/\.(stl|svg)$/.test(k)).length+1)
   for(const url of files) {
     const file=url.split('/').pop()
     const bytes=await (await page.request.get(url)).body()
-    assert.deepEqual(bytes,Buffer.from(archive[file.endsWith('stl')?`stl/${file}`:file]))
+    const dir=file.endsWith('stl')?'stl/':file.endsWith('svg')?'gaskets/':''
+    assert.deepEqual(bytes,Buffer.from(archive[dir+file]))
   }
   await page.click('#close')
   await page.setViewportSize({ width:390,height:844 })

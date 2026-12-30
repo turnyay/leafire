@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { STLLoader } from 'three/addons/loaders/STLLoader.js'
 import { createIcons, Leaf, Download, Layers, List, Scan, X, Pause, Play } from 'lucide'
 import { flow } from './flow.js'
-import { jetAngle, millX, railZ, Y } from '../cad/layout.js'
+import { jetAngle, millX, railZ, Y, cycloneX } from '../cad/layout.js'
 
 const $ = selector => document.querySelector(selector)
 const icons = () => createIcons({ icons:{ Leaf, Download, Layers, List, Scan, X, Pause, Play } })
@@ -72,11 +72,10 @@ const plane = (x,y,z,d) => new T.Plane(new T.Vector3(x,y,z),d)
 function showMode() {
   dirty=true
   grid.visible=layers.get('12 in grid')
-  shadow.visible=layers.get('wagon') && mode!=='jets'
+  shadow.visible=layers.get('wagon') && !['jets','cyclone'].includes(mode)
   for(const mesh of meshes) {
-    const {id,group,stage,section,spin,translucent,parent} = mesh.userData
+    const {id,group,stage,section,spin,translucent,course,quadrant,level} = mesh.userData
     const mat=mesh.material
-    const selected=parent || id
     mesh.visible=layers.get(group) && (mode!=='jets'||['blowers','barrel'].includes(group))
     mesh.position.set(0,0,0)
     if(spin) mesh.position.set(millX,Y,railZ)
@@ -84,7 +83,7 @@ function showMode() {
     mat.clipIntersection=false
     if(mode==='cut' && section!==undefined) {
       mat.clippingPlanes=[plane(0,1,0,-section-0.5)]
-      if(selected==='scroll') {
+      if(course==='scroll') {
         mat.clipIntersection=true
         mat.clippingPlanes.push(plane(-1,0,0,330))
       }
@@ -93,15 +92,27 @@ function showMode() {
       if(group==='barrel'||stage) mat.clippingPlanes=[plane(0,0,-1,railZ)]
       if(!stage && group==='blowers') mesh.visible=false
       if(exploded && stage) {
-        const offset=({union:35,collar:95,liner:145,band:190})[selected.split('-')[0]] ?? 255
+        const offset=({union:35,collar:95,liner:145,band:190})[id.split('-')[0]] ?? 255
         mesh.position.copy(backward).multiplyScalar(offset)
+      }
+    }
+    if(mode==='cyclone') {
+      mesh.visible=mesh.visible && group==='cyclone'
+      if(exploded && group==='cyclone') {
+        mesh.position.z=(level-2)*98
+        if(quadrant) {
+          mesh.position.x=quadrant[0]*104
+          mesh.position.y=quadrant[1]*104
+        }
+        if(id.startsWith('seal-')) mesh.position.z+=46
+        if(id.startsWith('fasteners-')) mesh.position.z+=19
       }
     }
     if(mode==='service') {
       if(/^(battery|release)-/.test(id)) mesh.position.copy(backward).multiplyScalar(180)
-      if(['filter','cyclone'].includes(group)||['plate-bolts','disk','lid'].includes(id)) mesh.position.z=375
+      if(['filter','cyclone'].includes(group)||['plate-bolts','plate-seal','disk','lid'].includes(id)) mesh.position.z=375
       if(id==='brute') mat.clippingPlanes=[plane(0,1,0,0)]
-      if(id==='disconnect'||id==='strap231') mesh.position.y=-155
+      if(id.startsWith('disconnect')) mesh.position.y=-175
     }
     mat.opacity=translucent ? (mode==='cut' ? 0.24 : 0.55) : 1
     mat.transparent=mat.opacity<1
@@ -109,8 +120,9 @@ function showMode() {
     mat.needsUpdate=true
   }
   for(const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',b.dataset.mode===mode)
-  $('#explode').hidden=mode!=='jets'
-  $('#explode').textContent=exploded ? 'Mate joints' : 'Explode joints'
+  $('#explode').hidden=!['jets','cyclone'].includes(mode)
+  $('#explode').textContent=mode==='cyclone' ? (exploded ? 'Assemble sections' : 'Separate sections') :
+    (exploded ? 'Mate joints' : 'Explode joints')
 }
 function home() {
   dirty=true
@@ -118,12 +130,14 @@ function home() {
   renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
   const mobile=innerWidth<960
   const joints=mode==='jets'
+  const cyclone=mode==='cyclone'
   const service=mode==='service'
-  controls.target.set(...(joints ? [-470,exploded ? 225 : 84,390] : [-105,-120,(service ? 668 : 486)+(mobile?85:0)]))
-  const direction=joints ? [0.13,-0.47,1] : [0.26,-1,0.5]
-  const d=joints ? (exploded?2300:1630) : service ? 5730 : 4920
+  controls.target.set(...(joints ? [-510,exploded ? 225 : 84,390] : [-105,-120,(service ? 700 : 505)+(mobile?85:0)]))
+  if(cyclone) controls.target.set(cycloneX,0,exploded ? 945 : 930)
+  const direction=joints ? [0.13,-0.47,1] : cyclone ? [-0.55,-1,0.42] : [0.26,-1,0.5]
+  const d=joints ? (exploded?2300:1630) : cyclone ? (exploded ? 3540 : 2460) : service ? 5730 : 4920
   camera.position.copy(controls.target).addScaledVector(new T.Vector3(...direction).normalize(),
-    Math.max(d*(mobile?1.23:1), (joints?1300:4580)/camera.aspect))
+    Math.max(d*(mobile?1.23:1), (joints?1300:cyclone?1800:4580)/camera.aspect))
   camera.updateProjectionMatrix()
   controls.update()
 }
@@ -136,7 +150,7 @@ $('#home').onclick = () => {
 }
 for(const button of document.querySelectorAll('[data-mode]')) button.onclick=()=>{
   mode=button.dataset.mode
-  exploded=false
+  exploded=mode==='cyclone'
   showMode()
   home()
 }
@@ -191,16 +205,17 @@ $('#layers').onclick=()=>{
 }
 $('#parts').onclick=()=>{
   openPanel('Parts · mm')
-  panel.innerHTML='<a href="/model/bom.csv" download>Download numbered BOM ↗</a><p>Estimated envelopes, not fit tolerances. Select a part to frame it. STL links are prototype prints.</p>'
+  panel.innerHTML='<a href="/model/bom.csv" download>Download numbered BOM ↗</a><p>Estimated envelopes in mm. Select a part to frame it. STL = prototype print · SVG = full-scale seal pattern.</p>'
   for(const p of manifest) {
     const row=document.createElement('div')
     row.className='row'
     row.innerHTML=`<button><small>${p.number}</small><span>${p.name}<sub>${p.size.join(' × ')}</sub></span></button>`+
-      (p.fabricate ? `<a href="/model/${p.file}" download>STL</a>` : '')
+      (p.fabricate ? `<a href="/model/${p.file}" download>STL</a>` :
+        p.pattern ? `<a href="/model/${p.pattern}" download>SVG</a>` : '')
     const mesh=meshes.find(m=>m.userData.id===p.id)
     row.querySelector('button').disabled=!mesh
     row.querySelector('button').onclick=()=>{
-      if(mode==='jets' && !['barrel','blowers'].includes(p.group)) mode='full'
+      if(mode==='cut' || (mode==='jets' && !['barrel','blowers'].includes(p.group))) mode='full'
       layers.set(p.group,true)
       showMode()
       if(!mesh.visible) { mode='full'; showMode() }
@@ -226,13 +241,16 @@ function play(value) {
 $('#play').onclick=()=>play(!playing)
 seek.oninput=()=>{elapsed=Number(seek.value);play(false)}
 function caption() {
-  if(mode==='jets') return 'Separate sockets feed two swept ports. Only the 4 in barrel connects the stages.'
+  if(mode==='jets') return 'Two independent sockets turn through R75 sweeps to enter the common barrel at 24°.'
+  if(mode==='cyclone') return exploded ?
+    '15 prints · teal seals · locating pins and M5 bolts. The largest footprint is 204 × 204 mm.' :
+    'Three courses seat on keyed rings. A gasket and two pins align each vertical seam.'
   if(mode==='service') return 'Isolate power · slide packs back 180 mm · release the union before lifting the lid.'
   if(elapsed<3) return '01   /   Twin jets enter separate ports, both aimed downstream.'
   if(elapsed<6) return '02   /   Induced draft draws air up the wand. Suction is unverified.'
-  if(elapsed<10) return '03   /   Leaves bypass both fans and pass through the flail chamber.'
+  if(elapsed<10) return '03   /   Leaves bypass both fans. A 4 in riser carries them from the chamber to the cyclone.'
   if(elapsed<13) return '04   /   Tangential entry sends solids down the cyclone into the white bin.'
-  return '05   /   Air rises through the finder, crosses the panel and exits above.'
+  return '05   /   Air rises through the finder and exits through the enlarged 20 × 20 in panel.'
 }
 showMode()
 home()

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { hosePoints, Y, Z, railZ, jets, jetPoint, arcPoint, jetAngle, injection, cycloneX as X } from '../cad/layout.js'
+import { hosePoints, Y, Z, railZ, jets, jetPoint, arcPoint, jetAngle, injection, cycloneX as X,
+  bendR, riserX, inletX, barrelStations, turnStart, mountShift } from '../cad/layout.js'
 
 const curve = points => {
   const path = new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)))
@@ -9,11 +10,11 @@ const curve = points => {
 }
 const steps = (count, point) => Array.from({length:count},(_,j) => point((j+1)/count))
 const intake = [[-1240,-510,-450],[-1240,-510,-300],[-1240,-510,400],...hosePoints,
-  [-604,Y,railZ],[-455,Y,railZ],[-291,Y,railZ],[-175,Y,railZ],[-59,Y,railZ],[35,Y,railZ],[55,Y,railZ],
-  ...steps(10,t => [55+75*Math.sin(t*Math.PI/2), Y, railZ+75*(1-Math.cos(t*Math.PI/2))]),
-  [130,Y,495],[130,Y,1125],[130,Y,1155],
-  ...steps(10,t => [225-95*Math.cos(t*Math.PI/2),Y,1155+95*Math.sin(t*Math.PI/2)]),
-  [247,Y,Z],[330,Y,Z],[X,Y,Z]]
+  ...barrelStations.map(x=>[x,Y,railZ]),[-175,Y,railZ],[-59,Y,railZ],[riserX-bendR,Y,railZ],
+  ...steps(12,t => [riserX-bendR*(1-Math.sin(t*Math.PI/2)), Y, railZ+bendR*(1-Math.cos(t*Math.PI/2))]),
+  [riserX,Y,550],[riserX,Y,1040],[riserX,Y,Z-bendR],
+  ...steps(12,t => [riserX+bendR*(1-Math.cos(t*Math.PI/2)),Y,Z-bendR*(1-Math.sin(t*Math.PI/2))]),
+  [inletX,Y,Z],[330,Y,Z],[X,Y,Z]]
 const spin = (turns,z0,z1,r0,r1) => steps(48,t => {
   const radius = T.MathUtils.lerp(r0,r1,t)
   const phi = t*Math.PI*2*turns
@@ -25,11 +26,11 @@ export const leafPath = curve([...intake,...spin(1.2,Z,1080,120,114),
     return [X+(x-X)*Math.cos(a)-y*Math.sin(a),(x-X)*Math.sin(a)+y*Math.cos(a),z]
   }),[X,-9,720],[X,0,410],[X,0,120]])
 export const airPath = curve([...intake,...spin(1,Z,1040,120,85),
-  [X+36,-64,1004],[X+44,-12,1006],[X,0,1060],[X,0,1140],[X,0,1410],[X,0,1562],[X,0,1700]])
+  [X+36,-64,1004],[X+44,-12,1006],[X,0,1060],[X,0,1140],[X,0,1320],[X,0,1520],[X,0,1670]])
 export const jetPaths = jets.map(x => curve([
-  jetPoint(x,-478),jetPoint(x,-180),jetPoint(x,-90),jetPoint(x,-85),
+  jetPoint(x,mountShift-522),jetPoint(x,-180),jetPoint(x,turnStart-5),jetPoint(x,turnStart),
   ...steps(10,t => arcPoint(x,T.MathUtils.lerp(jetAngle,injection,t))),
-  [x+67,Y+6,railZ],[x+104,Y,railZ],
+  [x+98,Y+14,railZ],[x+126,Y+5,railZ],[x+160,Y,railZ],
 ]))
 
 export function flow(scene) {
