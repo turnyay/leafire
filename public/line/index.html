@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10161c">
+  <title>Fire starter bench · Leafire</title>
+  <link rel="stylesheet" href="line.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="bench.js"></script>
+  <script defer src="line.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M5 25C-3 5 16 9 28 2c1 18-5 27-19 24L23 9 7 23l-3 7H1z"/></svg>Leafire
+      </a>
+      <nav aria-label="Project"><a href="../index.html">Cart</a><a href="../guide/index.html">Guide</a><a href="./index.html" aria-current="page">Line</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <h1>Fire starter bench</h1>
+      <button id="print"><span data-icon="print"></span> Print sheets</button>
+    </div>
+    <nav class="tabs" aria-label="Bench sections">
+      <a href="#model"><span data-icon="cube"></span>3D model</a>
+      <a href="#drawings">Drawings</a><a href="#parts">Print files</a><a href="#buy">Shopping list</a>
+      <a href="#guide">Build &amp; run</a><a href="#automation">Automation</a>
+    </nav>
+    <noscript>Enable JavaScript to orbit the model, inspect stations and use the calculator.</noscript>
+    <section id="model">
+      <div class="workbench">
+        <div class="viewport">
+          <div id="scene"></div>
+          <div class="viewtools">
+            <div class="views">
+              <button data-view="iso" aria-pressed="true">3D</button>
+              <button data-view="top">Top</button><button data-view="front">Front</button>
+            </div>
+            <button id="labels" aria-pressed="true"><span data-icon="tag"></span> Labels</button>
+          </div>
+          <div class="zoom">
+            <button id="reset" aria-label="Reset view" title="Reset view"><span data-icon="fit"></span></button>
+            <button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button>
+          </div>
+          <small class="hint"><span data-icon="orbit"></span> Drag to orbit · Scroll or pinch to zoom</small>
+        </div>
+        <aside id="steps" aria-live="polite"></aside>
+      </div>
+      <div class="specs">
+        <div><small>Folding table</small><b>48 × 24 × 29 in</b></div>
+        <div><small>Removable bin</small><b>10 US gal</b></div>
+        <div><small>Paper carton</small><b>2 × 6 cells</b></div>
+        <div><small>Trial volume</small><b>42 mL / cell</b></div>
+      </div>
+      <p class="note">Cold layout for checking space, not simultaneous operation. Separate dust from heat. See <a href="#guide">operating limits</a> before building.</p>
+    </section>
+
+    <section id="drawings">
+      <h2>Bench drawings</h2>
+      <p>Dimensions in millimeters. Reference envelopes, not shop tolerances. Print sheets for a copy; use the labeled dimensions, not the browser scale.</p>
+      <div class="sheet">
+        <h3>B–01 &nbsp; Plan <small>Operator at bottom</small></h3>
+        <svg class="drawing" viewBox="-64 0 1390 575" role="img" aria-label="Plan of folding table showing floor bin at left, screen and scale, mill at front edge, wax reference and nest, fan at right">
+          <path class="measure" d="M266 91V45m688 46V45M266 61H954M960 102h26m-26 344h26m-4 0V102"/>
+          <text x="610" y="46">1219.2 / 48 in</text><text transform="translate(976 275)rotate(-90)">609.6 / 24 in</text>
+          <g transform="translate(610 274)scale(.5643)">
+            <rect x="-609.6" y="-304.8" width="1219.2" height="609.6" rx="26" class="board"/>
+            <circle cx="-924" cy="70" r="198"/><circle cx="-924" cy="70" r="185"/>
+            <rect x="-566" y="-230" width="440" height="310"/>
+            <rect x="-448.5" y="120.5" width="195" height="145"/>
+            <rect x="-22.5" y="68" width="153" height="354" class="caution"/>
+            <rect x="70.5" y="-182" width="125" height="68"/>
+            <rect x="237" y="-242" width="226" height="188"/>
+            <rect x="170" y="40" width="380" height="220" class="highlight"/>
+            <rect x="202" y="86" width="316" height="128"/>
+            <rect x="678" y="-85" width="540" height="126"/>
+          </g>
+          <text x="89" y="319">10 gal</text><text x="415" y="239">Screen + tub</text>
+          <text x="410" y="390">Scale</text><text x="640" y="416">Mill</text>
+          <text x="685" y="198">Wax</text><text x="807" y="198">2 qt</text>
+          <text x="813" y="367">Cold nest</text><text x="1104" y="269">Fan</text>
+          <text x="603" y="546" class="amber">Crank projects past edge · measure full sweep</text>
+        </svg>
+        <p>Centres (X, Z) from tabletop centre, right and toward operator positive. Tub (−346, −75); scale (−351, 193); mill (54, 245); box (133, −148); crock (350, −148); board (360, 150). Bin (−924, 70) and fan (948, −22) stand on floor. Allow additional room for lifting, fan feet and handles, cables, cooling and free exit.</p>
+      </div>
+      <div class="sheet">
+        <h3>B–02 &nbsp; Front elevation <small>Cold fit only</small></h3>
+        <svg class="drawing" viewBox="0 0 1240 577" role="img" aria-label="Front elevation showing bench height, mill envelope and floor equipment">
+          <g transform="translate(605 522) scale(.46)">
+            <path d="M-1270 0H1320M-451-690l-22 690m924-690 22 690M-110-690l-348 280m568-280 348 280"/>
+            <rect x="-609.6" y="-736.6" width="1219.2" height="40" class="board"/>
+            <rect x="-566" y="-897.6" width="440" height="161"/>
+            <rect x="-22.5" y="-1011.6" width="153" height="365" class="caution"/>
+            <rect x="70.5" y="-896.6" width="125" height="160"/>
+            <rect x="237" y="-965.2" width="226" height="228.6" rx="35"/>
+            <rect x="170" y="-799.6" width="380" height="63" class="highlight"/>
+            <path d="M-1122-435h396L-767 0h-314Z"/>
+            <rect x="678" y="-540" width="540" height="540" rx="27"/><circle cx="948" cy="-270" r="245"/>
+            <rect x="-229" y="-53" width="458" height="52"/>
+          </g>
+          <path class="measure" d="M283 183h36m-36 339h36M297 183v339M124 322H89m0 200h35m-24 0V322"/>
+          <text x="442" y="156">Screen</text><text x="630" y="42">365</text>
+          <text x="764" y="120">228.6</text><text x="1042" y="403">~540</text>
+          <text transform="translate(278 368)rotate(-90)">736.6 / 29 in</text><text transform="translate(85 423)rotate(-90)">~435</text>
+          <text x="606" y="474">2 pans · storage</text><text x="606" y="558">Floor datum</text>
+        </svg>
+        <p>The two 457.2 × 330.2 mm trays replace tabletop tools for drying. At X ±260 and Z 0, the inner gap is 62.8 mm; end margins are 121 mm and front/back margins 139.7 mm. Store clean and covered on a shelf, not on the floor. The 3D overview shows staging space only.</p>
+      </div>
+      <div class="sheet">
+        <h3>N–01 &nbsp; Carton locator <small>Plan · mid travel</small></h3>
+        <svg class="drawing" viewBox="-235 -148 470 293" role="img" aria-label="Nest rails 36 mm apart, 304 by 116 opening, slotted ears with four screw centres">
+          <rect x="-190" y="-110" width="380" height="220" class="board"/>
+          <g id="rail">
+            <path class="highlight" d="M-158-64H-18v6h-134V58h134v6h-140Z"/>
+            <g id="ears"><rect x="-108" y="-80" width="60" height="16"/><rect x="-95.3" y="-74.3" width="34.6" height="4.6" rx="2.3"/><circle cx="-78" cy="-72" r="2"/></g>
+            <use href="#ears" transform="scale(1 -1)"/>
+          </g>
+          <use href="#rail" transform="scale(-1 1)"/>
+          <path class="measure" d="M-152 0H152M0-58V58M-78-84v-15m156 0v15m-156-9H78"/>
+          <g font-size="9"><text x="0" y="-98">156</text><text x="0" y="-126">380 × 220 × 15 base</text><text x="-74" y="-6">304 clear</text><text x="21" y="24">116</text><text x="0" y="97">4 × Ø4.6 slots · centres Y ±72</text><text x="0" y="130">6 mm walls · 16.8 high · 5.6 ear</text></g>
+        </svg>
+        <a href="parts/drill-template.pdf">Full-size pilot template · Letter PDF ↓</a>
+      </div>
+      <h3>Fit limits</h3>
+      <p>Static rectangles on B–01 fit the tabletop except for the deliberate mill overhang (~117 mm). Mill-to-tub gap 103.5 mm; mill-to-nest 39.5 mm. At the model’s estimated 115 mm crank radius the crank exceeds the quoted 153 mm body width. The 82 mm clamp pad clears the centre seam by only 13 mm on paper. Check the complete swept volume, hand space, discharge, folded seam, apron, jaw depth and actual edge strength before mounting. No load or tipping test is implied.</p>
+      <p>The table is a target, not a verified SKU. Fan, pan rims, wax packaging, screen, tub, bowl, scale, board, rack and carton profiles are approximate. Verify the <a href="#buy">purchased dimensions</a> against actual items. The carton drawing excludes lid and latch; fold them fully clear or remove them for the cold test.</p>
+    </section>
+
+    <section id="parts">
+      <h2>Adjustable paper carton nest</h2>
+      <p>Two open rails locate the carton on a solid board for a cold fit or dosing rehearsal. The board supports the feet. Keep PETG, wood and test hardware out of hot service.</p>
+      <div class="downloads">
+        <a download href="parts/nest-a.stl">N–01A · Left rail <small>STL ↓</small></a>
+        <a download href="parts/nest-b.stl">N–01B · Right rail <small>STL ↓</small></a>
+        <a download href="parts/nest.py">Editable design <small>Python ↓</small></a>
+        <a href="parts/drill-template.pdf">Drill template <small>PDF ↗</small></a>
+        <a download href="parts/check.py">Validation script <small>Python ↓</small></a>
+        <a href="parts/results.json">Mesh &amp; slice data <small>JSON ↗</small></a>
+      </div>
+      <h3>Print and fit</h3>
+      <ol>
+        <li>Measure the largest length and width across the bottom 16.8 mm of several empty paper cartons. Stock assumption: 300 × 112 mm envelope. Use 2 mm clearance per side. Check that the base sits flat without hanging on the rails.</li>
+        <li>Print one of each at 100% in mm, broad flat ears down, open sides facing inward at assembly. Each is 140 × 160 × 16.8 mm. PETG, 220 mm bed, 0.6 mm nozzle, 1.75 mm filament, 0.28 mm first and following layers, four perimeters, four top and bottom layers, 30% gyroid, no supports, brim or skirt. Use calibrated printer and material temperatures; slice locally.</li>
+        <li>Cut and smooth one 380 × 220 × 15 mm plywood base. Use the <a href="#drawings">N–01 drawing</a> and print the PDF at actual size; check its 100 mm bar. Mark holes ±78 and ±72 from centre. Clamp the work, wear eye protection and pilot for the actual screw. Limit depth to prevent breakout. Use four Ø4 × 16 mm pan-head wood screws and four Ø10 × 1 mm washers with a clearance bore. Nominal penetration is 9.4 mm.</li>
+        <li>Each 5.6 mm ear has a 4.6 mm slot with 30 mm between arc centres. Deburr, try one fastener, and reject a warped or binding rail. Slide both ends equally to carton length + 4 mm; snug without crushing the ears. Confirm hand removal without tearing, then check all twelve cell centres, lid clearance and sliding resistance. Never carry by the rails.</li>
+      </ol>
+      <h3>Verified geometry, not hardware</h3>
+      <p>Both STLs: one closed, consistently wound solid each, 476 triangles, 48.938 cm³, no duplicate or degenerate faces. PrusaSlicer 2.7.2 produced 60 layers each, 44,212 / 44,330 extruding XY moves and about 18.48 m filament each, with no reported warnings. Tests checked positive extrusion paths on every layer and XY bounds. No physical print, thermal, strength, material or tolerance test is claimed.</p>
+      <div class="table"><table>
+        <thead><tr><th>Carton L × W</th><th>Opening</th><th>Rail gap</th><th>Interference¹</th></tr></thead>
+        <tbody><tr><td>270 × 112</td><td>274 × 116</td><td>6 mm</td><td>0 mm³</td></tr><tr><td>300 × 112</td><td>304 × 116</td><td>36 mm</td><td>0 mm³</td></tr><tr><td>330 × 112</td><td>334 × 116</td><td>66 mm</td><td>0 mm³</td></tr></tbody>
+      </table></div>
+      <p>¹ Mesh intersections tested rail-to-rail and rails against carton envelope, Ø4 shanks and Ø10 washers. Nominal slot side clearance 0.3 mm. At maximum travel board end margin is 17 mm. Keep extra travel for actual printer and pilot errors. <a href="#pour">Try the length adjustment in 3D</a>.</p>
+      <h3>Resize and rerun</h3>
+      <p>Save both Python files together. Use Python 3.12 in a virtual environment with PrusaSlicer on PATH. To resize, replace 112 with measured width (96–122 mm). Use the regenerated template, including its revised Y spacing. Recheck all hardware and slice each changed file.</p>
+      <pre>python -m pip install manifold3d==4.0.0 trimesh==5.2.6 numpy==2.6.0 scipy==1.18.1 reportlab==5.2.0
+python nest.py --width 112 --out trial
+python check.py --parts trial</pre>
+      <h3>Retired source files</h3>
+      <p>Comparison with <a href="https://cosmic-zenith-jade-zippy.grok.me/#bench">Tinderworks</a>. All ten Line and Depositor STLs generated toolpaths as supplied, without reorientation or supports. That does not prove a viable assembly. To repeat the audit, download its <a href="https://cosmic-zenith-jade-zippy.grok.me/models/tinderworks-twinjet.zip">source archive</a> and add <code>--compare tinderworks-twinjet.zip</code> to the check command. File hashes and results are in the JSON.</p>
+      <div class="table"><table>
+        <thead><tr><th>Source STL stem</th><th>Finding and disposition</th></tr></thead>
+        <tbody>
+          <tr><td>carton_nest_a / carton_nest_b</td><td>Original tabs occupy the same 4,951.68 mm³ at shared origin. Replace both with N–01; do not mix halves.</td></tr>
+          <tr><td>hopper_gate / gate_blade</td><td>Gate has two components; blade sliced separately. Retired in favor of hand transfer.</td></tr>
+          <tr><td>auger_section / nema17_plate</td><td>Auger triggered a stability warning. No hobby feeders or motor mounts in dust service.</td></tr>
+          <tr><td>mix_paddle / piston_cup</td><td>Both triggered stability warnings. No printed mixing or hot dosing hardware. Piston comparison used 100% rectilinear fill.</td></tr>
+          <tr><td>heater_jacket_a / heater_jacket_b</td><td>A triggered a stability warning. Retire both; use a purpose-rated guarded system for heat.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="buy">
+      <h2>Bench shopping list</h2>
+      <p>One bench. Reuse the cart’s white inner bin. Links are product references or searches, not confirmation of stock, compatibility or safety approval. Do not buy household appliances for dust or hot wax service.</p>
+      <div class="table"><table>
+        <thead><tr><th>Qty</th><th>Item</th><th>Fit check / use</th><th>Source ↗</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Folding table</td><td>Target 48 × 24 × 29 in. Check hinges, locks, level, rated load and clamp resistance.</td><td><a href="https://www.homedepot.com/s/48%20x%2024%20folding%20table">Home Depot search</a></td></tr>
+          <tr><td>1 shared</td><td>White BRUTE · RCP2610WHI</td><td>10 US gal, ~396 × 435 mm body; handles extra. A second is optional for swaps.</td><td><a href="https://www.homedepot.com/p/204656673">Home Depot</a> · <a href="https://www.dtbdistributors.com/p/RCP2610WHI/Rubbermaid-Commercial-Vented-Round-Brute-Container-10-gal-Plastic-White-/">Dimensions</a></td></tr>
+          <tr><td>1 set</td><td>Screen &amp; catch tub</td><td>½ in hardware cloth, 440 × 310 mm frame, matching rigid tub, edge binding, screws and washers. Separate reject pail and tongs.</td><td><a href="https://www.homedepot.com/s/1%2F2%20inch%20hardware%20cloth">Mesh</a> · <a href="https://www.homedepot.com/s/plastic%20utility%20tub">Tub</a></td></tr>
+          <tr><td>2 + 1</td><td>Half sheets &amp; wire rack</td><td>18 × 13 in nominal trays and separate level cooling rack (380 × 190 mm estimate). Add a compatible metal spill tray for set.</td><td><a href="https://www.homedepot.com/s/half%20sheet%20pan%20rack">Home Depot search</a></td></tr>
+          <tr><td>1 ref.</td><td>Floor box fan</td><td>20 in class; estimated 540 × 126 × 552 mm including knob, feet project. Unplugged clearance model only.</td><td><a href="https://www.homedepot.com/s/20%20inch%20box%20fan">Home Depot search</a></td></tr>
+          <tr><td>1 ref.</td><td>Victoria GRN-102 · red</td><td>Requested 354 × 153 × 365 mm envelope, long axis front–back. <a href="https://spicedhome.com/products/b0hkwyhqkr">Reseller</a> instead lists ~295 × 150 × 366 mm. Measure assembled unit; not verified for leaves.</td><td><a href="https://www.amazon.com/dp/B0HKWYHQKR">Amazon B0HKWYHQKR</a></td></tr>
+          <tr><td>1 ref.</td><td>Crock-Pot SCR200-B</td><td>2 qt, 8.9 W × 7.4 D × 9 H in (226 × 188 × 229 mm). Food cooker; not a wax melter.</td><td><a href="https://www.amazon.com/dp/B004P2LEE0">Amazon B004P2LEE0</a></td></tr>
+          <tr><td>1 pack</td><td>Gulf Wax</td><td>Listing is 3 × 1 lb (~1,361 g total); one box shown. Check package, supplier SDS and permitted end use.</td><td><a href="https://www.walmart.com/ip/Gulf-Wax-Household-Paraffin-Wax-1-Pound-Bars-3-Packs/416836105">Walmart 416836105</a></td></tr>
+          <tr><td>1 set</td><td>Measurement tools</td><td>Calibrated scale, check weights, dedicated metal bowl, graduated measure for cold tests, lot cards, validated moisture test.</td><td><a href="https://www.homedepot.com/s/digital%20gram%20scale">Scale search</a></td></tr>
+          <tr><td>2+ </td><td>Paper dozen cartons</td><td>Clean, dry, uncoated molded pulp. Include sacrificial fit samples. No foam, plastic, coatings or unknown residues.</td><td><a href="https://www.amazon.com/s?k=uncoated+paper+egg+cartons+12">Carton search</a></td></tr>
+          <tr><td>1 set</td><td>N–01 hardware</td><td>2 PETG prints, 380 × 220 × 15 mm plywood, 4 screws + 4 washers. See <a href="#parts">print files</a>.</td><td><a href="https://www.homedepot.com/s/pan%20head%20wood%20screws">Hardware search</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>Budget separately for appropriate eye, hand, respiratory and burn protection, spill control, fire response, dust evaluation and professionally supplied process equipment. The reference sawdust mass is included for accounting; do not introduce uncontrolled fines or treated wood.</p>
+    </section>
+
+    <section id="guide">
+      <h2>Build &amp; run</h2>
+      <p class="alert">This is a supervised cold prototype. Do not energize the pictured fan in dust, mill leaves in an unapproved grain mill, or heat wax in the food cooker. No printed part is a hot vessel, safety guard or explosion barrier.</p>
+      <h3>1 / Set up and commission cold</h3>
+      <ol>
+        <li>Keep children, pets, ignition sources and food work out. Confirm legal use and local fire requirements. On a dry, level floor lock both leg sets, check the top seam and feet, and test stability with inert loads within the maker’s limits. Keep access to exits clear. Do not rely on a folding table for mill torque or hot equipment.</li>
+        <li>Measure the actual catch tub rim. For a 440 × 310 mm rim, make a frame with two 440 mm rails and two 270 mm ends, 20 mm wide × 24 mm high, butt joined between the long rails. Predrill, screw square, and check equal diagonals. With cut-resistant gloves and eye protection, cut a 424 × 294 mm panel of ½ in hardware cloth. Centre below the frame; capture every edge with binding and screwed washers. File or cover sharp points. Clip the frame to the rim and check it cannot tip. Adapt stock and fasteners to the real rim.</li>
+        <li>Assemble the <a href="#parts">cold nest</a>. Rehearse one step at a time with empty bins, clean paper scraps and inert, non-dusting pellets. Verify separation with marked test pieces, check scale zero and span, tray transfer, every carton pocket, and an intentional missing-carton stop. Keep tools unplugged. Record failures and repeat after correction.</li>
+      </ol>
+      <h3>2 / Hand off, sort and decide whether to dry</h3>
+      <p>Shut down the cart, remove batteries, wait for all movement to stop and settle dust before opening. Release the inner bin without pulling hoses. Weigh before lifting; split heavy or wet loads or get assistance. Grip both handles, keep close, tip small portions low onto the secured frame. Never lift the full bin over people or stand on the table.</p>
+      <p>Pick out sticks, nuts, stones, wire, glass and litter with tongs. A screen separates by size, not material: inspect both fractions on a light tray, keeping only identified clean leaf pieces. Quarantine moldy, oily, chemically treated or uncertain lots. Do not feed grit or metal downstream.</p>
+      <p>Sample top, middle and bottom. A snap is only a clue. Use a calibrated method validated for the leaf species and particle size. Wet-basis moisture = 100 × (initial mass − reference dry mass) / initial mass. If no qualified limit or reliable reading exists, hold the lot. Above limit, spread shallowly on the two clean pans, turn with low disturbance, and remeasure across both trays before release. Process in sublots; pan area is not bin capacity.</p>
+      <p>The source suggests overnight airflow. Allow passive drying only in a suitable protected, ventilated area under the site’s storage rules; reinspect next session. Never leave a powered fan, heater or process running unattended. Do not blow fines into a garage. Use a purpose-rated enclosed dryer and dust controls if forced drying is needed. Reject persistent dampness, mold or self-heating material.</p>
+      <h3>3 / Coarse reduction and changeover</h3>
+      <p>The reference mill shows a coarse ~3 mm goal, not a verified dial setting. Do not motorize or bypass guards. For real reduction specify an enclosed, guarded unit approved for the feed and area, rigid independent anchorage, protected inlet, closed receiver, dust capture and supervised fault stops. Verify output on a sample screen; stop on fines, bridging, heat, vibration or escape. Isolate all energy and verify zero motion before clearing a jam. Never reach into a throat.</p>
+      <p>Leaf and wood dust can burn or explode. Require a competent dust hazard analysis covering collection, bonding, ignition control, isolation and pressure relief or suppression as applicable. Keep dusty work physically separate from heat. No dry sweeping, compressed air or household vacuum; use an approved combustible-dust cleaning method. Seal and label lots. Review <a href="https://www.osha.gov/combustible-dust">OSHA combustible dust guidance</a>.</p>
+      <h3>4 / Check the proposed batch before mixing</h3>
+      <p>The <a href="https://cosmic-zenith-jade-zippy.grok.me/#bench">source bench</a> proposes 150 g dry leaf + 50 g sawdust + 340 g paraffin per dozen. That is 45 g per cell, not 42 mL by definition. The following is a mass balance, not a tested recipe or production yield.</p>
+      <div class="calculator">
+        <label>Dozens <input id="dozens" type="number" min="1" max="9999" value="1"></label>
+        <label>Trial mL / cell <input id="dose" type="number" min="1" max="500" value="42"></label>
+        <label>Usable mL / cell <input id="capacity" type="number" min="1" max="500" placeholder="Measure"></label>
+        <output id="totals" aria-live="polite"></output>
+      </div>
+      <p>At 42 mL the dozen holds 504 mL. Fitting 540 g with no losses needs 1.071 g/mL bulk density. Neither density nor paper-cell capacity is known. One 1 lb box nominally covers one proposed dozen with ~114 g left; three boxes barely cover four before losses. Do not infer yield from bin volume, pack count or a 2 qt vessel.</p>
+      <p>Rehearse all cells with dry inert media, a calibrated measure and a separate sacrificial carton. Determine the smallest usable volume below the rim with headspace. Weigh each trial separately, log variation and tare; avoid compressing to force fit. A cold surrogate checks handling only. Actual mixture density, absorption, leakage, working vessel capacity, loss, cooling and compatibility require controlled testing. Revise dose or batch mass if they disagree.</p>
+      <h3>5 / Meter, fill and set</h3>
+      <p>For cold rehearsal, tare each component independently, check totals and transfer in a closed container. Rehearse mixing with non-dusting substitutes. Check an empty carton and index in a serpentine path: near row 1–6, far row 6–1. Confirm each position, dispense one measured trial, check weight gain, then mark it complete. Stop on missing carton, double fill, blockage, sag or spill. Transfer on a rigid tray to a level rack, label the lot, and check all twelve cells.</p>
+      <p>Actual hot work is outside this bench’s approval. The source’s 75 °C kitchen-cooker suggestion, medicine cup, printed piston and 25-minute cooling time are not validated operating limits. Require a separate noncombustible station, manufacturer-approved wax melter and compatible metered mixer/depositor, independent overtemperature cutoff, calibrated monitoring, dry heat-rated tools and metal locator with secondary containment. Follow the supplier SDS and a reviewed procedure. Never add wet material or water to hot wax. Do not leave heat unattended.</p>
+      <p>Only release after defined temperature and through-set checks, measured dose, no weeping, carton damage or residual heating, and documented lot acceptance. Isolate rejects. Never use an open flame to qualify a batch at the bench. A competent review of fire behavior, emissions, labeling, storage and local rules precedes use or sale.</p>
+      <h3>6 / Stop and clean</h3>
+      <p>Stop feed, isolate energy per manufacturer, maintain required protective ventilation or cooling, and confirm zero stored energy and safe temperatures before maintenance. In a fire or smoke event raise the alarm, evacuate and call emergency services; never move a burning vessel or put water on burning wax. Provide site-selected extinguishing equipment and training. After release for cleanup, remove residues, inspect for blocked passages, dispose under local rules, and store dedicated tools separately from food.</p>
+    </section>
+
+    <section id="automation">
+      <h2>Optional automated line</h2>
+      <p class="alert">Separate industrial concept, not an upgrade bolted to the folding table. This is a sequence review, not executable machine control or a rated safety circuit.</p>
+      <div class="sequence">
+        <h3>Walk through a batch</h3>
+        <div id="cells" aria-label="Simulated carton"></div>
+        <output id="state" aria-live="polite"></output>
+        <div class="actions"><button id="advance">Advance</button><button id="wet">Above moisture limit</button><button id="trip">Trip interlock</button><button id="restart">Reset demo</button></div>
+      </div>
+      <h3>Process and control drawing · A–01</h3>
+      <div class="table"><table>
+        <thead><tr><th>State / module</th><th>Action and release condition</th><th>On failure</th></tr></thead>
+        <tbody>
+          <tr><td>00 · Permit</td><td>Trained operator verifies isolated zones, clear line, guards locked, emergency chain, protective airflow, empty receivers, approved recipe and diagnostic self-test. Deliberate start only.</td><td>Inhibit start; no automatic restart.</td></tr>
+          <tr><td>10 · Transfer &amp; sort</td><td>Manual lift at guarded dump station. Prove hopper closure and level, then meter through enclosed scalper, heavy trap and metal detection. Divert foreign objects to monitored reject bin; operator verifies leaf fraction.</td><td>Stop feeder on jam, high level, metal or reject-bin full. Hold uncertain lot.</td></tr>
+          <tr><td>20 · Moisture ↔ dryer</td><td>Validated sensor + representative check. Dry lots bypass. Wet lots route to isolated rated dryer with airflow, temperature and time supervision. Cool, retest and release only inside validated bounds.</td><td>Bad signal, timeout or disagreement → hold. No endless recirculation.</td></tr>
+          <tr><td>30 · Size</td><td>Prove dust protection and downstream capacity before enabling enclosed mill and metered feed. Monitor speed, overload, bearings, differential pressure and receiver weight. Stop, verify zero speed and isolate lot before transfer.</td><td>Stop sources; isolate per engineered protection plan. No automatic unjam.</td></tr>
+          <tr><td>40 · Weigh &amp; mix</td><td>Sealed transfer across segregation boundary. Weigh approved dry fractions. Independently meter compatible liquid wax by mass loss into a guarded mixer after temperature, minimum level and mixing proof. Check final mass and mix completion.</td><td>Close fail-closed valves and inhibit heating on abnormal temperature, flow, torque or mass. Hold batch.</td></tr>
+          <tr><td>50 · Present</td><td>Denest one paper tray into a metal carrier. Verify single pick, orientation, empty cells, clamp and home. Register cell centres from the measured lot, not a fixed universal pitch.</td><td>Missing, doubled or displaced carton → no dose.</td></tr>
+          <tr><td>60 · Index ↔ dose</td><td>Prove valve closed and nozzle retracted before motion. Move to next cell and prove position, standstill and tare. Extend, meter with mass feedback, shut off, retract, verify gain and log once. Repeat until 12 accepted cells.</td><td>Timeout, drip, excess or ambiguous dose → stop and quarantine. Never replay a partial shot.</td></tr>
+          <tr><td>70 · Set &amp; release</td><td>Transfer level carrier to monitored setting rack. Track lot, position, dwell, measured temperature and set test. Unload only after acceptance and downstream clearance.</td><td>Block upstream on full rack; quarantine failures.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Independent protective functions</h3>
+      <p>Commission through a qualified integrator and local authority. Specify equipment rated for actual dust, temperature, material and area classification. Determine required control reliability by risk assessment. Use monitored guard locks and emergency stops, safety-rated motion isolation, independent high-limit disconnects, fail-closed dispensing and monitored feedback. A process PLC, software timer or a browser button cannot provide these protections.</p>
+      <p>On loss of a permissive, inhibit incoming material, isolate hazardous motion and heat and latch the fault. Preserve protective functions according to the engineered cause-and-effect plan; a fire may require a different ventilation response from an ordinary stop. After inspection, isolation, fault correction and reject reconciliation, require local manual reset then a separate restart. Validate lockout procedures for electrical, thermal, pneumatic and gravitational energy.</p>
+      <h3>Witness tests before operation</h3>
+      <p>Begin de-energized, then use supervised no-load and noncombustible surrogate trials. Challenge each sensor, guard, extraction loss, jam, overtemperature channel, power interruption mid-shot, absent tray and blocked outfeed. Record measured stop time, access prevention, mass error, restart behavior and rejected lot identity. Require sign-off on limits, safe states, dust protection and emergency response before any separately reviewed material trial.</p>
+    </section>
+  </main>
+</body>
+</html>
