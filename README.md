@@ -1,1 +1,45 @@
-# leafire
+# Leafire · Twinjet cart
+
+**Fit study, not a validated machine.** Each blower has its own short socket, cone and swept side port. Air from the two ports joins one 4 in leaf path at successive stations. Neither blower feeds the other blower’s intake. Two ejectors in series do not guarantee more suction. The animation is a routing diagram, not CFD, a performance prediction or proof of containment.
+
+## Run and inspect
+
+With Node 22.12+ or 24, run `npm ci` then `npm run dev`. Open the printed local URL. The repo also includes the [cart guide](public/guide/index.html), [bench](public/line/index.html) and [legacy file audit](public/audit/index.html). The portable [cart archive](artifacts/leafire-cart.zip) contains the editable cart project, 40 STLs, BOM, mesh manifest and dry-slice results; the three companion pages are in the repository only.
+
+- Orbit by dragging, pan with the right button and zoom with the wheel or pinch. Hover for the BOM number; **Parts** frames any listed component and links to the actual STL. The gauge is a bench tool, not installed. **Layers** toggles groups, the 12 in grid and animated paths. The frame button resets the camera and restores hidden layers.
+- **Jet joints** sections both sockets and barrel at the nozzle centerline. Explode to separate the tool, liner, band, collar and seal. **Service** shows the 180 mm slide-out direction of each XC8.0 and the detachable split union. After isolation and support, remove the union and lift the lid module clear before removing the insert. This view is a clearance illustration, not a rigging plan.
+- Cyan = blower streams; white = draft and return air; amber = leaves. Scrub or pause the 16 s loop. Arrows draw over opaque walls for legibility. The cutaway planes are display effects, not fabrication cuts.
+
+## Fabrication model
+
+`cad/layout.js` holds the shared datums. `npm run model` uses Manifold solids to generate `public/model/parts.json`, `bom.csv`, printable STL and reference geometry. The Three.js viewer loads the exact printable files included in the ZIP, in assembly coordinates (mm, Z up); it does not redraw substitutes. One BOM row is one visual item; some reference items group repeated fasteners, spokes or ribs. Envelopes are world-aligned, **not** stock cut lengths. The parts list is not a procurement or safety release.
+
+The 40 files are **39 installed pieces plus one gauge**. Print one of each for a mock-up. Use the matching numbers in the viewer and CSV. Reference items include off-the-shelf parts, cut wood, metal shield and machined parts, seals, clamps and tools; they are not printable substitutes.
+
+| Original Twinjet cart files | Replacement / disposition |
+| --- | --- |
+| `barrel_upstream`, `barrel_downstream`, `jet_cone` | 041–042 integral R53 curved branches, 043 hose adapter; cone integrated into each socket 060/075. |
+| `collar_{66,70,74,78}_{a,b}`, `liner_{66,70,74,78}`, `fit_gauge` | 060/075 housing sockets with separate elastomer shims and bands; 144 test ring. No long nozzle. Obsolete narrow-end sizes are not interchangeable. |
+| `path_gasket`, `jet_gasket`, `purge_coupling` | Split sleeves and bands replace mismatched bolt circles. No powered reverse-purge adapter; isolate and remove obstructions with the machine stopped. |
+| `rock_sump`, `sump_cap`, `mulcher_top`, `mulcher_bottom`, `motor_clamp`, `flail_rotor` | Metal chamber with integral sump, removable cap, bolted cover and clamp, motor and slotted rotor shown as reference geometry only. Do not print powered containment or a rotor. |
+| `cyclone_barrel`, `cyclone_cone`, `cyclone_cap`, `lid_plate` | 020–027 curved inlet shell, 012–019 cone, 028–033 roof and finder, 005–008 plate and 010–011 through-spout. New sleeved reducer 100. |
+| `wand_mouth`, `blower_saddle`, `handle_clamp`, `tote_clip`, `filter_corner` | 138 shoe, 064/079 saddles, 134/135 cradles. Wagon handle replaces EMT clamps. Size bin restraints and plywood box retention from measured parts, not legacy clips/corners. |
+
+The other ten legacy STLs belong to the bench/depositor; see the Line page. This is a replacement for the [original archive](https://cosmic-zenith-jade-zippy.grok.me/models/tinderworks-twinjet.zip), not a claim that 44 files make a working system.
+
+### Print checks
+
+1. Start with `test-collar.stl`: circular 115.00 mm ID × 125 OD × 12 high. Measure the discharged, battery-free tool at several angles with the detachable tube removed. The 114.30 mm OD, 30 mm engagement, 0.35 mm radial liner allowance and all latch clearances are provisional. Check both casings, printer shrinkage and liner compression. Do not force the ring over latches. Change `socketR` and `fit` before regenerating as necessary.
+2. `npm test` rebuilds, reimports each binary STL, checks positive volume, one connected solid, oppositely paired edges, print bounds and archive equality. It checks all nominal part pairs (>0.01 mm³ overlap fails), Ø70 swept probes through both exported jets, Ø101 main clearance, shaft/clamp, filter, bin, battery sweep, intake, steering and path centerlines. These are numerical checks, not production tolerances.
+3. With PrusaSlicer CLI installed, run `python3 tests/slice.py` after model generation, then `npm run model -- --archive`. `validation.json` records profile, SHA-256, extents, layer count, filament and stderr for each actual print. Reuses only matching file hashes, slicer version and profile. No machine G-code is distributed.
+4. Dry run: PrusaSlicer 2.7.2, generic 220 × 220 × 220 mm FFF envelope; one STL at a time, supplied Z up, recentered at 110/110, dropped to bed without rotation, 0.6 mm nozzle, 0.28 mm layers including first, four perimeters, 30% gyroid, automatic supports, no skirt. Largest axis 191.5 mm. A slicing pass means positive toolpaths only. Review internal supports, bridges, wall thickness, adhesion, nozzle clearances, material settings and temperatures on your printer. Horizontal ducts and sockets in particular may trap supports; compare standing them on flat ends and reslice. Never leave support debris in a bore.
+5. The plate/roof use quarters, shell/cone use eight pieces each, finder/spout two each. Preserve common coordinates to register the flat seam faces in CAD. Use a fixture; prove material-compatible bonding and continuous seam seals on coupons, check roundness and leak-test before considering a static mock-up. Sections do not self-lock. Supports, sealed joints, restraint and strength under pressure, vibration or impact are not validated.
+6. `npm run build`, `npx vite preview`, then `npm run test:browser` in another terminal (Chrome installed) exercise the full repository, navigation, local resources, animation, part downloads, hover, mobile, orbit and service views.
+
+### Interface and stability limits
+
+- The 49 × 24½ in wagon has short 38 × 89 mm uprights and a braced shelf, not a high wooden T. The 390 mm rail lowers the pack/tool assembly 860 mm relative to mounting at the inlet. A vertical stack complicates access and raises one pack. Opposed housings would project toward the operator. The low transverse pair has 164 mm pitch; 76° axes leave about 10 mm between nominal bare cases before ribs. At 15° pitch clearance would be negative. Sweeps turn the nominal 70.866 mm bores to 35° before they meet the barrel, with no tube projecting inside it.
+- Compare the 2½ in riser to a 4 in discharge: only 39.1% of its area, hence 2.56× velocity at equal flow and potentially much higher loss. A larger alternative needs new elbows, tangent entry, separator, lid clearance and support; it is **not** a drop-in swap. Check induced pressure and flow independently, including with one jet, both jets and a loaded filter. Do not assume the restriction, transfer height or tight bends will transport leaves.
+- Model: 16/14 mm reducer sleeve overlaps. The upper split sleeve spans X228–266, on equal 71.5 mm ODs, not an old flange. Ø5 shaft through Ø6 cover; four Ø4.6 clamp holes allow M4×20 through 6+5 mm plus nut. Four M4×16 perimeter screws represent tapped metal, not through-bolts. Eight M8×60 through Ø8.6 holes at Ø302 PCD span 42 mm of plate/disk/lid plus washer and nut. Check actual wall, thread engagement, shaft length, line retention and guards before any physical work.
+- The Ø440 base ring sits within the deck. Model wheel contacts span X −319…562 and Y ±275. The guard projects 219 mm past the bed; the first saddle sits on the braced 194.4 mm cantilever. A position check alone cannot establish stability. Weigh all four corners empty/full on level ground, check actual steering and hose pull at adverse angles and verify restraint, tipping and braking margins before moving. No dynamic stability, load, seal, noise, dust, motor, electrical or safety tests have been performed.
+- The RCP2610WHI / FG261000WHT white inner can rests on the outer floor; its rim sits 50 mm above the spout tip. These are illustrative profiles, not OEM drawings. Nominal planar contact assumes seals. Lid lift, gasket compression, external separator bracing, real clamp hardware, spring return, final fasteners, wiring and isolation are engineering work still required. Never lock triggers on, run exposed rotating parts, or rely on a thin plastic lid as structural support.

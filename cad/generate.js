@@ -67,9 +67,22 @@ const bom = ['ID,part,name,group,source,x_mm,y_mm,z_mm,filename', ...manifest.ma
   [p.number,p.id,`"${p.name}"`,p.group,p.fabricate ? 'print' : 'reference',...p.size,p.fabricate ? p.file : ''].join(','))].join('\n')
 archive['bom.csv'] = strToU8(bom)
 writeFileSync(`${output}/bom.csv`,bom)
-if (existsSync('validation.json')) archive['validation.json'] = readFileSync('validation.json')
-for (const file of ['README.md', 'package.json', 'package-lock.json', ...readdirSync('cad').map(f => `cad/${f}`)]) {
+if (existsSync('validation.json')) {
+  const data=readFileSync('validation.json')
+  const { parts: results }=JSON.parse(data)
+  if (manifest.filter(p=>p.fabricate).every(p=>results[p.file]?.sha256===p.sha256)) {
+    archive['validation.json']=data
+  } else console.warn('Cart meshes changed. Repeat tests/slice.py before sharing the print set.')
+}
+for (const file of ['README.md', 'package.json', 'package-lock.json', 'index.html',
+  ...['cad','src','tests'].flatMap(dir=>readdirSync(dir).sort().map(f=>`${dir}/${f}`))]) {
   archive[file] = readFileSync(file)
 }
-writeFileSync(`${output}/leafire-cart.zip`, zipSync(archive))
+const zip=zipSync(archive,{mtime:new Date(2000,0,1)})
+writeFileSync(`${output}/leafire-cart.zip`,zip)
+if(process.argv.includes('--archive')) {
+  if(!archive['validation.json']) throw Error('Dry slice results are missing or out of date')
+  mkdirSync('artifacts',{recursive:true})
+  writeFileSync('artifacts/leafire-cart.zip',zip)
+}
 console.log(`${parts.length} assembly parts; ${manifest.filter(p => p.fabricate).length} custom STLs including test collar.`)
