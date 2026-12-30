@@ -1,0 +1,37 @@
+{
+  "name": "leafire",
+  "version": "1.0.0",
+  "description": "Parametric Leafire collector and interactive assembly",
+  "private": true,
+  "scripts": {
+    "model": "node cad/generate.js",
+    "test": "npm run model && node --test tests/geometry.test.js",
+    "test:browser": "node tests/viewer.js",
+    "predev": "npm run model",
+    "prebuild": "npm run model",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/turnyay/leafire.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/turnyay/leafire/issues"
+  },
+  "homepage": "https://github.com/turnyay/leafire#readme",
+  "type": "module",
+  "dependencies": {
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "manifold-3d": "^4.0.0",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
