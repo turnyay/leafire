@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { zipSync, strToU8 } from 'fflate'
 import { BufferGeometry, BufferAttribute, Mesh } from 'three'
@@ -54,6 +54,12 @@ for (const { solid, ...part } of [...parts, gauge]) {
     volumeCm3: +(solid.volume() / 1000).toFixed(2) })
 }
 const json = JSON.stringify(manifest, null, 2)
+// This ignored output directory is owned by the generator. Do not let Vite
+// copy retired adapters or old split meshes into a subsequent release.
+const current=new Set(manifest.flatMap(p=>[p.file,p.pattern]))
+for (const file of readdirSync(output)) {
+  if (/\.(stl|bin|svg)$/.test(file) && !current.has(file)) unlinkSync(`${output}/${file}`)
+}
 writeFileSync(`${output}/parts.json`, json)
 archive['parts.json'] = strToU8(json)
 const bom = ['ID,part,name,group,source,x_mm,y_mm,z_mm,filename', ...manifest.map(p =>
@@ -68,7 +74,7 @@ if (existsSync('validation.json')) {
   } else console.warn('Cart meshes changed. Repeat tests/slice.py before sharing the print set.')
 }
 for (const file of ['README.md', 'package.json', 'package-lock.json', 'index.html',
-  ...['cad','src','tests'].flatMap(dir=>readdirSync(dir).sort().map(f=>`${dir}/${f}`))]) {
+  ...['cad','src','tests','public/guide'].flatMap(dir=>readdirSync(dir).sort().map(f=>`${dir}/${f}`))]) {
   archive[file] = readFileSync(file)
 }
 const zip=zipSync(archive,{mtime:new Date(2000,0,1)})

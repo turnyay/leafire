@@ -52,7 +52,8 @@ try {
   await page.click('#parts')
   const files=await page.locator('#panel a[download]').evaluateAll(items=>items.map(el=>el.href))
   const archive=unzipSync(await (await page.request.get(new URL('/model/leafire-cart.zip',base).href)).body())
-  assert.equal(files.length,Object.keys(archive).filter(k=>/\.(stl|svg)$/.test(k)).length+1)
+  assert.equal(files.length,Object.keys(archive).filter(k=>/^(stl|gaskets)\//.test(k)).length+1)
+  assert.deepEqual(Buffer.from(archive['public/guide/index.html']),readFileSync('dist/guide/index.html'))
   for(const url of files) {
     const file=url.split('/').pop()
     const bytes=await (await page.request.get(url)).body()

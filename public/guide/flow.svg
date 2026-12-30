@@ -1,40 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 256" fill="none">
   <defs>
     <marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#c3f56a"/></marker>
-    <g id="jet" transform="rotate(45)">
-      <rect x="-70" y="-12" width="36" height="24" rx="6" fill="#992f30" stroke="#ff9181" stroke-width="2"/>
-      <path d="M-63-6V6m6-12V6m6-12V6" stroke="#ff9181" stroke-width="2"/>
-      <path d="M-34-10-6-7V7l-28 3Z" fill="#30505e" stroke="#94b7c8" stroke-width="2"/>
-      <path d="M-31 0H-2" stroke="#55deff" stroke-width="3"/>
-      <path d="M1 0-9-5V5Z" fill="#55deff"/>
+    <marker id="air" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#55deff"/></marker>
+    <path id="turn" d="M-32-42-27.16-22.6A24 24 0 0 0-13.63-6.48L1-0.02"/>
+    <g id="jet">
+      <use href="#turn" stroke="#94b7c8" stroke-width="22"/>
+      <use href="#turn" stroke="#30505e" stroke-width="18"/>
+      <g transform="translate(-32 -42) rotate(76)">
+        <rect x="-37" y="-13" width="38" height="26" rx="6" fill="#992f30" stroke="#ff9181" stroke-width="2"/>
+        <path d="M-30-7V7m6-14V7m6-14V7" stroke="#ff9181" stroke-width="2"/>
+      </g>
+      <use href="#turn" stroke="#55deff" stroke-width="3" marker-end="url(#air)"/>
     </g>
     <g id="cyclone" stroke="#93b0c2" stroke-width="2" fill="#344e60">
       <path d="M-5-19V-34H5V-19"/><path d="M-20-21H20V6L6 34H-6L-20 6Z"/>
-      <path d="M-20 5H20M-24-21H24"/><path d="M-14-11q27-8 27 1T-8 0" stroke="#ffb669" fill="none"/>
+      <path d="M-23 5H23M-16 20H16M-24-21H24"/><path d="M-14-11q27-8 27 1T-8 0" stroke="#ffb669" fill="none"/>
     </g>
   </defs>
-  <path d="M450 20V210" stroke="#3a4b58" stroke-dasharray="4 4"/>
+  <path d="M450 20V236" stroke="#3a4b58" stroke-dasharray="4 4"/>
   <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#e2ecf3">
-    <text x="32" y="36">One hose · two stages</text>
-    <text x="486" y="36">Two hoses · one stage each</text>
+    <text x="32" y="34">V2 · one hose, two jets</text>
+    <text x="486" y="34">Comparison · two equal hoses</text>
   </g>
   <g stroke="#728ea1" stroke-width="2" fill="#1e3341" stroke-linejoin="round">
-    <path d="M62 124h52l24-7h251v34H138l-24-7H62Z"/>
-    <path d="M544 88h141l57 36h65v20h-65l-57 36H544v-20h135l41-26-41-26H544Z"/>
+    <path d="M62 138h47l24-7h256v34H133l-24-7H62Z"/>
+    <path d="M544 99h40l17-4h98l58 36h54v34h-54l-58 36h-98l-17-4h-40v-20h40l17-4h90l40-25-40-25h-90l-17-4h-40Z"/>
   </g>
-  <use href="#jet" x="194" y="133"/><use href="#jet" x="301" y="133"/>
-  <use href="#jet" x="660" y="98"/><use href="#jet" x="660" y="170"/>
+  <use href="#jet" x="194" y="148"/><use href="#jet" x="304" y="148"/>
+  <use href="#jet" transform="translate(660 109) scale(.75)"/><use href="#jet" transform="translate(660 187) scale(.75)"/>
   <g stroke="#c3f56a" stroke-width="3" marker-end="url(#arrow)">
-    <path d="M73 134h73m62 0h52m55 0h47"/>
-    <path d="M555 98h65m49 0h12l55 36h59"/>
-    <path d="M555 170h65m49 0h12l48-30"/>
+    <path d="M73 148h73m62 0h52m55 0h47"/>
+    <path d="M555 109h65m52 0h23l62 39h42"/>
+    <path d="M555 187h65m52 0h23l46-29"/>
   </g>
-  <use href="#cyclone" x="390" y="134"/><use href="#cyclone" x="827" y="134"/>
+  <use href="#cyclone" x="390" y="148"/><use href="#cyclone" x="827" y="148"/>
+  <path d="M194 174v20m110-20v20m-110-10h110" stroke="#8eabbc" stroke-width="1.5"/>
+  <path d="M194 184l9-4v8Zm110 0-9-4v8Z" fill="#8eabbc"/>
+  <path d="M97 77h29l13 11m96 23h9l18 14" stroke="#8eabbc" stroke-width="1.5"/>
   <g font-family="monospace" font-size="17" fill="#c3f56a">
-    <text x="36" y="140">Q</text><text x="494" y="103">Q/2</text><text x="494" y="176">Q/2</text>
+    <text x="36" y="154">Q</text><text x="494" y="115">Q/2</text><text x="494" y="193">Q/2</text>
   </g>
   <g font-family="monospace" font-size="15" fill="#9eb6c6">
-    <text x="32" y="207">One mouth at full pickup velocity</text>
-    <text x="486" y="207">Two mouths at half velocity each</text>
+    <text x="32" y="82">76° in</text><text x="197" y="116">R75</text>
+    <text x="311" y="87" fill="#55deff">24° out</text>
+    <path d="M330 94v10l-30 28" stroke="#55deff"/>
+    <text x="249" y="205" text-anchor="middle">187 mm</text>
+    <text x="32" y="235">One mouth at full pickup velocity</text>
+    <text x="486" y="235">Two mouths at half velocity each</text>
   </g>
 </svg>

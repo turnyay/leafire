@@ -1,49 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" fill="none" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 396" fill="none" stroke-linejoin="round">
   <defs>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#8ea7b7"/></pattern>
     <pattern id="media" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 4.5 0 9 12" stroke="#fbd8a8" stroke-width="2"/></pattern>
-    <g id="clamp" stroke="#a5bdcb" fill="#536a7b">
-      <rect x="-4" y="-7" width="8" height="15" rx="1"/><rect x="-7" y="-11" width="14" height="6" rx="1"/>
-    </g>
-    <g id="top">
-      <path d="M29 95h86v10H29m90-10h39l138 26h37v9h-38l-137-25h-39Zm218 26h79v9h-79Z" fill="url(#hatch)" stroke="#bdd4df" stroke-width="2"/>
-      <path d="M77 95V82h78v13m143 26v-13h78v13" stroke="#537b98" fill="#284b66" stroke-width="2"/>
-      <use href="#clamp" x="93" y="86"/><use href="#clamp" x="138" y="86"/>
-      <use href="#clamp" x="313" y="112"/><use href="#clamp" x="360" y="112"/>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#2b4354"/>
+      <path d="M0 7 7 0" stroke="#4f7086"/>
+    </pattern>
+    <path id="quarter" d="M8-67A59 59 0 0 1 67-8H91V-17H77A70 70 0 0 0 17-77V-91H8Z" fill="#446679" stroke="#b5cddb" stroke-width="2"/>
+    <g id="bolt" fill="#879dab" stroke="#d2e0e8" stroke-width="1.5">
+      <path d="M-6-46H6V62H-6Z"/>
+      <path d="M-15-45V-58H15V-45ZM-18-45H18V-40H-18ZM-18 40H18V45H-18ZM-14 45H14V56H-14Z"/>
+      <path d="M-5 6 5 2M-5 13 5 9M-5 20 5 16M-5 27 5 23M-5 34 5 30"/>
     </g>
   </defs>
-  <path d="M450 20V280" stroke="#3a4b58" stroke-dasharray="4 4"/>
+  <path d="M277 20V376M557 20V376" stroke="#425766" stroke-dasharray="4 4"/>
   <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#edf4f9">
-    <text x="28" y="35">Sleeved reducer</text><text x="478" y="35">Sealed collector</text>
-  </g>
-  <use href="#top"/><use href="#top" transform="translate(0 310) scale(1 -1)"/>
-  <path d="M34 155H401" stroke="#c3f56a" stroke-width="3"/><path d="m407 155-13-6v12Z" fill="#c3f56a"/>
-  <path d="M117 80V58h20m200 47V84h-21" stroke="#859da9" stroke-width="1.5"/>
-  <g font-family="monospace" font-size="16" fill="#b4ccd9">
-    <text x="143" y="64">4″ cuff</text><text x="310" y="89" text-anchor="end">2½″ cuff</text>
-    <text x="28" y="273">Clamp on lands, not across gaps</text>
+    <text x="24" y="33">Join four quadrants</text>
+    <text x="300" y="33">Stack three courses</text>
+    <text x="580" y="33">Seal the collector</text>
   </g>
 
-  <g stroke="#a1b9c6" stroke-width="2">
-    <path d="M583 59h-97v36l36 34v32l21 40v53h28v-53l21-40v-32l36-34V59Z" fill="#243d49"/>
-    <path d="M522 129h70v32l-21 40v53h-28v-53l-21-40Z" fill="#192a37"/>
-    <path d="M543 96v54h28V96" fill="#192a37"/>
-    <path d="M486 59h142v14H486Z" fill="url(#media)"/>
-    <path d="M486 76h142M485 209h58m28 0h59M485 216h58m28 0h59"/>
-    <path d="M496 237h13l4 47m105-47h-13l-4 47" stroke="#edf0f0" stroke-width="4"/>
+  <g transform="translate(138 140)">
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path d="M0-92V-67M0 67V92M-92 0H-67M67 0H92" stroke="#c3f56a" stroke-width="4"/>
+    <path d="M0 96v14" stroke="#8ea7b7" stroke-width="1.5"/>
   </g>
-  <path d="M542 212h-9m39 0h9" stroke="#65d2db" stroke-width="9"/>
-  <path d="M557 160V84" stroke="#55deff" stroke-width="3"/>
-  <path d="M557 81l-6 12h12Z" fill="#55deff"/>
-  <path d="M557 179v92" stroke="#ffb669" stroke-width="3" stroke-dasharray="6 4"/>
-  <path d="M557 278l-6-12h12Z" fill="#ffb669"/>
-  <g stroke="#8399a9" stroke-width="1.5">
-    <path d="M631 66h30M573 118h88m-74 94h74M572 253h89"/>
+  <!-- Detail of a vertical seam: dowels locate, bolts clamp. -->
+  <path d="M109 250H134V350H109ZM142 250H167V350H142Z" fill="url(#hatch)" stroke="#acc4d4" stroke-width="2"/>
+  <path d="M138 250V350" stroke="#c3f56a" stroke-width="5"/>
+  <rect x="115" y="264" width="46" height="10" rx="3" stroke="#a5eaff" fill="#328fa9"/>
+  <use href="#bolt" transform="translate(138 318) rotate(90) scale(.85 .72)"/>
+  <path d="M115 269H79M94 318H62M138 349v9" stroke="#95afbe" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="15" fill="#b4ccd9">
+    <text x="138" y="136" text-anchor="middle">Plan</text>
+    <text x="138" y="156" text-anchor="middle">view</text>
+    <text x="24" y="274" fill="#55deff">Dowel</text><text x="24" y="323">M5</text>
+    <text x="183" y="286">Radial</text><text x="183" y="306">flanges</text>
+    <text x="138" y="377" text-anchor="middle" fill="#c3f56a">Gasket strip</text>
   </g>
-  <g font-family="monospace" font-size="16" fill="#b4ccd9">
-    <text x="669" y="71">12″ panel + seal</text>
-    <text x="669" y="123" fill="#55deff">ID 120 · finder</text>
-    <text x="669" y="217">Lid + gasket</text>
-    <text x="669" y="258" fill="#ffb669">ID 100 · solids</text>
+
+  <!-- Section through one axial seam. The pilot has clearance at its tip. -->
+  <g fill="url(#hatch)" stroke="#acc4d4" stroke-width="2">
+    <path d="M331 80H365V148H503V184H383V163H348V184H331Z"/>
+    <path d="M331 192H352V168H379V192H503V228H365V274H331Z"/>
+  </g>
+  <path d="M386 188H503" stroke="#c3f56a" stroke-width="5"/>
+  <use href="#bolt" transform="translate(453 188)"/>
+  <path d="M366 162V112H382M365 178V286H387M453 128V101H477M410 188V321H386" stroke="#95afbe" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="15" fill="#b4ccd9">
+    <text x="300" y="63">Axial flange section</text>
+    <text x="388" y="117">Recess</text>
+    <text x="484" y="106">M5</text>
+    <text x="393" y="291">Pilot lip</text>
+    <text x="300" y="326" fill="#c3f56a">2 mm seal</text>
+    <text x="300" y="377">Keep the bore flush</text>
+  </g>
+
+  <!-- Filter plenum, tangential entry and two-piece spout in section. -->
+  <g stroke-width="2" stroke="#a1b9c6">
+    <path d="M600 61H762V106H600Z" fill="#233d4f" stroke="#d6b88a" stroke-width="4"/>
+    <path d="M604 60H758V76H604Z" fill="url(#media)" stroke="#f3cf9b"/>
+    <path d="M626 106H736V170L698 264V340H664V264L626 170Z" fill="#1c303d"/>
+    <path d="M617 106H662M745 106H700" stroke="#d6b88a" stroke-width="6"/>
+    <path d="M656 101H662V157M706 101H700V157" stroke-width="4"/>
+    <path d="M581 122H641V154H581" fill="#253c4b"/>
+    <path d="M600 117H610V159H600Z" fill="#758e9e"/>
+    <path d="M619 166H743V174H619ZM638 213H724V221H638Z" fill="#46677d"/>
+    <path d="M590 282H664M698 282H754M590 290H664M698 290H754"/>
+    <path d="M611 319h16l4 45m120-45h-16l-4 45" stroke="#edf0f0" stroke-width="4"/>
+    <path d="M657 261h10m28 0h10M657 306h10m28 0h10" stroke-width="7"/>
+  </g>
+  <path d="M665 340H697M664 106H698" stroke="#1c303d" stroke-width="5"/>
+  <path d="M619 170H743M638 217H724M650 279H664M698 279H712M601 79H610M752 79H761M657 261h10m28 0h10M657 306h10m28 0h10" stroke="#c3f56a" stroke-width="3"/>
+  <path d="M581 138H645" stroke="#c3f56a" stroke-width="3"/><path d="M650 138l-12-6v12Z" fill="#c3f56a"/>
+  <path d="M681 157V86" stroke="#55deff" stroke-width="3"/><path d="M681 83l-6 12h12Z" fill="#55deff"/>
+  <path d="M681 181V352" stroke="#ffb669" stroke-width="3" stroke-dasharray="6 4"/><path d="M681 359l-6-12h12Z" fill="#ffb669"/>
+  <path d="M766 68H775M704 101H775M739 137H775M731 192H775M712 238H775M756 286H775M700 339H727M737 339H775M605 160V185H579" stroke="#8399a9" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="15" fill="#b4ccd9">
+    <text x="781" y="73">20″ panel</text>
+    <text x="781" y="106" fill="#55deff">ID 120 tube</text>
+    <text x="781" y="142">Inlet</text>
+    <text x="781" y="197">Upper cone</text>
+    <text x="781" y="243">Lower cone</text>
+    <text x="781" y="291">Sealed lid</text>
+    <text x="781" y="344" fill="#ffb669">ID 100 tip</text>
+    <text x="577" y="204">Split</text><text x="577" y="224">band</text>
   </g>
 </svg>
