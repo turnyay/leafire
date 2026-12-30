@@ -16,6 +16,8 @@ export const shellR = 176
 export const deck = [49 * 25.4, 24.5 * 25.4]
 export const drumH = 27.77 * 25.4
 export const drumR = 21.92 * 25.4 / 2
+// The Ø148 integral lower flange must pass through the stack before the Ø204 foot seats.
+export const lidBore = 150
 export const printColor = '#ddbd90'
 export const socketR = 4.5 * 25.4 / 2
 export const fit = 0.35 // radial clearance, tune to a measured housing and test print

@@ -1,5 +1,5 @@
 import { M, add, union, cyl, tube, box, profile, radial, steel, plywood, black } from './solid.js'
-import { cycloneX, drumH, drumR, printColor, panelClear, shellR } from './layout.js'
+import { cycloneX, drumH, drumR, lidBore, printColor, panelClear, shellR } from './layout.js'
 import { male, female, axialJoint, pocket, buildCourses } from './courses.js'
 
 export function separator() {
@@ -23,10 +23,14 @@ export function separator() {
     ...[-1, 1].map(s => box(s * 209, 0, 435, 39, 94, 14)
       .subtract(box(s * 210, 0, 435, 17, 66, 16)))))
   const holes = radial(8, cyl(drumH - 1, drumH + 43, 4.3).translate([89, 0, 0]))
-  bin('lid', 'Brute lid · through bore', '#f2f2ef', union(tube(drumH, drumH + 12, 56, 285),
+  bin('lid', 'Brute lid · through bore', '#f2f2ef', union(tube(drumH, drumH + 12, lidBore/2, 285),
     tube(680, drumH, drumR, 285)).subtract(holes))
-  bin('disk', 'Plywood load spreader · 18 mm', plywood, tube(drumH + 12, drumH + 30, 56, 254).subtract(holes))
-  bin('plate-seal','Spout foot · 2 mm gasket','#297c77',tube(drumH+30,drumH+32,56,102).subtract(holes))
+  // Two identical compressed face gaskets. Recess the lower one into
+  // the disk to preserve the full outer bearing face and bolt grip.
+  bin('disk', 'Plywood load spreader · 18 mm', plywood, tube(drumH + 12, drumH + 30, lidBore/2, 254)
+    .subtract(cyl(drumH+11,drumH+14,102)).subtract(holes))
+  const faceSeal=tube(drumH+12,drumH+14,lidBore/2,102).subtract(holes)
+  bin('plate-seal','Spout foot · paired face seals','#297c77',union(faceSeal,faceSeal.translate([0,0,18])))
   bin('plate-bolts', '8 × M8 × 60 · plate fasteners', steel, radial(8, union(
     cyl(drumH-18,drumH+42,4),cyl(drumH+42,drumH+48,7,7,6),
     cyl(drumH-2,drumH,12),cyl(drumH-10,drumH-2,7,7,6)).translate([89,0,0])))

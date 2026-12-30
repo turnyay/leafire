@@ -1,18 +1,103 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import parts from '../cad/assembly.js'
 import { cycloneX as X, deck, Y, Z, drumH, railZ, jets, jetAngle, jetPoint, injection,
   arcCenter, arcPoint, turnR, turnStart, mountShift, barrelStations, panelClear } from '../cad/layout.js'
 import { courses, seamCenters } from '../cad/courses.js'
-import { M, Mesh, cyl, box, alongX } from '../cad/solid.js'
+import { M, Mesh, cyl, box, alongX, tube, union } from '../cad/solid.js'
 import { leafPath, airPath } from '../src/flow.js'
 
 const get = id => parts.find(p => p.id === id).solid
 const hits = (id, a, b) => get(id).rayCast(a, b)
 const model = path => readFileSync(`public/model/${path}`)
 const manifest = JSON.parse(model('parts.json'))
+const jobs = JSON.parse(model('schedule.json'))
+const job = key => jobs.find(r=>r.key===key)
+
+test('each BOM ID has primary work or procurement, valid backlinks and packed files', () => {
+  const bundle=unzipSync(model('leafire-cart.zip'))
+  const routes=jobs.map(r=>`/?shop=${r.page}&item=${r.key}`)
+  assert.equal(new Set(routes).size,jobs.length)
+  assert.deepEqual(manifest.map(p=>p.id),[...parts.map(p=>p.id),'test-collar'])
+  for (const [i,p] of manifest.entries()) {
+    assert.equal(+p.number,i+1)
+    assert.deepEqual(p.jobs,routes.filter((_,k)=>jobs[k].ids.includes(i+1)))
+    assert.ok(jobs.some(r=>!r.relatedOnly && r.ids.includes(i+1)),p.id)
+    assert.ok(model(p.file).length>84)
+  }
+  const files=[]
+  for (const r of jobs) {
+    assert.ok(r.ids.length && r.ids.every(n=>manifest[n-1]),r.key)
+    assert.ok(r.qty>0 && r.spec && r.detail && r.source && r.unit && r.scope,r.key)
+    assert.match(r.key,/^[a-z0-9-]+$/)
+    if(!r.file) continue
+    files.push(r.file)
+    const path=r.page==='print'?'stl':r.group==='Sheet seals'?'gaskets':'drawings'
+    assert.deepEqual(model(r.file),Buffer.from(bundle[`${path}/${r.file}`]))
+  }
+  assert.deepEqual(files.sort(),readdirSync('public/model').filter(f=>/\.(stl|svg)$/.test(f)).sort())
+  for(const file of ['bom.csv','to-print.csv','to-make.csv','to-buy.csv','parts.json','schedule.json']) {
+    assert.deepEqual(model(file),Buffer.from(bundle[file]))
+    if(file.endsWith('.csv')) {
+      const count=file==='bom.csv'?manifest.length:jobs.filter(r=>file===`to-${r.page}.csv`).length
+      assert.equal(model(file).toString().split('\r\n').length,count+1)
+    }
+  }
+})
+
+test('physical takeoff counts expand kits, seals and hardware without duplicating bought assemblies',()=>{
+  const prints=jobs.filter(r=>r.page==='print')
+  assert.equal(prints.length,26)
+  assert.equal(prints[0].scope,'Gauge')
+  const slices=JSON.parse(readFileSync('validation.json')).parts
+  for(const row of prints) {
+    const p=manifest[row.ids[0]-1]
+    assert.equal(row.qty,1)
+    assert.ok(p.fabricate && row.file===p.file && slices[row.file].sha256===p.sha256 && row.filamentM>0)
+  }
+  const seals=jobs.filter(r=>r.group==='Sheet seals')
+  assert.equal(seals.length,11)
+  assert.equal(seals.reduce((n,r)=>n+r.qty,0),21)
+  for (const seal of seals) assert.equal(seal.qty,get(seal.key).decompose().length)
+  const quantity=key=>job(key).qty
+  const axial=parts.filter(p=>p.id.startsWith('fasteners-')&&p.id!=='fasteners-1295')
+  const seamCount=courses.length*4
+  const m5=axial.reduce((n,p)=>n+p.solid.decompose().length,0)+seamCount*3
+  assert.equal(m5,68)
+  for(const key of ['course-bolts','course-nuts']) assert.equal(quantity(key),m5)
+  assert.equal(quantity('pins'),2*seamCount)
+  for(const key of ['roof-bolts','roof-inserts']) assert.equal(quantity(key),get('inserts').decompose().length)
+  for(const key of ['base-bolts','base-nuts','base-washers']) assert.equal(quantity(key),get('plate-bolts').decompose().length)
+  for(const key of ['cover-screws','clamp-bolts','clamp-nuts']) assert.equal(quantity(key),4)
+  assert.equal(quantity('blowers'),jets.length)
+  assert.equal(quantity('packs'),jets.length)
+  assert.equal(quantity('wagon'),1)
+  assert.equal(job('wagon').ids.length,18)
+  assert.equal(job('panel').ids.length,2)
+  assert.equal(quantity('feet'),get('mill-support').decompose().length)
+  assert.equal(job('mill-anchors').scope,'Mill option')
+  assert.equal(quantity('angle-screws'),4*2+4*4)
+  assert.equal(quantity('shelf-screws'),2*4+2*2)
+  assert.equal(quantity('support-screws'),2*(quantity('saddle-clips')+quantity('cradle-clips'))+4)
+  assert.equal(quantity('wall-screws'),4*3)
+  assert.equal(quantity('floor-screws'),4*4)
+})
+
+test('wood cut list matches cart solids and shelf access',()=>{
+  const wood=jobs.filter(r=>r.group==='Woodwork')
+  assert.equal(wood.reduce((s,r)=>s+r.qty,0),18)
+  for(const item of wood) {
+    assert.match(model(item.file).toString(),/DO NOT SCALE/)
+    if(!item.key.startsWith('plenum')) assert.equal(item.qty,item.ids.length)
+  }
+  assert.equal(get('plenum').volume(),(530+480)*2*135*25)
+  assert.ok(Math.abs(get('shelf').volume()-(790*490-108*130)*26)<1e-5)
+  assert.equal(hits('shelf',[-175,-118,260],[-175,-118,300]).length,0)
+  assert.deepEqual(get('brace155').boundingBox(),{min:[-729,122.5,20],max:[-468,187.5,264]})
+  assert.ok(Math.abs(get('brace155').volume()-(38*38+38*(223+206))*65)<1e-5)
+})
 
 function reimport(file) {
   const data = model(file)
@@ -205,9 +290,54 @@ test('dust chute clears lid stack and ends 50 mm inside the removable bin', () =
   assert.equal(get('inner-can').boundingBox().max[2]-get('spout-low').boundingBox().min[2],50)
   assert.equal(get('inner-can').boundingBox().min[2], 6)
   assert.equal(get('lid').boundingBox().max[2], drumH+12)
-  assert.equal(get('disk').boundingBox().max[2], get('plate-seal').boundingBox().min[2])
+  assert.equal(get('disk').boundingBox().max[2], get('plate-seal').boundingBox().max[2]-2)
   assert.ok(get('brute').boundingBox().max[0] < 744)
   assert.ok(get('brute').boundingBox().max[1] < deck[1]/2)
+})
+
+test('V3 spout can be inserted; both gasket faces, bolt penetrations and bearing lands close nominally',()=>{
+  const stack=union(get('lid'),get('disk'),get('plate-seal'))
+  const spout=reimport('spout-high.stl')
+  // Continuous travel: the full portion below the foot fits in the swept
+  // cylinder. Check the mesh envelope and stack separately, not just final fit.
+  const lower=spout.intersect(box(X,0,650,220,220,174))
+  const extent=lower.boundingBox()
+  assert.ok(Math.abs(extent.max[0]-extent.min[0]-148)<0.001)
+  assert.ok(lower.subtract(cyl(580,740,74.1).translate([X,0,0])).volume()<0.001)
+  assert.ok(stack.intersect(cyl(580,760,74.9).translate([X,0,0])).volume()<0.001)
+  assert.equal(job('plate-seal').file,'plate-seal-v3.svg')
+  assert.equal(job('plate-seal').qty,2)
+  assert.ok(!readdirSync('public/model').includes('plate-seal.svg'))
+  const loops=model(job('plate-seal').file).toString().match(/M[^Z]+/g)
+  const widths=loops.map(path=>{
+    const x=path.slice(1).split('L').map(pt=>Number(pt.split(',')[0]))
+    return Math.max(...x)-Math.min(...x)
+  }).sort((a,b)=>b-a)
+  assert.deepEqual(widths.slice(0,2),[204,150])
+  assert.ok(widths.length===10 && widths.slice(2).every(w=>Math.abs(w-8.6)<0.01))
+  // With the lower gasket let into the underside of the disk, both faces
+  // must have backing everywhere, including the eight bolt lands.
+  for(const gasket of get('plate-seal').decompose()) {
+    assert.ok(Math.abs(gasket.volume()/2-14549)<16) // faceted cylinders
+    const {min,max}=gasket.boundingBox()
+    const below=min[2]<drumH+20 ? get('lid'):get('disk')
+    const above=max[2]<drumH+20 ? get('disk'):get('spout-high')
+    for(const [offset,support] of [[-2,below],[2,above]]) {
+      assert.ok(gasket.translate([0,0,offset]).subtract(support).volume()<0.001)
+    }
+  }
+  // Two circumferential barriers inside and outside the pitch circle,
+  // and the foot spans the clearance annulus from the spout wall outward.
+  const closed=union(stack,get('plate-bolts'),get('spout-high'))
+  for(const [z,h,ri,ro] of [[0,42,75,84.65],[0,42,93.45,102],[32,10,50,84.65]]) {
+    assert.ok(tube(drumH+z,drumH+z+h,ri,ro).translate([X,0,0]).subtract(closed).volume()<0.001)
+  }
+  for(let i=0;i<8;i++) {
+    const at=[X+89*Math.cos(i*Math.PI/4),89*Math.sin(i*Math.PI/4),drumH]
+    assert.ok(cyl(-2,0,11.99).translate(at).subtract(get('plate-bolts')).volume()<0.001)
+    assert.ok(tube(0,1,4.31,12).translate(at).subtract(get('lid')).volume()<0.001)
+    assert.ok(cyl(42,45,5.9).translate(at).subtract(get('plate-bolts')).volume()<0.001)
+  }
 })
 
 test('no direct bypass around media, finder or plenum; top open', () => {

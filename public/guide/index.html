@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10161c">
-  <title>Cart shop manual · Leafire V2</title>
+  <title>Cart shop manual · Leafire V3</title>
   <link rel="stylesheet" href="guide.css">
   <script src="guide.js" defer></script>
 </head>
@@ -36,7 +36,7 @@
     </aside>
     <main id="manual">
       <section id="overview">
-        <div class="eyebrow">01 &nbsp;/&nbsp; Leaf collection &emsp;<span class="caution">V2 prototype</span></div>
+        <div class="eyebrow">01 &nbsp;/&nbsp; Leaf collection &emsp;<span class="caution">V3 prototype</span></div>
         <h1>Cart shop manual</h1>
         <p class="intro">Two blowers drive one pickup wand. Build the air path first, measure what reaches the hose, then decide whether to add the mulcher.</p>
         <figure class="plate">
@@ -46,7 +46,7 @@
         <h2>Follow the air</h2>
         <p>Leaves enter a 4 ft wand, pass through one 2½ in hose and expand into a 4 in barrel. Two independent Milwaukee 2724 blowers inject clean air downstream at successive stations. Their fans are outside the debris path. The second jet receives the first jet’s air <em>and</em> the entrained flow.</p>
         <p>From the nylon-line chamber outlet through both bends and the tangential cyclone inlet, the clear bore stays <strong>4 in (101.6 mm)</strong>. The cyclone shell splits into three printable courses of four quadrants each. Solids spiral down into the 10 gal insert. Air turns up through the central tube (the vortex finder) into a gasketed plywood plenum and out through the filter. The surrounding 32 gal BRUTE is not a pressure vessel.</p>
-        <div class="warning"><strong>Start with an unpowered mock-up.</strong> V2 is not certified. Flow, separation and structural capacity are unverified. Milwaukee specifies only recommended attachments; this manifold and trigger linkage are experimental. Establish compatibility, containment, stop controls and pressure limits before powered work. Without those checks, keep the tools off and use a rated air-test rig. Never power a printed flail rotor.</div>
+        <div class="warning"><strong>V2 Ø112 lid template is obsolete.</strong> The printed flange cannot pass through it. Use the <a href="#lid-stack">V3 Ø150 opening and two face seals</a>. Start with an unpowered mock-up. Flow, separation and structural capacity are unverified. Milwaukee specifies only recommended attachments; this manifold and trigger linkage are experimental. Establish compatibility, containment, stop controls and pressure limits before powered work. Without those checks, keep the tools off and use a rated air-test rig. Never power a printed flail rotor.</div>
       </section>
 
       <section id="flow">
@@ -99,7 +99,7 @@
         <h2>Dimensions &amp; fit</h2>
         <p>These are model references, not drilling templates. Measure the actual tools, molded handles, taper and cuffs first. ID means clear inside diameter; OD means outside diameter. Coordinates are in millimeters: the deck spans X −500.6 to +744 and Y ±311.15, with Z up from its top. To mark X from the upstream edge, add 500.6.</p>
         <table>
-          <caption>V2 cart model · nominal millimeters, subject to revision</caption>
+          <caption>V3 cart model · nominal millimeters, subject to revision</caption>
           <thead><tr><th>Station</th><th>Reference</th><th>Check on the bench</th></tr></thead>
           <tbody>
             <tr><td>Wood deck</td><td>1,244.6 × 622.3<br>Ø330.2 wheels</td><td>49 × 24½ in; 13 in wheels. Check full steering travel.</td></tr>
@@ -130,6 +130,15 @@
       <section id="parts">
         <div class="eyebrow">04 &nbsp;/&nbsp; Procurement</div>
         <h2>Bill of materials</h2>
+        <p><a href="../?shop=parts">Individual Parts</a> maps each model number to its work and order lines.
+          Use <a href="../?shop=print">To Print</a> for individual STLs,
+          <a href="../?shop=make">To Make</a> for the wood drawings, cuts and seal patterns, and
+          <a href="../?shop=buy">To Buy</a> for hardware counts, stock and consumables.
+          Each menu has a CSV download. The cart ZIP includes all four tables.</p>
+        <p class="note">Use the cart schedule as the one-cart takeoff, not the sum of this sourcing table and that schedule.
+          Do not buy an axle for a complete wagon or an impeller for a complete tool.
+          Spare, shop, air-trial and optional mill rows are labeled separately. The DIY chassis below is an alternative, not part of the modeled wagon.
+          The <a href="../line/index.html">Line bench</a> has its own files.</p>
         <p>Quantities are for one cart. Product links go to Home Depot US; check the model and local stock. The listings identify parts, not approval for this assembly. Buy the measuring and mock-up parts before committing to the powered hardware.</p>
         <table class="bom">
           <caption>Stock parts · choose one chassis</caption>
@@ -145,9 +154,9 @@
             <tr><td>1–2</td><td><a href="https://www.homedepot.com/p/Rubbermaid-Commercial-Products-Brute-10-Gal-White-Plastic-Round-Trash-Can-RCP2610WHI/204656673">White 10 gal · RCP2610WHI</a></td><td>Item 204656673. One open insert; optional spare for swaps.</td></tr>
             <tr><td>1 + spare</td><td>20 × 20 × 2 in MERV 8 panel</td><td>Nominal size. Confirm actual frame, pressure drop and dust suitability before ordering. Not rated containment.</td></tr>
             <tr><td>1</td><td><a href="https://www.homedepot.com/p/GORILLA-CARTS-1-200-lbs-Heavy-Duty-Steel-Utility-Cart-GOR1201B/315979458">GOR1201B · 315979458</a></td><td>Rolling base option with handle and 13 in wheels. Add chocks.</td></tr>
-            <tr><td>1 sheet</td><td><a href="https://www.homedepot.com/p/3-4-in-x-4-ft-x-8-ft-Sanded-Plywood-Actual-0-703-in-x-48-in-x-96-in-690053/100478798">Nominal ¾ in plywood · 690053</a></td><td>4 × 8 ft. Deck, lid doubler, trigger bar and templates. Verify actual thickness; seal cut edges.</td></tr>
+            <tr><td>1 sheet</td><td><a href="https://www.homedepot.com/p/3-4-in-x-4-ft-x-8-ft-Sanded-Plywood-Actual-0-703-in-x-48-in-x-96-in-690053/100478798">Nominal ¾ in plywood · 690053</a></td><td>4 × 8 ft. Deck and trigger bar size reference only. Listed 0.703 in is thinner than the modeled 19.05 mm. Buy finished sizes in To Buy; the disk uses separate 18 mm stock.</td></tr>
             <tr><td>4</td><td><a href="https://www.homedepot.com/p/SNAP-LOC-Air-Ride-6-in-Pneumatic-Swivel-Plate-Caster-with-300-lbs-Load-Rating-SLAC6ARS/206603238">6 in pneumatic</a> or <a href="https://www.homedepot.com/p/SNAP-LOC-6-in-All-Terrain-Solid-Rubber-Swivel-Caster-with-Brake-SLAC6ATSB/206603239">braked solid</a></td><td>DIY chassis only. Match heights; choose brakes and use chocks. Neither is the modeled 13 in wheel.</td></tr>
-            <tr><td>1 pair</td><td><a href="https://www.homedepot.com/p/Everbilt-3-in-Zinc-Plated-Non-Removable-Pin-Narrow-Utility-Hinge-2-Pack-29337/314151495">3 in hinges · 29337</a></td><td>For a removable, spring-return mock-up, not a latch.</td></tr>
+            <tr><td>1</td><td>Return hinge · match by measurement</td><td>One pivot with two independent springs. A generic 3 in hinge is not a verified fit for the narrow paddle.</td></tr>
             <tr><td>1 roll</td><td><a href="https://www.homedepot.com/p/MaxPower-0-095-in-Dia-855-ft-L-Round-Trimmer-Line-333695/316131010">0.095 in round line · 333695</a></td><td>≈2.4 mm. Only use nylon specified for the validated head.</td></tr>
             <tr><td>1 spool</td><td><a href="https://www.homedepot.com/p/Weller-Electrical-Solder-Wire-1-6mm-0-063-in-85g-3-oz-WLWIREL1630/335953663">Weller electrical solder</a></td><td>Rosin core, lead-free. Flail motor tabs only if solder-rated.</td></tr>
           </tbody>
@@ -168,16 +177,31 @@
             <tr><td>Vertical radial seam</td><td>3 × M5 × 25</td><td>Two Ø5 × 14 mm dowels and a profiled gasket strip.</td></tr>
             <tr><td>Horizontal course or spout flange</td><td>8 × M5 × 25</td><td>Male pilot lip, mating recess and continuous ring gasket.</td></tr>
             <tr><td>Inlet course to roof</td><td>8 × M5 × 20</td><td>Piloted gasket joint with blind M5 inserts in the plywood.</td></tr>
-            <tr><td>Spout foot to lid</td><td>8 × M8 × 60</td><td>178 mm pitch-circle diameter, foot gasket and plywood doubler.</td></tr>
+            <tr><td>Spout foot to lid</td><td>8 × M8 × 60</td><td>178 mm pitch-circle diameter, two face seals, eight bonded sealing washers and plywood doubler.</td></tr>
           </tbody>
         </table>
         <p>Course and spout seals are <strong>2 mm thick when compressed</strong>. Choose stock for that installed thickness. Include matching nuts for through-bolts and verify engagement with the actual hardware and gasket stack.</p>
-        <p>The cart ZIP includes 11 SVG cut patterns showing compressed geometry only: cut four copies of each radial <code>*-seals.svg</code> pattern and one copy of each remaining SVG.</p>
+        <p>11 gasket patterns yield 21 pieces: four copies of each radial <code>*-seals.svg</code>, two of <code>plate-seal-v3.svg</code> and one of each remaining gasket. SVGs show compressed geometry only.</p>
+        <h3 id="lid-stack">V3 lid interface · replace the Ø112 template</h3>
+        <p>The Ø148 lower flange of part 008 passes through the Ø150 lid, disk and both seals with 1 mm nominal radial clearance. The 100 mm flow bore stays inside the unbroken spout. Only the Ø204 foot bears on top. Cut the <a href="../?shop=make&amp;item=disk">18 mm plywood disk</a> with a Ø204 × 2 mm underside recess. From below: 12 mm assumed lid, 2 mm compressed <a href="../?shop=make&amp;item=plate-seal">face seal</a>, 16 mm remaining wood, second 2 mm seal, 10 mm foot. Total grip 42 mm. Dry-fit before sealing the wood, including the exposed bore.</p>
+        <p>The 27 mm radial land provides about 14,549 mm² nominal face contact per gasket after holes. Eight Ø8.6 holes at R89 leave 9.7 mm to the bore and 8.7 mm to the outer seal edge. Each Ø24 bonded washer under a lid nut has only 2 mm to the opening and 1 mm to the projected foot edge. Seal at each shank; check actual compression, gasket growth, thread engagement, flatness and pull-through. A rib, tolerance shift or oversized washer may invalidate this layout.</p>
+        <p class="note">The two continuous seals close the modeled path between the can and the outside of the stack. Nominal contact is not a leak test. Independently support the head, check the perimeter seal and all penetrations on a suitable rated test setup. Do not infer a pressure or load rating.</p>
       </section>
 
       <section id="assembly">
         <div class="eyebrow">05 &nbsp;/&nbsp; Mechanical work</div>
         <h2>Assembly order</h2>
+        <h3>Wagon build · cut and fit first</h3>
+        <p>Open the <a href="../?shop=make&amp;item=deck">deck plan</a>, <a href="../?shop=make&amp;item=post">post layout</a>,
+          <a href="../?shop=make&amp;item=tie">cross ties</a>, <a href="../?shop=make&amp;item=brace">knee profile</a> and
+          <a href="../?shop=make&amp;item=shelf">shelf plan</a>. Choose Drawing for the A3 sheet. Use the dimensions, not the printed scale.
+          Deck top is Z 0; mount the four 226 mm posts, then the 38 mm ties and 26 mm shelf for a 290 mm work surface.
+          Fit both 65 mm thick knees tight between the rear posts and the underside of the overhang before loading the shelf.
+          Keep the 108 × 130 sump opening clear. The nearer tie projects 2.5 mm beneath its edge; check cup removal before fastening.</p>
+        <div class="warning"><strong>Proposed joinery only.</strong> Wood fasteners and brackets are estimates, not drilled into the model.
+          Template every connection against approved mounting points and check edge distances, pilot sizes, splitting, interference, pull-out, deflection and rail capacity.
+          The shelf extends 274.4 mm past the bed; the guard extends about 289 mm. These dimensions do not establish a safe load.
+          Verify empty and full stability and provide independent support for the separator before operation.</div>
         <p>Remove both packs and disconnect the motor supply. Make a full-size cardboard plan including handles, steering, service access and the projected center of gravity. Mark each mating pair. A dry fit should come apart without prying.</p>
         <p class="note"><strong>Stock correction.</strong> The original 24 × 24 in plywood square cannot cover even the short deck. That version needs at least a 36 × 24 in top and 2 × 36 + 3 × 21 = 135 in of 2×4 before saw cuts: 11 ft 3 in, or two 8 ft boards minimum. The full plan below needs 162½ in for the bare frame. Two 8 ft boards can supply it; the third covers blocking and waste.</p>
         <ol class="steps">
@@ -194,7 +218,7 @@
         <ol class="steps" start="6">
           <li><h3>Dry-fit the full-bore riser</h3><p>Set the lower bend at X −40 and support the upright at X 80. Keep Y −120 through both turns. Set the upper outlet at X 200, Z 1200, facing +X. The 570 mm between bend tangencies is not a cut length: check actual socket depths, wall thickness and engagement. Leave room to release the split band at X 227, only 27 mm beyond the upper tangent. Brace the run against separation.</p></li>
           <li><h3>Print and join the quadrants</h3><p>All 26 V2 STLs, including the gauge, passed mesh checks. That does not verify physical fit or strength. The 15 cyclone prints have a maximum footprint of 204 × 204 mm and maximum height of 205 mm. Check usable travel, support and brim in the slicer. Print coupons for dowels, pilot lips and bolt holes first. Label each course’s quadrants in order and inspect for warp, cracks and layer separation.</p><p>Make each ring on a flat surface. Align adjacent vertical radial flanges with dowels, seat a gasket strip along each seam and draw the flanges together evenly with M5 bolts. Check roundness and smooth internal joints before stacking. Do not pull a warped shell into shape with bolts.</p></li>
-          <li><h3>Fit the two-piece spout</h3><p>Transfer the spout center to the reinforced lid with the insert in place. Cut to the actual bulkhead and gasket pattern, not the 100 mm flow ID. Pass the upper section through from above, seal the foot to the doubler and bolt through the lid. Fit the lower extension from below with its pilot and seal. Check the tip sits 50 mm below the insert rim and mark a maximum fill line well below it.</p></li>
+          <li><h3>Fit the two-piece spout</h3><p>Transfer the spout center to the reinforced lid with the insert in place. Follow the <a href="#lid-stack">V3 stack and seal order</a>. Pass the upper section through from above and bolt through the lid. Fit the lower extension from below with its pilot and seal. Check the tip sits 50 mm below the insert rim and mark a maximum fill line well below it.</p></li>
           <li><h3>Stack and align the three courses</h3><p>Support the lower cone over the spout and seat the upper cone, then the inlet course. At each axial flange, align the male pilot lip with its female recess and fit the ring gasket. Check that the pilots center the joint without bottoming out before the seal compresses. Meet the vertical strips without gaps or double thickness. Align the inlet to the riser without side load, tighten the M5 bolts in opposing passes and close the split-band union.</p></li>
           <li><h3>Seal the roof and plenum</h3><p>Fit the blind inserts from below without breaking through the plywood. Seat the finder from above against its compression seal. Gasket the roof to the inlet course, use the shorter M5 bolts and verify they do not bottom in the inserts. Seal the plenum seams. Leave a 480 mm square opening. Point the panel arrow out, gasket all four edges and retain the frame against lift. The clean face must vent freely away from people and blower intakes.</p></li>
           <li><h3>Rehearse the can swap</h3><p>Isolate all power, wait for zero motion and pressure, support the entire head and release the inlet split band. Lift lid, spout and separator together by more than the 50 mm overlap until the spout clears the inner rim. Continue lifting until the spout clears the outer rim before moving the head to a stable stand. Lift the white can straight out. Refit it empty, inspect the seals and reconnect. Do not lift by a printed fitting or reach under a suspended head.</p></li>
@@ -274,7 +298,7 @@
           <dt>4 × XC8.0</dt><dd>At 18 V nominal, 8 Ah means 144 Wh per pack. Four give 576 Wh nameplate. For 25 minutes continuous, that permits at most 1,382 W combined average before losses, or about 691 W per blower if balanced. The flail is separate.</dd>
         </dl>
         <p>Two tools run together, so four charged packs give <strong>two paired runs</strong>. If the original 12–18 minute assumption holds, that is 24–36 minutes, not a guaranteed 25. Each pair needs to last at least 12½ minutes for continuous duty. Time the weaker pack under actual load and allow for temperature, cooldown and swaps. Start charged; do not count on replenishing packs mid-run.</p>
-        <h3>What still needs checking on V2</h3>
+        <h3>What still needs checking on V3</h3>
         <p>Parallel blower axes at 187 mm pitch give 187 sin 76° − 5.87 × 25.4 ≈ <strong>32.3 mm nominal casing gap</strong> before straps, ribs and movement. Check both tools and the sleeve bands together. A static gap is not vibration clearance.</p>
         <p>Section the jet ports and overlay the cyclone bolt patterns before printing. For through-bolts, check the compressed stack, nut, any washers and required exposed threads. Check blind insert depth separately. Printed parts have no established pressure rating here.</p>
         <p>The 480 × 480 mm opening is about <strong>2.48 ft²</strong>. At an illustrative 400 CFM combined, mean face speed is about 161 fpm if the whole opening is clear. MERV 8 describes particle efficiency, not pressure drop. Select by published drop at combined flow, dust suitability, usable area and seal quality. The rating alone does not make exhaust safe indoors. Keep dust collection separate from heated work. For the downstream bench, see the <a href="../line/index.html">Line guide</a>.</p>

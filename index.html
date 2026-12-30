@@ -3,23 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leafire · Twinjet cart V2</title>
+  <title>Leafire · Twinjet cart V3</title>
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/shop.css">
 </head>
 <body>
   <header>
     <strong><i data-lucide="leaf"></i>Leafire</strong>
     <nav><a aria-current="page" href="/">Cart</a><a href="/guide/index.html">Guide</a><a href="/line/index.html">Line</a><a href="/audit/index.html">Audit</a></nav>
-    <a class="download" href="/model/leafire-cart.zip" download><i data-lucide="download"></i><span>Cart files</span></a>
+    <a class="download" href="/model/leafire-cart.zip" download="leafire-cart-v3.zip" aria-label="Download V3 cart files"><i data-lucide="download"></i><span>Cart files · V3</span></a>
   </header>
   <main>
     <canvas aria-label="Interactive Twinjet assembly"></canvas>
-    <div id="heading"><small>V2 / FULL-BORE TRANSFER</small><h1>Twinjet cart</h1><p>24° jets · 4 in discharge</p></div>
+    <div id="heading"><small><a href="/guide/index.html#lid-stack">V3 / Ø112 LID TEMPLATE OBSOLETE ↗</a></small><h1>Twinjet cart</h1><p>24° jets · 4 in discharge</p></div>
     <div id="toolbar">
       <button id="layers"><i data-lucide="layers"></i>Layers</button>
-      <button id="parts"><i data-lucide="list"></i>Parts</button>
       <button id="home" title="Reset camera"><i data-lucide="scan"></i></button>
     </div>
+    <div id="shop-tabs" role="navigation" aria-label="Cart workshop">
+      <a href="/" id="back"><i data-lucide="arrow-left"></i>Cart</a>
+      <a id="parts" href="/?shop=parts"><i data-lucide="boxes"></i>Individual Parts</a>
+      <a href="/?shop=print"><i data-lucide="printer"></i>To Print</a>
+      <a href="/?shop=make"><i data-lucide="hammer"></i>To Make</a>
+      <a href="/?shop=buy"><i data-lucide="shopping-cart"></i>To Buy</a>
+    </div>
+    <section id="inventory" aria-label="Select a part">
+      <div class="summary"><button id="browse" aria-expanded="false" aria-controls="items"></button>
+        <a id="sheet" download><i data-lucide="download"></i>CSV</a></div>
+      <div class="filters">
+        <input type="search" id="search" aria-label="Search items" placeholder="Name, ID or size…">
+        <select id="group" aria-label="Filter by group"></select>
+      </div>
+      <div id="items"></div>
+    </section>
+    <div id="viewport-actions">
+      <button id="isolated">Isolate</button><button id="context">On cart</button>
+      <button id="drawing">Drawing</button><button id="fit" aria-label="Frame selection"><i data-lucide="scan"></i></button>
+    </div>
+    <div id="paper" hidden></div>
+    <div id="view-note"></div>
+    <section id="details" aria-label="Item details"></section>
     <aside hidden><div class="row"><b></b><button id="close" aria-label="Close panel"><i data-lucide="x"></i></button></div><div id="panel"></div></aside>
     <div id="loading">Loading assembly…</div>
     <div id="tip" hidden></div>
@@ -29,7 +52,7 @@
       <button data-mode="jets">Jet joints</button><button data-mode="cyclone">Cyclone</button><button data-mode="service">Service</button>
     </div>
     <div id="caption" aria-live="polite"></div>
-    <div id="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+    <div id="hint">Drag to orbit · Scroll to zoom · Double-click a part to isolate</div>
     <div id="transport">
       <button id="play" aria-label="Pause animation"><i data-lucide="pause"></i></button>
       <span id="time"></span><input id="seek" type="range" min="0" max="16" step="0.01" aria-label="Animation time">

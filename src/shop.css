@@ -1,0 +1,98 @@
+#heading a { color:#ffcf98; pointer-events:auto; width:fit-content }
+#heading a:hover { text-decoration:underline }
+#shop-tabs { display:flex; flex-direction:column; top:calc(4% + 130px); left:3vw; gap:4px;
+  padding:5px; background:#101820ed; border:1px solid var(--edge); border-radius:12px }
+#shop-tabs a { padding:10px; font-size:13px; border-radius:7px; white-space:nowrap }
+#shop-tabs a:hover,#shop-tabs [aria-current=page] { background:#2a383f; color:var(--lime) }
+#shop-tabs svg { color:var(--lime) }
+main:not(.catalog) :is(#inventory,#viewport-actions,#paper,#view-note,#details,#back) { display:none }
+.catalog > :not(canvas,#tip,#inventory,#viewport-actions,#shop-tabs,#paper,#view-note,#details) { display:none }
+main.catalog { display:grid; grid-template-columns:clamp(284px,23vw,380px) minmax(0,1fr) clamp(300px,25vw,430px);
+  grid-template-rows:58px minmax(0,1fr); background:radial-gradient(ellipse at center,#364750,#17232b 72%) }
+.catalog > :is(#shop-tabs,#inventory,#details,#viewport-actions,#view-note,#paper) { position:static; min-width:0; min-height:0 }
+.catalog #shop-tabs { grid-area:1/1/2/-1; flex-direction:row; gap:10px; align-items:center; background:#121a21;
+  border:none; border-bottom:1px solid var(--edge); border-radius:0; padding-left:16px }
+.catalog #back { margin-right:1vw; color:var(--ink) }
+.catalog :is(canvas,#viewport-actions,#view-note,#paper) { grid-area:2/2; min-height:0; min-width:0 }
+.catalog canvas { width:100%; height:100%; align-self:stretch }
+#viewport-actions,#view-note { place-self:start center; z-index:1 }
+#viewport-actions { margin:16px 0; display:flex; gap:4px; background:#101820ed; border:1px solid var(--edge);
+  padding:4px; border-radius:10px }
+#viewport-actions button { padding:8px 10px; background:transparent; border:none; font-size:13px }
+#viewport-actions [aria-pressed=true] { background:#364650; color:white }
+#view-note { align-self:end; text-align:center; margin:10px; pointer-events:none; padding:6px 10px;
+  color:#c0cbd2; font-size:12px; background:#172128e6; border-radius:6px }
+#paper { padding:78px 10px 54px; background:#25333c }
+#paper a,#paper img { width:100%; height:100%; object-fit:contain; background:white; border-radius:6px; cursor:zoom-in }
+#inventory,#details { background:#111920; scrollbar-color:#384650 transparent; scrollbar-width:thin }
+#inventory { grid-area:2/1; border-right:1px solid var(--edge); display:flex; flex-direction:column }
+#details { grid-area:2/3; padding:26px 22px; overflow:auto; border-left:1px solid var(--edge); line-height:1.55 }
+.summary,.filters,.entry { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.summary { margin:14px 16px 10px }
+#browse { padding:0; font-weight:650; font-size:15px; border:none; color:white; background:none }
+#sheet,.entry a[download] { font-size:12px; gap:4px; color:var(--lime) }
+.filters { padding:0 14px 14px }
+.filters input,.filters select { min-width:0; background:#0d1318; color:var(--ink); border:1px solid var(--edge);
+  padding:10px; border-radius:7px; font:13px system-ui }
+.filters input { flex:1 }
+.filters select { width:42% }
+#items { overflow:auto; border-top:1px solid var(--edge); scrollbar-width:thin }
+#items p { margin:16px }
+.entry { border-bottom:1px solid #ffffff0f; gap:0 }
+.entry:has([aria-current=true]) { background:#26362f; box-shadow:inset 3px 0 var(--lime) }
+.entry:has([aria-current=true]) .pick { color:white }
+.entry .pick { flex:1; padding:12px 6px 12px 15px; color:#d3dce2; font-size:13px }
+.entry .pick:hover { color:var(--lime) }
+.entry em { display:block; font-size:11px; font-style:normal; color:var(--muted); margin-top:4px; text-transform:capitalize }
+.entry small { min-width:34px; letter-spacing:0 }
+.entry a[download] { padding:14px 10px; font-size:11px }
+#details h2 { font-size:24px; line-height:1.16; letter-spacing:-.03em; margin:10px 0 }
+#details small,#details h3 { text-transform:uppercase; letter-spacing:.08em; font:600 11px ui-monospace,monospace }
+#details h3 { color:var(--muted); border-top:1px solid var(--edge); padding-top:16px; margin:20px 0 8px }
+#details .spec { color:white; font-weight:550 }
+#details p { margin:11px 0; color:#c2cdd3 }
+#details .note { font-size:12px; color:var(--muted) }
+#details .notice { font-size:13px; border-left:2px solid #ffbf78; padding-left:10px; color:#ffcf98 }
+#details a { color:var(--lime); padding:6px 0; font-size:13px }
+#details a[download] { background:var(--lime); color:#11210c; padding:11px; border-radius:7px; justify-content:center; margin:16px 0 }
+#details .quantity { color:#edffca; font-weight:650 }
+.option { font-size:11px; font-weight:500; color:#ffcf98; margin-left:6px }
+#tip { max-width:min(90vw,320px) }
+@media(max-width:1130px) {
+  main:not(.catalog) #shop-tabs { top:138px; flex-direction:row; left:50%; transform:translateX(-50%) }
+  main:not(.catalog) #shop-tabs a { padding:7px; font-size:12px }
+  main:not(.catalog) #explode { top:192px }
+  #viewport-actions button { font-size:12px; padding:8px 7px }
+}
+@media(max-width:840px) {
+  main.catalog { height:auto; overflow:visible; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto clamp(300px,44dvh,470px) auto }
+  .catalog #shop-tabs { padding:6px; gap:2px; justify-content:space-between }
+  .catalog #shop-tabs a { padding:9px 6px; font-size:12px; gap:4px }
+  #inventory { grid-area:2/1; border-right:none }
+  .summary { margin:6px 14px }
+  #browse { font-size:14px; padding:8px 0 }
+  #browse:after { content:'▾'; color:var(--lime) }
+  .expanded #browse:after { content:'▴' }
+  #inventory:not(.expanded) :is(#items,.filters) { display:none }
+  #items { max-height:34dvh }
+  .catalog :is(canvas,#viewport-actions,#view-note,#paper) { grid-area:3/1 }
+  #viewport-actions { margin-top:8px }
+  #view-note { margin:4px 0; font-size:11px }
+  #paper { padding:58px 8px 34px }
+  #details { grid-area:4/1; overflow:visible; border-left:0; padding:18px }
+  #details h2 { font-size:22px }
+}
+@media(max-width:620px) {
+  #shop-tabs a svg { display:none }
+  #shop-tabs #back svg { display:block }
+  #shop-tabs #back { font-size:0; margin-right:0 }
+  main:not(.catalog) #shop-tabs a { padding:7px 6px }
+}
+@media(max-width:380px) {
+  #shop-tabs a,.catalog #shop-tabs a,main:not(.catalog) #shop-tabs a { font-size:11px; padding:8px 4px }
+  header { gap:2vw }
+  nav { font-size:12px; gap:2vw }
+  #modes button { padding:9px 4px; font-size:10px }
+  .legend { display:none }
+}

@@ -6,6 +6,8 @@ import { STLExporter } from 'three/addons/exporters/STLExporter.js'
 import parts from './assembly.js'
 import { tube } from './solid.js'
 import { socketR, fit, cycloneX } from './layout.js'
+import { schedule } from './schedule.js'
+import { wood } from './wood.js'
 
 // The viewer and the archive consume the very same binary STLs (mm, Z up).
 const output = 'public/model'
@@ -36,8 +38,11 @@ for (const { solid, ...part } of [...parts, gauge]) {
   }
   const side=part.id.endsWith('-seals')
   if(side || part.id.startsWith('seal-') || ['plate-seal','gasket','seal'].includes(part.id)){
-    part.pattern=`${part.id}.svg`
-    const bytes=pattern(solid,side)
+    const pair=part.id==='plate-seal'
+    part.pattern=pair?'plate-seal-v3.svg':`${part.id}.svg`
+    const bytes=pattern(pair?solid.decompose()[0]:solid,side)
+    const [,w,h]=Buffer.from(bytes).toString().match(/width="([\d.]+)mm" height="([\d.]+)mm"/)
+    part.sheetSize=[w,h].map(n=>+(n-2).toFixed(2)) // exclude the 1 mm template margin
     archive[`gaskets/${part.pattern}`]=bytes
     writeFileSync(`${output}/${part.pattern}`,bytes)
   }
@@ -53,25 +58,44 @@ for (const { solid, ...part } of [...parts, gauge]) {
     sha256: createHash('sha256').update(bytes).digest('hex'),
     volumeCm3: +(solid.volume() / 1000).toFixed(2) })
 }
-const json = JSON.stringify(manifest, null, 2)
-// This ignored output directory is owned by the generator. Do not let Vite
-// copy retired adapters or old split meshes into a subsequent release.
-const current=new Set(manifest.flatMap(p=>[p.file,p.pattern]))
-for (const file of readdirSync(output)) {
-  if (/\.(stl|bin|svg)$/.test(file) && !current.has(file)) unlinkSync(`${output}/${file}`)
-}
-writeFileSync(`${output}/parts.json`, json)
-archive['parts.json'] = strToU8(json)
-const bom = ['ID,part,name,group,source,x_mm,y_mm,z_mm,filename', ...manifest.map(p =>
-  [p.number,p.id,`"${p.name}"`,p.group,p.fabricate ? 'print' : p.pattern ? 'sheet' : 'reference',...p.size,p.fabricate ? p.file : p.pattern || ''].join(','))].join('\n')
-archive['bom.csv'] = strToU8(bom)
-writeFileSync(`${output}/bom.csv`,bom)
+let slices
 if (existsSync('validation.json')) {
   const data=readFileSync('validation.json')
   const { parts: results }=JSON.parse(data)
   if (manifest.filter(p=>p.fabricate).every(p=>results[p.file]?.sha256===p.sha256)) {
     archive['validation.json']=data
+    slices=results
   } else console.warn('Cart meshes changed. Repeat tests/slice.py before sharing the print set.')
+}
+const rows=schedule(manifest,slices,readFileSync('public/guide/index.html','utf8'))
+const link = row => `/?shop=${row.page}&item=${row.key}`
+const csv = records => records.map(row=>row.map(v=>`"${String(v??'').replaceAll('"','""')}"`).join(',')).join('\r\n')
+const save = (file,text,path=file) => {
+  archive[path]=strToU8(text)
+  writeFileSync(`${output}/${file}`,archive[path])
+}
+for(const item of wood) save(`cut-${item.key}.svg`,item.svg,`drawings/cut-${item.key}.svg`)
+for(const p of manifest) {
+  const matches=rows.filter(r=>r.ids.includes(+p.number))
+  if(!matches.some(r=>!r.relatedOnly)) throw Error(`Missing fabrication or supply line for ${p.id}`)
+  p.jobs=matches.map(link)
+}
+save('schedule.json', JSON.stringify(rows,null,2))
+save('parts.json', JSON.stringify(manifest,null,2))
+save('bom.csv',csv([['ID','part','name','group','source','x_mm','y_mm','z_mm','filename','viewer','schedule links'],
+  ...manifest.map(p=>[p.number,p.id,p.name,p.group,p.fabricate?'print':p.pattern?'sheet':'reference',
+    ...p.size,p.fabricate?p.file:p.pattern,`/?shop=parts&item=${p.number}`,p.jobs.join(' ')])]))
+for(const page of ['print','make','buy']) {
+  save(`to-${page}.csv`,csv([['item','section','scope','quantity','unit','description','dimensions / spec','instructions',
+    'supplier / shop','source URL','model IDs','relation','download','viewer','dry slice filament m'],
+  ...rows.filter(r=>r.page===page).map(r=>[r.key,r.group,r.scope,r.qty,r.unit,r.name,r.spec,r.detail,r.source,r.url,
+    r.ids.map(id=>manifest[id-1].number).join(' '),r.relatedOnly?'related site only':'modeled',r.file,link(r),r.filamentM])]))
+}
+// This ignored output directory is owned by the generator. Do not let Vite
+// copy retired adapters or old split meshes into a subsequent release.
+const current=new Set([...manifest.map(p=>p.file),...rows.map(r=>r.file)])
+for (const file of readdirSync(output)) {
+  if (/\.(stl|bin|svg)$/.test(file) && !current.has(file)) unlinkSync(`${output}/${file}`)
 }
 for (const file of ['README.md', 'package.json', 'package-lock.json', 'index.html',
   ...['cad','src','tests','public/guide'].flatMap(dir=>readdirSync(dir).sort().map(f=>`${dir}/${f}`))]) {

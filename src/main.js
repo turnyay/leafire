@@ -1,12 +1,13 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { STLLoader } from 'three/addons/loaders/STLLoader.js'
-import { createIcons, Leaf, Download, Layers, List, Scan, X, Pause, Play } from 'lucide'
+import { createIcons, Leaf, Download, Layers, Scan, X, Pause, Play, Boxes, ShoppingCart, Printer, Hammer, ArrowLeft } from 'lucide'
 import { flow } from './flow.js'
+import { workshop } from './shop.js'
 import { jetAngle, millX, railZ, Y, cycloneX } from '../cad/layout.js'
 
 const $ = selector => document.querySelector(selector)
-const icons = () => createIcons({ icons:{ Leaf, Download, Layers, List, Scan, X, Pause, Play } })
+const icons = () => createIcons({ icons:{ Leaf, Download, Layers, Scan, X, Pause, Play, Boxes, ShoppingCart, Printer, Hammer, ArrowLeft } })
 icons()
 const canvas = $('canvas')
 const renderer = new T.WebGLRenderer({ canvas, alpha:true, antialias:true })
@@ -48,24 +49,24 @@ scene.add(shadow)
 const meshes = []
 const loader = new STLLoader()
 const manifest = await (await fetch('/model/parts.json')).json()
-await Promise.all(manifest.filter(p => p.group !== 'gauge').map(async part => {
+await Promise.all(manifest.map(async part => {
   const geometry = loader.parse(await (await fetch(`/model/${part.file}`)).arrayBuffer())
   if(part.spin) geometry.translate(-millX,-Y,-railZ)
-  const material = new T.MeshLambertMaterial({color:part.color,side:T.DoubleSide})
+  const material = new T.MeshLambertMaterial({color:part.color??'#ddbd90',side:T.DoubleSide})
   const mesh = new T.Mesh(geometry,material)
   mesh.userData = part
   scene.add(mesh)
   meshes.push(mesh)
 }))
-$('#loading').hidden = true
 const animateFlow = flow(scene)
-const layers = new Map([...new Set(meshes.map(m=>m.userData.group))].sort().map(g=>[g,true]))
+const layers = new Map([...new Set(meshes.map(m=>m.userData.group))].filter(g=>g!=='gauge').sort().map(g=>[g,true]))
 layers.set('12 in grid',true)
 layers.set('Motion paths',true)
 let mode = 'cut', playing = true, elapsed = 8, last = performance.now(), exploded=false
 let dirty=true
 controls.addEventListener('change',()=>{dirty=true})
 let highlight
+let inspection
 const backward = new T.Vector3(-1,0,0).applyAxisAngle(new T.Vector3(0,0,1),T.MathUtils.degToRad(jetAngle))
 const plane = (x,y,z,d) => new T.Plane(new T.Vector3(x,y,z),d)
 
@@ -73,10 +74,12 @@ function showMode() {
   dirty=true
   grid.visible=layers.get('12 in grid')
   shadow.visible=layers.get('wagon') && !['jets','cyclone'].includes(mode)
+  if(inspection) grid.visible=shadow.visible=false
   for(const mesh of meshes) {
     const {id,group,stage,section,spin,translucent,course,quadrant,level} = mesh.userData
     const mat=mesh.material
-    mesh.visible=layers.get(group) && (mode!=='jets'||['blowers','barrel'].includes(group))
+    mat.emissive.set(0)
+    mesh.visible=layers.get(group)===true && (mode!=='jets'||['blowers','barrel'].includes(group))
     mesh.position.set(0,0,0)
     if(spin) mesh.position.set(millX,Y,railZ)
     mat.clippingPlanes=[]
@@ -115,6 +118,15 @@ function showMode() {
       if(id.startsWith('disconnect')) mesh.position.y=-175
     }
     mat.opacity=translucent ? (mode==='cut' ? 0.24 : 0.55) : 1
+    if(inspection) {
+      const focus=inspection.ids.includes(+mesh.userData.number)
+      mesh.visible=focus || (inspection.context && group!=='gauge')
+      mesh.position.set(...(spin?[millX,Y,railZ]:[0,0,0]))
+      mesh.rotation.y=0
+      mat.clippingPlanes=[]
+      mat.opacity=focus?1:0.105
+      mat.emissive.set(!focus?0:inspection.context?0x557910:0x111111)
+    }
     mat.transparent=mat.opacity<1
     mat.depthWrite=!mat.transparent
     mat.needsUpdate=true
@@ -128,6 +140,19 @@ function home() {
   dirty=true
   camera.aspect = canvas.clientWidth / canvas.clientHeight
   renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
+  controls.minDistance=inspection?4:90
+  camera.near=inspection?0.15:3
+  if(inspection) {
+    const bounds=new T.Box3()
+    for(const m of meshes) if(inspection.ids.includes(+m.userData.number)) bounds.expandByObject(m)
+    bounds.getCenter(controls.target)
+    const radius=bounds.getSize(new T.Vector3()).length()/2
+    const distance=Math.max(inspection.context?700:0,radius*3.9)/Math.min(1,camera.aspect)
+    camera.position.copy(controls.target).addScaledVector(new T.Vector3(-0.65,-1,0.8).normalize(),distance)
+    camera.updateProjectionMatrix()
+    controls.update()
+    return
+  }
   const mobile=innerWidth<960
   const joints=mode==='jets'
   const cyclone=mode==='cyclone'
@@ -160,7 +185,7 @@ const ray=new T.Raycaster()
 const tip=$('#tip')
 function select(mesh) {
   dirty=true
-  if(highlight) highlight.material.emissive.set(0)
+  if(highlight) highlight.material.emissive.set(inspection ? inspection.context?0x557910:0x111111 : 0)
   highlight=mesh
   if(mesh) mesh.material.emissive.set(0x57752a)
   else tip.hidden=true
@@ -171,7 +196,7 @@ canvas.onpointermove=e=>{
   const {left,top,width,height}=canvas.getBoundingClientRect()
   const x=e.clientX-left, y=e.clientY-top
   ray.setFromCamera(new T.Vector2(x/width*2-1,1-y/height*2),camera)
-  const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false).find(({point,object})=>{
+  const hit=ray.intersectObjects(meshes.filter(m=>m.visible&&m.material.opacity>0.11),false).find(({point,object})=>{
     const {clippingPlanes,clipIntersection}=object.material
     return !clippingPlanes.length || (clipIntersection ? clippingPlanes.some(p=>p.distanceToPoint(point)>=0)
       : clippingPlanes.every(p=>p.distanceToPoint(point)>=0))
@@ -181,8 +206,8 @@ canvas.onpointermove=e=>{
   const p=highlight.userData
   tip.textContent=`${p.number} · ${p.name}`
   tip.hidden=false
-  tip.style.left=Math.max(6,Math.min(x+16,width-tip.offsetWidth-6))+'px'
-  tip.style.top=Math.min(y+16,height-tip.offsetHeight-6)+'px'
+  tip.style.left=canvas.offsetLeft+Math.max(6,Math.min(x+16,width-tip.offsetWidth-6))+'px'
+  tip.style.top=canvas.offsetTop+Math.min(y+16,height-tip.offsetHeight-6)+'px'
 }
 controls.addEventListener('start',()=>select())
 const aside=$('aside'), panel=$('#panel')
@@ -201,33 +226,6 @@ $('#layers').onclick=()=>{
     label.innerHTML=`${group}<input type="checkbox" ${enabled?'checked':''}>`
     label.onchange=e=>{layers.set(group,e.target.checked);showMode()}
     panel.append(label)
-  }
-}
-$('#parts').onclick=()=>{
-  openPanel('Parts · mm')
-  panel.innerHTML='<a href="/model/bom.csv" download>Download numbered BOM ↗</a><p>Estimated envelopes in mm. Select a part to frame it. STL = prototype print · SVG = full-scale seal pattern.</p>'
-  for(const p of manifest) {
-    const row=document.createElement('div')
-    row.className='row'
-    row.innerHTML=`<button><small>${p.number}</small><span>${p.name}<sub>${p.size.join(' × ')}</sub></span></button>`+
-      (p.fabricate ? `<a href="/model/${p.file}" download>STL</a>` :
-        p.pattern ? `<a href="/model/${p.pattern}" download>SVG</a>` : '')
-    const mesh=meshes.find(m=>m.userData.id===p.id)
-    row.querySelector('button').disabled=!mesh
-    row.querySelector('button').onclick=()=>{
-      if(mode==='cut' || (mode==='jets' && !['barrel','blowers'].includes(p.group))) mode='full'
-      layers.set(p.group,true)
-      showMode()
-      if(!mesh.visible) { mode='full'; showMode() }
-      const bounds=new T.Box3().setFromObject(mesh)
-      bounds.getCenter(controls.target)
-      camera.position.copy(controls.target).addScaledVector(new T.Vector3(-0.3,-1,0.55).normalize(),
-        Math.max(150,Math.max(...p.size)*2.6))
-      controls.update()
-      select(mesh)
-      aside.hidden=true
-    }
-    panel.append(row)
   }
 }
 const seek=$('#seek')
@@ -254,11 +252,27 @@ function caption() {
 }
 showMode()
 home()
+const openPart=await workshop(manifest,(ids,context)=>{
+  select()
+  inspection=ids?{ids,context}:null
+  showMode()
+  home()
+})
+canvas.ondblclick=e=>{
+  canvas.onpointermove(e)
+  if(highlight) openPart(highlight.userData.number)
+}
+$('#loading').hidden = true
 renderer.setAnimationLoop(now=>{
-  if(playing) elapsed=(elapsed+(now-last)/1000)%16
+  if(playing&&!inspection) elapsed=(elapsed+(now-last)/1000)%16
   last=now
-  if(!playing && !dirty) return
+  if((inspection||!playing) && !dirty) return
   dirty=false
+  if(inspection) {
+    animateFlow(elapsed,mode,false,false)
+    renderer.render(scene,camera)
+    return
+  }
   for(const m of meshes) if(m.userData.spin) m.rotation.y=elapsed*10
   seek.value=elapsed
   $('#time').textContent=`${elapsed.toFixed(1).padStart(4,'0')} / 16 s`

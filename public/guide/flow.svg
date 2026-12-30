@@ -19,7 +19,7 @@
   </defs>
   <path d="M450 20V236" stroke="#3a4b58" stroke-dasharray="4 4"/>
   <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#e2ecf3">
-    <text x="32" y="34">V2 · one hose, two jets</text>
+    <text x="32" y="34">V3 · one hose, two jets</text>
     <text x="486" y="34">Comparison · two equal hoses</text>
   </g>
   <g stroke="#728ea1" stroke-width="2" fill="#1e3341" stroke-linejoin="round">
