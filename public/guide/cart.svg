@@ -25,8 +25,8 @@
       <path d="M0-16V16M-16 0H16M-11-11 11 11M-11 11 11-11" stroke="#3e5262" stroke-width="4"/>
       <circle r="8" fill="#b1bdc6"/><circle r="4" fill="#384853"/>
     </g>
-    <g id="blower" transform="rotate(45)">
-      <path d="M-75-14-41-11 2-11V11H-41L-75 14Z" fill="url(#pipe)" stroke="#92adbf" stroke-width="1.6"/>
+    <g id="blower" transform="translate(-25 -18) rotate(76) scale(.82)">
+      <path d="M-75-14-41-11V11L-75 14Z" fill="url(#pipe)" stroke="#92adbf" stroke-width="1.6"/>
       <path d="M-71-17h10v34h-10ZM-54-15h6v30h-6Z" fill="#60798b" stroke="#91adc0"/>
       <path d="M-152-13v-23q0-6 8-6h38l21 22h-14l-13-12h-28v18Z" fill="url(#red)" stroke="#ffa098"/>
       <path d="M-149-36h32" stroke="#13212a" stroke-width="6"/>
@@ -39,25 +39,30 @@
       <path d="M-151 29h25" stroke="#db433b" stroke-width="3"/>
       <path d="M-139-8v13m6-13V5m6-13V5" stroke="#70212c" stroke-width="3"/>
       <path d="M-117-2h32l-10 4 3-3-12 1" stroke="#ffc9b8" stroke-width="2"/>
-      <path d="M-51 0H-6" stroke="#55deff" stroke-width="3" marker-end="url(#cyan)"/>
+    </g>
+    <g id="branch">
+      <path d="M-34-53Q-28-20-5-5" stroke="#92adbf" stroke-width="20"/>
+      <path d="M-34-53Q-28-20-5-5" stroke="#283f50" stroke-width="17"/>
+      <use href="#blower"/>
+      <path d="M-35-57Q-29-26-17-18" stroke="#55deff" stroke-width="3" marker-end="url(#cyan)"/>
     </g>
   </defs>
 
   <!-- A low timber trestle supports the mixing barrel independently of the riser. -->
   <g stroke="#8e775d" stroke-width="1.5" fill="#685441">
-    <path d="M249 335v-67h12v67Zm164 0v-67h12v67Zm112 0v-67h12v67Z"/>
-    <path d="m257 323 70-55h16l-83 67Zm162-4-63-51h-17l79 66Z"/>
-    <path d="M227 265H545v9H227Z" fill="#a8875b"/>
+    <path d="M282 335v-67h12v67Zm131 0v-67h12v67Zm112 0v-67h12v67Z"/>
+    <path d="M284 322l-76-50h20l66 43v20Zm135-3-63-51h-17l79 66Z"/>
+    <path d="M201 265H545v9H201Z" fill="#a8875b"/>
   </g>
   <g stroke="#71879a" stroke-width="1.5">
-    <path d="M230 345v15h62l18 17h363l25-17h54v-15Z" fill="#293c4b"/>
-    <path d="M230 352H748M325 370h303" stroke="#182431" stroke-width="4"/>
-    <path d="M260 352v30h21v-30M693 352v30h22v-30" fill="#405366"/>
-    <path d="M204 334H780v14H204z" fill="#ac8050" stroke="#e7b57e"/>
-    <path d="M212 341H772" stroke="#805933"/>
-    <path d="M214 336h8v10h-8Zm539 0h8v10h-8Z" fill="#a7bbc5"/>
+    <path d="M286 345v15h62l18 17h307l25-17h54v-15Z" fill="#293c4b"/>
+    <path d="M286 352H748M377 370h251" stroke="#182431" stroke-width="4"/>
+    <path d="M318 352v30h21v-30M693 352v30h22v-30" fill="#405366"/>
+    <path d="M282 334H780v14H282z" fill="#ac8050" stroke="#e7b57e"/>
+    <path d="M290 341H772" stroke="#805933"/>
+    <path d="M300 336h8v10h-8Zm453 0h8v10h-8Z" fill="#a7bbc5"/>
   </g>
-  <use href="#wheel" x="272" y="379"/><use href="#wheel" x="704" y="379"/>
+  <use href="#wheel" x="329" y="379"/><use href="#wheel" x="704" y="379"/>
   <path d="M183 415H806" stroke="#51606e" stroke-dasharray="3 5"/>
 
   <!-- Receiver section with open insert and submerged spout. -->
@@ -85,15 +90,15 @@
   <path d="M681 148v41m0 9v36m0 10v45" stroke="#ffb669" stroke-width="3" marker-end="url(#gold)" stroke-dasharray="5 3"/>
   <path d="M655 115c-4-15 70-15 66 1s-85 11-76 27 66 2 58 17c-4 7-15 10-23 15" stroke="#ffb669" stroke-width="2.6" marker-end="url(#gold)"/>
 
-  <!-- The two 45° branches are projected apart for legibility. -->
-  <use href="#blower" x="270" y="244"/><use href="#blower" x="383" y="244"/>
+  <!-- The plan view of the two swept branches is folded into the elevation. -->
+  <use href="#branch" x="270" y="244"/><use href="#branch" x="383" y="244"/>
   <path d="M126 289C136 226 143 211 167 234Q181 245 215 245" stroke="#6b8395" stroke-width="21"/>
   <path d="M126 289C136 226 143 211 167 234Q181 245 215 245" stroke="#1a2a36" stroke-dasharray="4 2.5" stroke-width="19"/>
   <path d="m45 380 78-98 12 10-78 99Z" fill="#698192" stroke="#c5d5e0" stroke-width="2"/>
   <path d="m30 397 7-12 13-10 13 10 3 12Z" fill="#425d70" stroke="#a5becc" stroke-width="2"/>
   <path d="M197 234h21l15-7h255v36H233l-15-7h-21Z" fill="url(#pipe)" stroke="#8eacbe" stroke-width="2"/>
   <path d="M208 231v28m28-36v44m93-44v44m83-44v44" stroke="#899fae" stroke-width="6"/>
-  <path d="M276 234l-8-8m119 8-8-8" stroke="#55deff" stroke-width="4"/>
+  <path d="M251 225l17 12m96-12 17 12" stroke="#55deff" stroke-width="3"/>
   <path d="M473 228h24l35 7h5v20h-5l-35 7h-24Z" fill="url(#pipe)" stroke="#95adbc" stroke-width="2"/>
   <path d="M529 245h15q30 0 30-30v-75q0-29 29-29h35" stroke="#9cb4c3" stroke-width="24"/>
   <path d="M529 245h15q30 0 30-30v-75q0-29 29-29h35" stroke="#283f50" stroke-width="20"/>
@@ -107,16 +112,16 @@
 
   <!-- Leaders remain clear of the flow arrows. -->
   <g stroke="#7893a5" stroke-width="1.4">
-    <path d="M173 108V80H78M285 108V80H173M445 190v-50h-62M490 234l21-25v-21M135 280H87l-26-26H33M736 55h47m-48 61h48M748 236h35M727 289h56"/>
+    <path d="M210 79V66H32M323 79V66H210M445 190v-50h-62M490 234l21-25v-21M135 280H87l-26-26H33M736 55h47m-48 61h48M748 236h35M727 289h56"/>
     <path d="M334 277v25M576 252v44H523"/>
   </g>
   <g fill="#bacddb">
-    <circle cx="173" cy="108" r="3"/><circle cx="285" cy="108" r="3"/><circle cx="445" cy="190" r="3"/>
+    <circle cx="210" cy="79" r="3"/><circle cx="323" cy="79" r="3"/><circle cx="445" cy="190" r="3"/>
     <circle cx="490" cy="234" r="3"/><circle cx="135" cy="280" r="3"/><circle cx="334" cy="277" r="3"/>
     <circle cx="576" cy="252" r="3"/><circle cx="748" cy="236" r="3"/><circle cx="727" cy="289" r="3"/>
   </g>
   <g fill="#edf5fa" font-family="system-ui,sans-serif" font-size="16" font-weight="600">
-    <text x="78" y="52">Two 2724 blowers</text>
+    <text x="32" y="36">Two 2724 blowers</text>
     <text x="33" y="232">Wand</text>
     <text x="383" y="129">Line mulcher</text>
     <text x="511" y="178" text-anchor="middle">Reducer</text>
@@ -128,7 +133,7 @@
     <text x="794" y="294">10 gal</text>
   </g>
   <g font-family="monospace" font-size="14" fill="#a9c0ce">
-    <text x="78" y="71">45° / 2.79″ ID</text>
+    <text x="32" y="56">76° → 35° / 2.79″ ID</text>
     <text x="33" y="248">2½″</text>
     <text x="794" y="80">MERV 8</text>
     <text x="794" y="261">Outer</text>
