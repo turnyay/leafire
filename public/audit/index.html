@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Original Twinjet models · Leafire audit</title>
+  <meta name="description" content="Measurements, assembly conflicts and source files from the original 44-model Tinderworks Twinjet download.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e27;
+      --paper: #faf9f3;
+      --muted: #51625b;
+      --rule: #c9d0c6;
+      --rust: #a53816;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--paper); color: var(--ink); font: 1rem/1.56 system-ui, sans-serif; margin: 0; }
+    header, main, footer { width: min(1120px, 90%); margin: auto; }
+    header, footer, nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem; }
+    header, footer { justify-content: space-between; padding: 1.3rem 0; }
+    header { border-bottom: 1px solid var(--ink); }
+    a { color: #15644d; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--rust); }
+    :focus-visible { outline: solid 3px #dc691c; outline-offset: 4px; }
+    nav, footer, .links { font-size: .9rem; }
+    .brand { font-size: 1.15rem; font-weight: 750; color: var(--ink); text-decoration: none; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { font-size: clamp(2.8rem, 5.3vw, 4.6rem); margin: .35em 0; }
+    h2 { font-size: clamp(2rem, 4vw, 3.3rem); margin: 0 0 .65em; }
+    h3 { font-size: 1.15rem; margin: 0; line-height: 1.32; }
+    p { margin: 0 0 .9rem; max-width: 75ch; }
+    section { padding: clamp(2rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--ink); }
+    .label { font: bold .78rem/1.5 var(--mono); color: var(--rust); text-transform: uppercase; letter-spacing: .08em; }
+    .lead { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
+    .intro { font-size: 1.13rem; }
+    .lead .links { margin-top: 1.5rem; }
+    figure { margin: 0; background: var(--ink); color: white; padding: 1.3rem; }
+    svg { display: block; width: 100%; height: auto; }
+    figcaption { color: #e0eae1; border-top: 1px solid #577066; padding-top: 1rem; font-size: .9rem; }
+    .row { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 2fr; gap: 4%; padding: 1.4rem 0; }
+    .row:last-child { padding-bottom: 0; }
+    .row p:last-child { margin-bottom: 0; }
+    .row .source { color: var(--muted); font-size: .94rem; margin: .5rem 0 0; }
+    .row .links { margin-top: .6rem; }
+    code { font: .9em/1.5 var(--mono); overflow-wrap: anywhere; }
+    details { border-top: 1px solid var(--rule); }
+    details:last-child { border-bottom: 1px solid var(--rule); }
+    summary { cursor: pointer; padding: 1rem 0; font-weight: 650; }
+    summary:hover { color: var(--rust); }
+    .hash { display: block; color: var(--muted); margin: 1rem 0 2rem; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; text-align: left; font-variant-numeric: tabular-nums; }
+    th, td { padding: .55rem .7rem; border-top: 1px solid var(--rule); }
+    th { color: var(--muted); }
+    td:first-child { font-family: var(--mono); }
+    td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+    tr:target, .warn { background: #f9e4d4; }
+    .warn td:last-child { color: var(--rust); font-weight: 650; }
+    @media (max-width: 760px) {
+      .lead, .row { grid-template-columns: 1fr; gap: 1rem; }
+      .lead { gap: 2rem; }
+      nav { gap: .6rem 1rem; }
+      figure { padding: 1rem; }
+      table { font-size: .84rem; }
+      th, td { padding: .5rem; }
+    }
+    @media print {
+      body, figure, figcaption { background: white; color: black; }
+      .lead { display: block; }
+      figure { padding: 0; margin-top: 1rem; }
+      svg { max-width: 25rem; background: var(--ink); print-color-adjust: exact; }
+      section { padding: 1rem 0; }
+      .row, figure, tr { break-inside: avoid; }
+      details::details-content { display: block; content-visibility: visible; }
+      nav, footer { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="/">← Leafire</a>
+    <nav aria-label="Audit sections">
+      <a href="#cart">Cart</a><a href="#bench">Bench</a><a href="#guide">Guide</a><a href="#files">44 original STLs</a>
+    </nav>
+  </header>
+  <main>
+    <section class="lead" aria-labelledby="title">
+      <div>
+        <p class="label">Source audit / Tinderworks Twinjet</p>
+        <h1 id="title">Both jet inlets are sealed.</h1>
+        <p class="intro">The original cart needs air from two blowers. The downloaded barrels have a 1&nbsp;mm wall across each blower port. Don’t print the set as a working machine.</p>
+        <p>43 of 44 meshes pass the edge check. That test also passes a sealed inlet, a gauge that won’t fit and a tray that can’t bolt together.</p>
+        <div class="links">
+          <a href="https://cosmic-zenith-jade-zippy.grok.me/">Original writeup ↗</a>
+          <a href="#files">Inspect the files ↓</a>
+        </div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 440 250" role="img" aria-labelledby="face-title face-desc">
+          <title id="face-title">Jet cone opening compared with the original barrel face</title>
+          <desc id="face-desc">Schematic looking straight at the six-bolt faces. The jet cone has a 64 millimetre throat. Both barrel faces are solid at the center.</desc>
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="7" fill="#a73b19"/>
+              <path d="M0 0V7" stroke="#f6874f" stroke-width="3"/>
+            </pattern>
+            <g id="face" fill="#e5ecdf">
+              <circle r="96"/>
+              <g fill="#172e27">
+                <circle cy="-80" r="4.6"/><circle cy="80" r="4.6"/>
+                <circle cx="-69.28" cy="-40" r="4.6"/><circle cx="-69.28" cy="40" r="4.6"/>
+                <circle cx="69.28" cy="-40" r="4.6"/><circle cx="69.28" cy="40" r="4.6"/>
+              </g>
+            </g>
+          </defs>
+          <use href="#face" x="108" y="110"/><use href="#face" x="332" y="110"/>
+          <circle cx="108" cy="110" r="64" fill="#172e27"/>
+          <circle cx="332" cy="110" r="64" fill="url(#hatch)"/>
+          <path d="M46 110H170M52 105l-6 5 6 5M164 105l6 5-6 5" stroke="#b1dcc6" stroke-width="1.5" fill="none"/>
+          <g text-anchor="middle" font-family="monospace" font-size="15" fill="#fff">
+            <text x="108" y="98">Ø64 mm</text>
+            <rect x="282" y="95" width="100" height="30" fill="#80290d"/>
+            <text x="332" y="115">1 mm wall</text>
+            <text x="108" y="235">Cone throat</text><text x="332" y="235">Barrel inlet ×2</text>
+          </g>
+        </svg>
+        <figcaption>Face view, schematic. The hatching marks the blocked area projected from the cone throat. Only the bolt holes are open at the pod face.</figcaption>
+      </figure>
+    </section>
+
+    <section id="cart">
+      <p class="label">01 / Cart</p>
+      <h2>Where the air path breaks</h2>
+      <article class="row">
+        <div>
+          <h3>Blower ports</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#numbers">Original:</a> two downstream jets, full nozzle area.</p>
+        </div>
+        <div>
+          <p>On both barrels, slices normal to the pod axis show solid plastic at 0.3&nbsp;mm and a cavity at 3&nbsp;mm. The opposing faces are 1.00&nbsp;mm apart. The cone itself narrows from Ø66 to Ø64&nbsp;mm, about 18% less area than the writeup’s inferred 2.79&nbsp;in jet.</p>
+          <p><strong>Before fabrication:</strong> measure the real nozzle, redesign the inlet and verify a continuous passage through the assembled parts. A pair of maximum blower ratings doesn’t establish a nozzle size or a suction curve.</p>
+          <div class="links">
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/barrel_upstream.stl">Upstream STL</a>
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/barrel_downstream.stl">Downstream STL</a>
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/jet_cone.stl">Cone STL</a>
+          </div>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Fit gauge and saddle</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#files">Original:</a> print the gauge first, choose one of four collars.</p>
+        </div>
+        <div>
+          <p>All four slots are <strong>16&nbsp;mm wide</strong>. The values 66, 70, 74 and 78&nbsp;mm are slot depths, so none accepts a round nozzle of its marked diameter. Check the nozzle in two directions at the actual clamp position and test the fit with the liner installed.</p>
+          <p>The saddle’s cradle cuts through to the base along a 54&nbsp;mm line. Four facets share that edge instead of two. Add a continuous floor and recheck the strap path, rather than trusting a slicer’s automatic repair.</p>
+          <div class="links">
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/fit_gauge.stl">Gauge STL</a>
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/blower_saddle.stl">Saddle STL</a>
+          </div>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Cyclone and fasteners</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#cart">Original:</a> bolt the path together with one gasket type.</p>
+        </div>
+        <div>
+          <p>The cyclone side inlet is a plain Ø76&nbsp;mm stub with a Ø64&nbsp;mm bore. It has no matching four-inch flange. The Ø134&nbsp;mm path gasket has six holes on a Ø118&nbsp;mm circle. It falls inside the cyclone end opening (Ø147.6&nbsp;mm), whose eight holes sit on a Ø166&nbsp;mm circle.</p>
+          <p>Specify an inlet adapter and separate cyclone seals. At the barrel joint, two 7&nbsp;mm flanges plus a 2.2&nbsp;mm gasket total 16.2&nbsp;mm before compression. The listed M4×16 leaves no room for a locking nut. Size bolts to each actual stack.</p>
+          <div class="links">
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/cyclone_barrel.stl">Cyclone STL</a>
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/path_gasket.stl">Path gasket STL</a>
+          </div>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Powered parts</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#solder">Original:</a> lock-on linkage and a motorized flail.</p>
+        </div>
+        <div>
+          <p>The upper and lower housings intersect by 192.75&nbsp;mm³ at their supplied coordinates. A different mounting offset would require a new clearance check. Hand rotation cannot verify dynamic clearance, shaft retention or impact containment.</p>
+          <p>Leave the flail unpowered. Keep tool controls independent: a spring on a lock-on button does not establish that release stops the tool. A nominal 18&nbsp;V pack is not a direct substitute for a 12&nbsp;V supply.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="bench">
+      <p class="label">02 / Bench</p>
+      <h2>The two tray halves collide</h2>
+      <article class="row">
+        <div>
+          <h3>Carton nest</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#files">Original:</a> join the halves with two M4 bolts.</p>
+        </div>
+        <div>
+          <p>With both bases flat and the bolt holes aligned, both tabs occupy the same 0–8&nbsp;mm height. Two 22 × 18&nbsp;mm regions overlap around the holes, totaling <strong>4,951.68&nbsp;mm³</strong> of shared solid. The seam holes span 4.4&nbsp;mm across opposite vertices, not the blanket 4.6&nbsp;mm clearance in the print notes.</p>
+          <p>Use complementary recesses or a separate joining strip. Test the seam and the real paper carton cold, on a level surface.</p>
+          <div class="links">
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/carton_nest_a.stl">Left nest STL</a>
+            <a href="https://cosmic-zenith-jade-zippy.grok.me/models/carton_nest_b.stl">Right nest STL</a>
+          </div>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Dose and heat</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#bench">Original:</a> twelve 42&nbsp;mL pours or a piston.</p>
+        </div>
+        <div>
+          <p>The stated batch totals 540&nbsp;g, or 45&nbsp;g per cell before losses. A 42&nbsp;mL measure would require a mixture density of 1.07&nbsp;g/mL. No measured density, usable carton volume or calibrated piston stroke is supplied.</p>
+          <p>Check capacity and mass separately. The piston and jacket files do not establish hot-service suitability, temperature control or fire safety. Keep printed fixtures away from molten wax and separate dusty work from heat sources. A single burn test does not validate a product for sale.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="guide">
+      <p class="label">03 / Guide</p>
+      <h2>What the numbers actually measure</h2>
+      <article class="row">
+        <div>
+          <h3>Pickup time and capacity</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#numbers">Original:</a> 200 CFM buried, 25 minutes, five bin fills.</p>
+        </div>
+        <div>
+          <p>The 6&nbsp;ft × 18&nbsp;in cone is 14.14&nbsp;ft³. At the assumed 3.5&nbsp;lb/ft³ it weighs 49.48&nbsp;lb. The <a href="https://cosmic-zenith-jade-zippy.grok.me/assets/routes-6bftfl_a.js">original calculator code</a> divides wet pounds by a fixed 2 or 0.7&nbsp;lb/min and rounds wet pounds ÷ 11 up for fills. Neither calculation uses airflow or bin dimensions.</p>
+          <p>At the same loose density, 10 US gallons holds about 4.68&nbsp;lb. Five fills require compaction. Measure pickup mass per minute and usable bin mass; measure airflow separately from static pressure. Two 12–18 minute battery pairs give 24–36 minutes before charging, so 25 minutes isn’t guaranteed.</p>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Deck materials</h3>
+          <p class="source"><a href="https://cosmic-zenith-jade-zippy.grok.me/#cart">Deck plan</a> versus <a href="https://cosmic-zenith-jade-zippy.grok.me/#buy">buy list</a>.</p>
+        </div>
+        <div>
+          <p>A 24 × 24&nbsp;in sheet cannot cover a 36 × 24&nbsp;in deck. With 1½&nbsp;in rails on edge, two 36&nbsp;in sides and three 21&nbsp;in crosspieces need 135&nbsp;in of framing before saw cuts, not one 96&nbsp;in board. Check actual stock, wheel hardware and bin clearance before cutting.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="files">
+      <p class="label">04 / Original evidence</p>
+      <h2>44 files, 63,166 triangles</h2>
+      <p>Every individual STL and the manifest matched the corresponding ZIP entry byte for byte. The ZIP also contains <code>PRINT.txt</code>. These are external links to the original files, not corrected parts.</p>
+      <div class="links">
+        <a href="https://cosmic-zenith-jade-zippy.grok.me/models/tinderworks-twinjet.zip">Original ZIP ↓</a>
+        <a href="https://cosmic-zenith-jade-zippy.grok.me/models/manifest.json">Manifest JSON ↗</a>
+        <a href="https://cosmic-zenith-jade-zippy.grok.me/#files">Original model viewer ↗</a>
+      </div>
+      <code class="hash">ZIP SHA-256: 0ca951726964e836394139e3a3aa813e4fe6698941504e51bbba89bd6fef4e5f</code>
+      <details open>
+        <summary>How to reproduce the checks</summary>
+        <p>Import the binary STLs in millimetres with no repair or recentering. Merge only identical XYZ coordinates. Count undirected edge uses, check opposite winding and positive signed volume. All 44 have consistent winding and positive net volume. Only the saddle has an edge used other than twice: (0, 0, 0) to (54, 0, 0). A closed internal cavity, like the one in the hopper gate, can pass.</p>
+        <p>For the pod check, start at (98.5174, 0, 98.8059) upstream or (98.5174, 0, 18.8059) downstream. Intersect each barrel with a solid Ø64 × 7&nbsp;mm cylinder, 128 sides, pointing inward along (−sin 15°, 0, cos 15°). Both intersections measure 3,215.7&nbsp;mm³, one full millimetre of the probe. For the tray and housing tests, intersect the paired solids without transforming them. Checks used Trimesh 5.2.6 and Manifold 4.0.0.</p>
+        <p>All axis-aligned spans agree with the manifest within 0.051&nbsp;mm. The widest part is 212.9&nbsp;mm, leaving only 3.55&nbsp;mm per side when centered on a 220&nbsp;mm bed. Check actual printable area, brim and support clearance. The cyclone cap’s tube projects 70&nbsp;mm below its flange, so the specified “flange down” face cannot sit flat on the bed.</p>
+        <p><strong>Limits:</strong> a pass below means two faces per edge only. This was a digital mesh and selected interface audit, not a full collision sweep, slicer trial, physical print, pressure test or safety certification.</p>
+      </details>
+      <details>
+        <summary>Individual STL downloads and edge checks (44)</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Original STL measurements">
+          <table aria-label="Original mesh evidence">
+            <thead><tr><th>Original STL</th><th>X × Y × Z (mm)</th><th>Triangles</th><th>Edges</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/barrel_upstream.stl">barrel_upstream</a></td><td>212.9 × 136 × 189.4</td><td>4,688</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/barrel_downstream.stl">barrel_downstream</a></td><td>212.9 × 136 × 194.8</td><td>5,234</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/jet_cone.stl">jet_cone</a></td><td>96 × 96 × 52</td><td>1,848</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_66_a.stl">collar_66_a</a></td><td>96 × 55.4 × 92</td><td>1,356</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_66_b.stl">collar_66_b</a></td><td>96 × 55.4 × 92</td><td>1,382</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/liner_66.stl">liner_66</a></td><td>60.9 × 67.8 × 74</td><td>524</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_70_a.stl">collar_70_a</a></td><td>96 × 57.4 × 92</td><td>1,356</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_70_b.stl">collar_70_b</a></td><td>96 × 57.4 × 92</td><td>1,358</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/liner_70.stl">liner_70</a></td><td>64.9 × 71.8 × 74</td><td>536</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_74_a.stl">collar_74_a</a></td><td>96 × 59.4 × 92</td><td>1,320</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_74_b.stl">collar_74_b</a></td><td>96 × 59.4 × 92</td><td>1,322</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/liner_74.stl">liner_74</a></td><td>68.9 × 75.8 × 74</td><td>540</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_78_a.stl">collar_78_a</a></td><td>96 × 61.4 × 92</td><td>1,356</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/collar_78_b.stl">collar_78_b</a></td><td>96 × 61.4 × 92</td><td>1,358</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/liner_78.stl">liner_78</a></td><td>72.9 × 79.8 × 74</td><td>540</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/fit_gauge.stl">fit_gauge</a></td><td>168 × 128 × 4</td><td>236</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/purge_coupling.stl">purge_coupling</a></td><td>96 × 96 × 62</td><td>2,424</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/rock_sump.stl">rock_sump</a></td><td>136 × 136 × 78</td><td>5,092</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/sump_cap.stl">sump_cap</a></td><td>104 × 27 × 104</td><td>1,254</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/mulcher_top.stl">mulcher_top</a></td><td>207 × 49 × 150</td><td>2,064</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/mulcher_bottom.stl">mulcher_bottom</a></td><td>208 × 96 × 150</td><td>2,896</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/motor_clamp.stl">motor_clamp</a></td><td>16 × 38 × 56</td><td>310</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/flail_rotor.stl">flail_rotor</a></td><td>36 × 80 × 22</td><td>464</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/cyclone_barrel.stl">cyclone_barrel</a></td><td>203 × 199 × 120</td><td>4,236</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/cyclone_cone.stl">cyclone_cone</a></td><td>186 × 186 × 212</td><td>2,592</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/cyclone_cap.stl">cyclone_cap</a></td><td>186 × 186 × 129.8</td><td>4,746</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/lid_plate.stl">lid_plate</a></td><td>190 × 190 × 8</td><td>1,176</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/path_gasket.stl">path_gasket</a></td><td>134 × 134 × 2.2</td><td>1,278</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/jet_gasket.stl">jet_gasket</a></td><td>94 × 94 × 2.2</td><td>1,208</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/wand_mouth.stl">wand_mouth</a></td><td>150 × 67.5 × 105</td><td>1,540</td><td>Pass</td></tr>
+              <tr class="warn"><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/blower_saddle.stl">blower_saddle</a></td><td>90 × 50 × 36</td><td>106</td><td>Fail</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/handle_clamp.stl">handle_clamp</a></td><td>57 × 36 × 28</td><td>504</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/tote_clip.stl">tote_clip</a></td><td>70 × 28 × 36</td><td>48</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/filter_corner.stl">filter_corner</a></td><td>36 × 36 × 32</td><td>76</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/hopper_gate.stl">hopper_gate</a></td><td>180 × 130 × 38</td><td>354</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/gate_blade.stl">gate_blade</a></td><td>120 × 86 × 3.2</td><td>64</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/auger_section.stl">auger_section</a></td><td>35.2 × 35.2 × 150</td><td>1,808</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/mix_paddle.stl">mix_paddle</a></td><td>70 × 70 × 50</td><td>452</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/carton_nest_a.stl">carton_nest_a</a></td><td>173 × 156 × 16</td><td>288</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/carton_nest_b.stl">carton_nest_b</a></td><td>173 × 156 × 16</td><td>284</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/nema17_plate.stl">nema17_plate</a></td><td>64 × 64 × 6</td><td>592</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/piston_cup.stl">piston_cup</a></td><td>33 × 33 × 28</td><td>1,324</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/heater_jacket_a.stl">heater_jacket_a</a></td><td>52 × 28 × 70</td><td>580</td><td>Pass</td></tr>
+              <tr><td><a href="https://cosmic-zenith-jade-zippy.grok.me/models/heater_jacket_b.stl">heater_jacket_b</a></td><td>52 × 28 × 70</td><td>452</td><td>Pass</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer><a href="/">← Leafire</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
