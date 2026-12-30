@@ -21,11 +21,14 @@ export function separator() {
     tube(426, 447, 185, 199),
     ...[-1, 1].map(s => box(s * 209, 0, 435, 39, 94, 14)
       .subtract(box(s * 210, 0, 435, 17, 66, 16)))))
-  const holes = radial(8, cyl(drumH - 1, drumH + 43, 4).translate([151, 0, 0]))
+  const holes = radial(8, cyl(drumH - 1, drumH + 43, 4.3).translate([151, 0, 0]))
   bin('lid', 'Brute lid · through bore', '#f2f2ef', union(tube(drumH, drumH + 12, 55, 285),
     tube(680, drumH, drumR, 285)).subtract(holes))
   bin('disk', 'Plywood load spreader · 18 mm', plywood, tube(drumH + 12, drumH + 30, 55, 254).subtract(holes))
   cycle('plate', 'Cyclone base plate', steel, tube(drumH + 30, drumH + 42, 55, 174).subtract(holes))
+  bin('plate-bolts', '8 × M8 × 60 · plate fasteners', steel, radial(8, union(
+    cyl(drumH-18,drumH+42,4),cyl(drumH+42,drumH+48,7,7,6),
+    cyl(drumH-2,drumH,12),cyl(drumH-10,drumH-2,7,7,6)).translate([151,0,0])))
   cycle('spout', 'Solids spout · through lid', '#89a4ae', union(tube(397, 780, 50, 55),
     tube(drumH + 42, drumH + 52, 55, 95)))
   cycle('cone', 'Cyclone · tapered dust cone', '#97b1bb',

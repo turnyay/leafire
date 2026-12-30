@@ -27,47 +27,47 @@
   ],
   "parts": {
     "plate-1.stl": {
-      "sha256": "d5f54147edfccf3077914625805c98c67cab0874151a63e69b92592506869f4c",
+      "sha256": "07312a05bc9822776405a8e9b69ad90e4a810adffc9831fe73283099a83be915",
       "size_mm": [
         174,
         174,
         12
       ],
       "layers": 43,
-      "filament_mm": 47729.77,
+      "filament_mm": 47725.95,
       "warnings": ""
     },
     "plate-2.stl": {
-      "sha256": "76c126a1f7eb1ff4de5d1c27da527848a44e94f1496833e5d8d0a381ba9fc773",
+      "sha256": "1bd98644f42c5b0fa3d90dcd40273795a653db6d429c3b0ff05be383ab73e281",
       "size_mm": [
         174,
         174,
         12
       ],
       "layers": 43,
-      "filament_mm": 47742.62,
+      "filament_mm": 47712.97,
       "warnings": ""
     },
     "plate-3.stl": {
-      "sha256": "396264a53667135133c4f457543c47cddd41c7f993ae16c338fe343c56433c94",
+      "sha256": "d7f5dea74efcc78851b48705dfaaf5778bc2969df860b82ea8343ac915dc9543",
       "size_mm": [
         174,
         174,
         12
       ],
       "layers": 43,
-      "filament_mm": 47741.7,
+      "filament_mm": 47727.28,
       "warnings": ""
     },
     "plate-4.stl": {
-      "sha256": "f21f37a0275222e675e3a72a5043f84ac1b7567afc34c039294a31badd90b17b",
+      "sha256": "7c67c944e2b3d3ac5aaa89d817cf76dc3e6f0812eeda5a6238195b9e0ff17930",
       "size_mm": [
         174,
         174,
         12
       ],
       "layers": 43,
-      "filament_mm": 47734.69,
+      "filament_mm": 47722.27,
       "warnings": ""
     },
     "spout-1.stl": {
@@ -332,6 +332,127 @@
       ],
       "layers": 482,
       "filament_mm": 108720.07,
+      "warnings": ""
+    },
+    "barrel-upstream.stl": {
+      "sha256": "452b0f1c12ba7a75ed3665448d986cfbf322b3d9b656fafa216673d3b647e420",
+      "size_mm": [
+        149,
+        151.67,
+        109.6
+      ],
+      "layers": 755,
+      "filament_mm": 210960.47,
+      "warnings": ""
+    },
+    "barrel-downstream.stl": {
+      "sha256": "1c28408141a8c3de21fce57d447ef4fef1d4f9e719b35b4b68dddb9d38185673",
+      "size_mm": [
+        164,
+        151.67,
+        109.6
+      ],
+      "layers": 756,
+      "filament_mm": 224700.69,
+      "warnings": ""
+    },
+    "barb.stl": {
+      "sha256": "411a5b951efd75c79f875b4755582cc4ce243b5f35582ee3d51db457e4de26f9",
+      "size_mm": [
+        111,
+        109.6,
+        109.6
+      ],
+      "layers": 783,
+      "filament_mm": 102684.92,
+      "warnings": ""
+    },
+    "collar-1.stl": {
+      "sha256": "253deeb0d0a5213b0d2ac253890102c096aacecbda7f689eb752c8e556da767d",
+      "size_mm": [
+        129.75,
+        102.28,
+        125
+      ],
+      "layers": 873,
+      "filament_mm": 117401.26,
+      "warnings": ""
+    },
+    "saddle-1.stl": {
+      "sha256": "607f908d06632f7bf495fd7e31e7f78a5ed034f32059ef2b48a0823c414aab2e",
+      "size_mm": [
+        144.54,
+        83.36,
+        42
+      ],
+      "layers": 150,
+      "filament_mm": 44132.82,
+      "warnings": ""
+    },
+    "collar-2.stl": {
+      "sha256": "d4df9c2fae8449c72f1da786ce69d40f27b4c38a22e11077f779f9b861ea9275",
+      "size_mm": [
+        129.75,
+        102.28,
+        125
+      ],
+      "layers": 873,
+      "filament_mm": 117413.33,
+      "warnings": ""
+    },
+    "saddle-2.stl": {
+      "sha256": "e349813793d2436e2179da475c34f0acfcbad285c85d25beb628afc7afd47965",
+      "size_mm": [
+        144.54,
+        83.36,
+        42
+      ],
+      "layers": 150,
+      "filament_mm": 44133.57,
+      "warnings": ""
+    },
+    "reducer.stl": {
+      "sha256": "4a94fc540041add25fd9821db5e67593c71af04937f3b74941a3e16737bf3dfd",
+      "size_mm": [
+        124,
+        119.6,
+        119.6
+      ],
+      "layers": 852,
+      "filament_mm": 156954.83,
+      "warnings": ""
+    },
+    "cradle-547.stl": {
+      "sha256": "4519179eab214fece7f7f14159adf78eb02f906ea8f2de4dcf864f98fba3088d",
+      "size_mm": [
+        36,
+        140,
+        50
+      ],
+      "layers": 179,
+      "filament_mm": 46016.82,
+      "warnings": ""
+    },
+    "cradle-372.stl": {
+      "sha256": "52d156b1279125d52b37041f6e98cf28c646ad6e0d45eef7a90fbe9b0907ef79",
+      "size_mm": [
+        36,
+        140,
+        50
+      ],
+      "layers": 179,
+      "filament_mm": 46016.82,
+      "warnings": ""
+    },
+    "mouth.stl": {
+      "sha256": "10f783f7bbf60b875d1c4dfcfddce45bb5c28da9ed921ffd289c7792e4870337",
+      "size_mm": [
+        140,
+        140,
+        91.8
+      ],
+      "layers": 328,
+      "filament_mm": 63844.07,
       "warnings": ""
     },
     "test-collar.stl": {

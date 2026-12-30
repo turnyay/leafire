@@ -3,6 +3,7 @@ import init from 'manifold-3d'
 const cad = await init()
 cad.setup()
 export const M = cad.Manifold
+export const Mesh = cad.Mesh
 export const parts = []
 export const add = (id, name, group, color, solid, options = {}) => {
   parts.push({ id, name, group, color, solid, ...options })
