@@ -41,8 +41,9 @@ export function intake() {
   wand('cuff','Wand hose cuff',graphite,tube(808,850,36.51,42).add(tube(850,890,38,42)))
   wand('grip','Wand grip',black,tube(468,680,36.51,41))
   add('flex','2½ in ribbed suction hose','intake','#46535e',corrugated())
+  const end=hosePoints.at(-1)[0]
   add('socket','Barb hose cuff','intake',graphite,alongX(profile([
-    [38,-754],[43,-754],[43,-675],[hose+3,-675],[hose+3,-715],[38,-715],
+    [38,end-39],[43,end-39],[43,end+40],[hose+3,end+40],[hose+3,end],[38,end],
   ])).translate([0,Y,railZ]))
-  add('hose-band','Hose clamp','intake',steel,alongX(tube(-705,-686,43,46)).translate([0,Y,railZ]))
+  add('hose-band','Hose clamp','intake',steel,alongX(tube(end+10,end+29,43,46)).translate([0,Y,railZ]))
 }

@@ -1,6 +1,6 @@
 import { M, add, box, tube, cyl, alongX, alongY, profile, radial, union, graphite, black, red, plywood, steel } from './solid.js'
 import { Y, railZ as Z, jets, jetAngle, jetPoint, printColor, fit, socketR, barrel, hose,
-  arcCenter, arcPoint, turnR, injection } from './layout.js'
+  arcCenter, arcPoint, turnR, injection, turnStart, mountShift, barrelStations } from './layout.js'
 
 const jetR = 2.79 * 25.4 / 2
 const bodyR = 5.87 * 25.4 / 2
@@ -11,7 +11,7 @@ const inlet = -522.82
 
 function blower(x, index) {
   const place = (id, label, color, s, opts = {}) => add(`${id}-${index}`, `${label} · ${index}`,
-    'blowers', color, mount(x, s.translate([45,0,0])), { stage:index, ...opts })
+    'blowers', color, mount(x, s.translate([mountShift,0,0])), { stage:index, ...opts })
   const spin = shape => alongX(profile(shape))
   // Round duct, sculpted taper, no stock extension tube. The last 30 mm
   // of the native outlet sits inside the gauge-sized socket.
@@ -62,29 +62,30 @@ export function ejector() {
     const circle = Array.from({length:80},(_,i) => [turnR + r*Math.cos(i*Math.PI/40),r*Math.sin(i*Math.PI/40)])
     const turn = M.revolve(circle,80,injection-jetAngle)
       .rotate([0,0,jetAngle-90]).translate(arcCenter(x))
-    return union(mount(x,alongX(cyl(-90,-85,r))),turn,
-      alongX(cyl(0,86,r)).rotate([0,0,injection]).translate(arcPoint(x,injection)))
+    return union(mount(x,alongX(cyl(turnStart-5,turnStart,r))),turn,
+      alongX(cyl(0,120,r)).rotate([0,0,injection]).translate(arcPoint(x,injection)))
   })
-  const outside = union(axis(cyl(-604,-291,barrel+4)), ...pods(jetR+4))
+  const [start,seam,end] = barrelStations
+  const outside = union(axis(cyl(start,end,barrel+4)), ...pods(jetR+4))
   // Subtract the continuous bore and BOTH branches from the entire shell.
   // Continue the cutter beyond both ends so the angled tube tip can never
   // leave a loose ring downstream of the barrel.
   const voids = union(axis(cyl(-710,-180,barrel)), ...pods(jetR))
-  const [second, first] = outside.subtract(voids).splitByPlane([1,0,0], -455)
+  const [second, first] = outside.subtract(voids).splitByPlane([1,0,0], seam)
   duct('barrel-upstream', '4 in barrel · first port', first)
   duct('barrel-downstream', '4 in barrel · second port', second)
   duct('barb', 'Hose barb & expander', axis(profile([
-    [hose,-715],[hose+3,-715],[hose+3,-675],[hose+7,-675],[barrel+4,-604],
-    [barrel,-604],[hose,-675],
+    [hose,start-111],[hose+3,start-111],[hose+3,start-71],[hose+7,start-71],[barrel+4,start],
+    [barrel,start],[hose,start-71],
   ])))
-  for (const x of [-604,-455,-291]) {
+  for (const x of barrelStations) {
     add(`joint${x}`,'Barrel joint · elastomer sleeve','barrel',black,
       axis(tube(x-10,x+10,barrel+4,barrel+7)),{section:Y})
     add(`clamp${x}`,'Stainless joint clamp','barrel',steel,
       axis(tube(x-6,x+6,barrel+7,barrel+9)),{section:Y})
   }
   jets.forEach((x,i) => blower(x,i+1))
-  const [tx,ty] = jetPoint(jets[0],-256)
+  const [tx,ty] = jetPoint(jets[0],mountShift-301)
   const span = jets[1]-jets[0]
   add('paddle','¾ in plywood · momentary paddle','blowers',plywood,
     box(tx+span/2,ty,Z+113-19.05/2,span+58,21,19.05))

@@ -1,5 +1,5 @@
-import { M, add, box, tube, cyl, alongX, alongY, profile, union, graphite, black, steel } from './solid.js'
-import { Y, Z, railZ, millX, barrel, hose, printColor } from './layout.js'
+import { M, add, box, tube, cyl, alongX, alongY, union, graphite, black, steel } from './solid.js'
+import { Y, Z, railZ, millX, barrel, riserX, bendR, inletX } from './layout.js'
 
 export function mill() {
   // The shield, shaft, clamp and flail are purchased/fabricated metal reference
@@ -37,28 +37,23 @@ export function mill() {
   at('rotor','Machined rotor · line slots',graphite,rotor,{spin:true})
   at('line','2.4 mm nylon line · 10 mm clearance','#ff9c32',union(alongX(cyl(-80,-5,1.2)),
     alongX(cyl(5,80,1.2))).translate([0,-46,0]),{spin:true})
-  const reducer = profile([[barrel+4,-75],[barrel+9,-75],[barrel+9,-59],
-    [hose+9,35],[hose+9,49],[hose+4,49],[hose+4,35],[hose,35],
-    [barrel,-59],[barrel+4,-59]])
-  add('reducer','4 → 2½ in reducer · double sleeve','riser',printColor,
-    alongX(reducer).translate([0,Y,railZ]),{fabricate:true,section:Y})
-  // R75/R95 bends leave one straight vertical segment. The final union
-  // splits off the horizontal stub to release the lid module.
-  const bend = (angle,x,z,radius) => {
+  // Full-bore transfer: there is no reducer, internal socket or exposed lip.
+  const bend = (angle,x,z) => {
     const circle = r => Array.from({length:80},(_,i) => {
       const a = i*Math.PI/40
-      return [radius + r*Math.cos(a),r*Math.sin(a)]
+      return [bendR + r*Math.cos(a),r*Math.sin(a)]
     })
-    return M.revolve([circle(hose+4),circle(hose).reverse()],80,90)
+    return M.revolve([circle(barrel+4),circle(barrel).reverse()],80,90)
       .rotate([0,0,angle]).rotate([90,0,0]).translate([x,Y,z])
   }
-  const pipe = union(alongX(tube(35,55,hose,hose+4)).translate([0,Y,railZ]),
-    bend(-90,55,railZ+75,75),tube(railZ+75,Z-95,hose,hose+4).translate([130,Y,0]),
-    bend(90,225,Z-95,95),alongX(tube(225,247,hose,hose+4)).translate([0,Y,Z]))
-  add('riser','2½ in transfer · swept elbows','riser','#a2b2b9',pipe,{section:Y})
-  for (const [a,b,r,z] of [[-73,-61,barrel+9,railZ],[36,48,hose+9,railZ],[231,263,hose+7,Z]]) {
-    add(`strap${a}`,'Removable band clamp','riser',steel,alongX(tube(a,b,r,r+2)).translate([0,Y,z]),{section:Y})
+  const low=riserX-bendR, high=riserX+bendR, odR=barrel+4
+  const pipe = union(alongX(tube(millX+116,low,barrel,odR)).translate([0,Y,railZ]),
+    bend(-90,low,railZ+bendR),tube(railZ+bendR,Z-bendR,barrel,odR).translate([riserX,Y,0]),
+    bend(90,high,Z-bendR),alongX(tube(high,inletX,barrel,odR)).translate([0,Y,Z]))
+  add('riser','4 in transfer · R120 sweeps','riser','#a2b2b9',pipe,{section:Y})
+  for (const [id,x,z] of [['discharge',millX+116,railZ],['disconnect',inletX,Z]]) {
+    const sleeve=(half,ri,ro)=>alongX(tube(x-half,x+half,ri,ro)).translate([0,Y,z])
+    add(id,'4 in split sleeve · elastomer','riser',black,sleeve(16,odR,odR+3),{section:Y})
+    add(`${id}-band`,'Removable band clamp','riser',steel,sleeve(12,odR+3,odR+5),{section:Y})
   }
-  add('disconnect','Split union · release before lifting lid','riser',black,
-    alongX(tube(228,266,hose+4,hose+7)).translate([0,Y,Z]),{section:Y})
 }

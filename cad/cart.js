@@ -1,5 +1,5 @@
 import { add, union, M, cyl, tube, box, alongX, alongY, profile, black, graphite, plywood, steel } from './solid.js'
-import { deck, Y, railZ, jetPoint, jets, printColor, barrel } from './layout.js'
+import { deck, Y, railZ, jetPoint, jets, printColor, barrel, mountShift } from './layout.js'
 
 export function cart() {
   const frame = (id,name,color,solid,opts) => add(id,name,'wagon',color,solid,opts)
@@ -34,17 +34,17 @@ export function cart() {
     for (const y of [-168,155]) frame(`foot${x}-${y}`,'2 × 4 trestle post',plywood,box(x,y,113,38,89,226))
     frame(`tie${x}`,'2 × 4 cross tie',plywood,box(x,0,245,89,455,38))
   }
-  const shelf = box(-340,0,277,710,462,26).subtract(box(-175,-118,277,108,130,40))
+  const shelf = box(-380,14,277,790,490,26).subtract(box(-175,-118,277,108,130,40))
   frame('shelf','Cantilever equipment shelf',plywood,shelf)
   for (const y of [-168,155]) {
     frame(`brace${y}`,'Cantilever knee brace',plywood,
-      M.hull([box(-487,y,39,38,65,38),box(-650,y,245,38,65,38)]))
+      M.hull([box(-487,y,39,38,65,38),box(-710,y,245,38,65,38)]))
   }
   for (const x of [-547,-372]) {
     const cradle = box(x,Y,315,36,140,50).subtract(alongX(cyl(x-20,x+20,barrel+4)).translate([0,Y,railZ]))
     frame(`cradle${x}`,'Barrel cradle',printColor,cradle,{fabricate:true})
   }
-  const [tx,ty] = jetPoint(jets[0],-256)
+  const [tx,ty] = jetPoint(jets[0],mountShift-301)
   frame('hinge-support','Paddle hinge support',steel,
-    union(box(-685,ty,392,12,22,204),box((tx-41-685)/2,ty,493,tx-41+685,22,10)))
+    union(box(-768,ty,392,12,22,204),box((tx-41-768)/2,ty,493,tx-41+768,22,10)))
 }

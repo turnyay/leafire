@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import parts from '../cad/assembly.js'
-import { cycloneX as X, deck, Y, Z, drumH, railZ, jets, jetAngle, jetPoint, injection, arcCenter, arcPoint, turnR } from '../cad/layout.js'
+import { cycloneX as X, deck, Y, Z, drumH, railZ, jets, jetAngle, jetPoint, injection,
+  arcCenter, arcPoint, turnR, turnStart, mountShift, barrelStations } from '../cad/layout.js'
 import { M, Mesh, cyl, box, alongX } from '../cad/solid.js'
 import { leafPath, airPath } from '../src/flow.js'
 
@@ -61,25 +62,27 @@ test('70 mm swept probes pass through both exported sockets and curved ports; ma
     const collar = reimport(`collar-${stage+1}.stl`)
     const circle = Array.from({length:64},(_,i) => [turnR+35*Math.cos(i*Math.PI/32),35*Math.sin(i*Math.PI/32)])
     const probes = [
-      alongX(cyl(-180,-85,35)).rotate([0,0,jetAngle]).translate([x,Y,railZ]),
+      alongX(cyl(-200,turnStart,35)).rotate([0,0,jetAngle]).translate([x,Y,railZ]),
       M.revolve(circle,80,injection-jetAngle).rotate([0,0,jetAngle-90]).translate(arcCenter(x)),
-      alongX(cyl(0,86,35)).rotate([0,0,injection]).translate(arcPoint(x,injection)),
-      alongX(cyl(-604,-291,50.5)).translate([0,Y,railZ]),
+      alongX(cyl(0,120,35)).rotate([0,0,injection]).translate(arcPoint(x,injection)),
+      alongX(cyl(barrelStations[0],barrelStations[2],50.5)).translate([0,Y,railZ]),
     ]
     for (const s of [barrel,collar]) for (const probe of probes) {
       assert.ok(s.intersect(probe).volume() < 0.001, `stage ${stage+1}`)
     }
-    const origin = jetPoint(x,-90)
-    assert.equal(barrel.rayCast(origin,jetPoint(x,-90,0,41)).length,2)
+    const origin = jetPoint(x,turnStart-4)
+    assert.equal(barrel.rayCast(origin,jetPoint(x,turnStart-4,0,41)).length,2)
+    assert.equal(injection,-24)
+    assert.ok(Math.abs(arcPoint(x,injection)[1]-Y-50.8)<1)
   }
 })
 
 test('battery removal, latch access and intake cylinders clear stationary parts', () => {
   for (const [i,x] of jets.entries()) {
     const place = s => s.rotate([0,0,jetAngle]).translate([x,Y,railZ])
-    const slide = place(box(-497,0,120.894,318.684,92.18,81.788))
-    const reach = place(box(-378,0,115,48,136,32))
-    const air = place(alongX(cyl(-628,-477.83,70)))
+    const slide = place(box(mountShift-542,0,120.894,318.684,92.18,81.788))
+    const reach = place(box(mountShift-423,0,115,48,136,32))
+    const air = place(alongX(cyl(mountShift-673,mountShift-522.83,70)))
     for (const p of parts.filter(p => p.id !== `battery-${i+1}` && p.id !== `release-${i+1}`)) {
       for (const probe of [slide,reach,air]) assert.ok(probe.intersect(p.solid).volume() < 0.01,p.id)
     }
