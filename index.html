@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leafire · Twinjet cart</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header>
+    <strong><i data-lucide="leaf"></i>Leafire</strong>
+    <nav><a aria-current="page" href="/">Cart</a><a href="/guide/index.html">Guide</a><a href="/line/index.html">Line</a><a href="/audit/index.html">Audit</a></nav>
+    <a class="download" href="/model/leafire-cart.zip" download><i data-lucide="download"></i><span>Cart files</span></a>
+  </header>
+  <main>
+    <canvas aria-label="Interactive Twinjet assembly"></canvas>
+    <div id="heading"><small>01 / COLLECTION</small><h1>Twinjet cart</h1><p>Assembly study · estimated fits</p></div>
+    <div id="toolbar">
+      <button id="layers"><i data-lucide="layers"></i>Layers</button>
+      <button id="parts"><i data-lucide="list"></i>Parts</button>
+      <button id="home" title="Reset camera"><i data-lucide="scan"></i></button>
+    </div>
+    <aside hidden><div class="row"><b></b><button id="close" aria-label="Close panel"><i data-lucide="x"></i></button></div><div id="panel"></div></aside>
+    <div id="loading">Loading assembly…</div>
+    <div id="tip" hidden></div>
+    <div id="modes">
+      <button data-mode="full">Assembled</button><button data-mode="cut">Cutaway</button>
+      <button data-mode="jets">Jet joints</button><button data-mode="service">Service</button>
+    </div>
+    <div id="caption" aria-live="polite"></div>
+    <div id="transport">
+      <button id="play" aria-label="Pause animation"><i data-lucide="pause"></i></button>
+      <span id="time"></span><input id="seek" type="range" min="0" max="16" step="0.01" aria-label="Animation time">
+      <div class="legend"><span>Jets</span><span>Draft</span><span>Leaves</span></div>
+    </div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

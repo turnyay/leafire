@@ -1,0 +1,56 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --ink: #f3f6f8; --muted: #a0acb5; --edge: #ffffff24; --lime: #c3f56a }
+body { margin: 0; color: var(--ink); font: 14px system-ui,sans-serif; background: #10161c }
+header, nav, strong, button, a, .row, #toolbar, #transport, .legend, #modes { display:flex; align-items:center; gap:9px }
+header { height:68px; padding:0 3vw; border-bottom:1px solid var(--edge); gap:6vw; background:#10161c }
+strong { font-size:23px; letter-spacing:-1px }
+strong svg { stroke:var(--lime); width:27px; height:27px }
+nav { height:100%; gap:3vw }
+nav a { height:100%; border-bottom:2px solid transparent }
+a,button { color:var(--muted); cursor:pointer; font:inherit; font-weight:550; text-decoration:none }
+a:hover,button:hover { color:white }
+a[aria-current] { color:var(--lime); border-color:currentColor }
+.download,#play { color:#14210c; background:var(--lime); padding:10px 16px; margin-left:auto; border-radius:8px }
+button { border:1px solid var(--edge); background:#182129eb; padding:10px 14px; border-radius:8px }
+button svg, a svg { width:17px; height:17px }
+main { position:relative; height:calc(100dvh - 68px); overflow:hidden; background:radial-gradient(ellipse at 49% 37%,#2c3942,#121920 75%) }
+canvas { display:block; height:100%; width:100%; touch-action:none }
+main > :not(canvas) { position:absolute }
+#heading { top:4%; left:3vw; pointer-events:none }
+small,#time,#tip { font:12px ui-monospace,monospace; color:var(--lime); letter-spacing:.08em }
+h1 { font-size:clamp(24px,3vw,44px); letter-spacing:-.055em; margin:6px 0 2px }
+p { margin:0; color:var(--muted) }
+#toolbar { top:4%; right:3vw }
+aside { right:3vw; top:calc(4% + 49px); width:min(360px,94vw); background:#10171ef5; border:1px solid var(--edge); border-radius:12px; z-index:3; max-height:72%; overflow:auto; padding:14px }
+.row { justify-content:space-between; gap:6px; padding:7px 0 }
+#panel button { text-align:left; width:100% }
+#loading,#modes,#transport,#caption { left:50%; transform:translateX(-50%) }
+#loading { top:50% }
+#tip { pointer-events:none; background:#0d141cfa; border:1px solid var(--edge); padding:10px 13px; border-radius:6px; letter-spacing:0; z-index:5 }
+#modes { top:4%; padding:4px; background:#101820de; border:1px solid var(--edge); border-radius:10px; gap:0 }
+#modes button { background:none; border:none; white-space:nowrap; padding:9px 14px }
+#modes button[aria-pressed=true] { color:var(--ink); background:#39454e }
+#transport { width:min(760px,94%); bottom:22px; background:#10171eef; border:1px solid var(--edge); border-radius:14px; padding:12px 16px; gap:16px }
+#caption { bottom:102px; text-align:center; width:min(94%,670px); text-shadow:0 1px 4px black; pointer-events:none }
+#time { letter-spacing:0; white-space:nowrap; color:var(--ink) }
+#seek { flex:1; min-width:40px; accent-color:var(--lime); cursor:pointer }
+#play { border-radius:50%; padding:10px }
+.legend { gap:15px; font-size:12px }
+.legend span:before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:#fff }
+.legend span:first-child:before { background:#55deff }
+.legend span:last-child:before { background:#ffb669 }
+@media(max-width:960px) {
+  header { height:56px; gap:4vw }
+  main { height:calc(100dvh - 56px) }
+  #modes { top:100px }
+  #heading,#toolbar { top:14px }
+  #heading p,.download span,#toolbar svg { display:none }
+  #home svg { display:block }
+  #toolbar button,#modes button { font-size:12px; padding:9px }
+  #transport { bottom:14px; gap:8px; padding:9px }
+  #caption { bottom:84px; font-size:13px }
+  strong { font-size:18px }
+  nav { font-size:13px }
+  .download { padding:9px }
+  .legend { gap:6px; font-size:10px }
+}

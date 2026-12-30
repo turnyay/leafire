@@ -1,0 +1,349 @@
+{
+  "version": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+  "profile": [
+    "--bed-shape",
+    "0x0,220x0,220x220,0x220",
+    "--max-print-height",
+    "220",
+    "--center",
+    "110,110",
+    "--nozzle-diameter",
+    "0.6",
+    "--layer-height",
+    "0.28",
+    "--first-layer-height",
+    "0.28",
+    "--perimeters",
+    "4",
+    "--fill-density",
+    "30%",
+    "--fill-pattern",
+    "gyroid",
+    "--support-material",
+    "--skirts",
+    "0",
+    "--threads",
+    "3"
+  ],
+  "parts": {
+    "plate-1.stl": {
+      "sha256": "d5f54147edfccf3077914625805c98c67cab0874151a63e69b92592506869f4c",
+      "size_mm": [
+        174,
+        174,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 47729.77,
+      "warnings": ""
+    },
+    "plate-2.stl": {
+      "sha256": "76c126a1f7eb1ff4de5d1c27da527848a44e94f1496833e5d8d0a381ba9fc773",
+      "size_mm": [
+        174,
+        174,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 47742.62,
+      "warnings": ""
+    },
+    "plate-3.stl": {
+      "sha256": "396264a53667135133c4f457543c47cddd41c7f993ae16c338fe343c56433c94",
+      "size_mm": [
+        174,
+        174,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 47741.7,
+      "warnings": ""
+    },
+    "plate-4.stl": {
+      "sha256": "f21f37a0275222e675e3a72a5043f84ac1b7567afc34c039294a31badd90b17b",
+      "size_mm": [
+        174,
+        174,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 47734.69,
+      "warnings": ""
+    },
+    "spout-1.stl": {
+      "sha256": "89321977080ecd9d0d8931bb5d9bea1d558dd6d3ac05b7b38ca3d775de34e23e",
+      "size_mm": [
+        110,
+        110,
+        191.5
+      ],
+      "layers": 684,
+      "filament_mm": 129587.41,
+      "warnings": ""
+    },
+    "spout-2.stl": {
+      "sha256": "bd9677abb9ad28a9167d240a819476caaaa60d8597ad77e2a146eea2a523055d",
+      "size_mm": [
+        190,
+        190,
+        191.5
+      ],
+      "layers": 1036,
+      "filament_mm": 264065.96,
+      "warnings": ""
+    },
+    "cone-1.stl": {
+      "sha256": "99bb2f63f43411b22e453406cc0e6c8b83827e34a7b0665d09e72771d6a35a6b",
+      "size_mm": [
+        107.5,
+        107.5,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 40533.02,
+      "warnings": ""
+    },
+    "cone-2.stl": {
+      "sha256": "f01fa3bfef1d14f5dff2483863984723094e24de3ef843f775ba5bf85036a176",
+      "size_mm": [
+        160,
+        160,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 67585.98,
+      "warnings": ""
+    },
+    "cone-3.stl": {
+      "sha256": "1dc179653eb877abbd1feda7e08edd017916296b6908cc7403e08fdee3568747",
+      "size_mm": [
+        107.5,
+        107.5,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 40533.31,
+      "warnings": ""
+    },
+    "cone-4.stl": {
+      "sha256": "77530987d64a529ce0b06d192bee3bf1032f2dc472bcd865b1b827652855978d",
+      "size_mm": [
+        160,
+        160,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 67586.62,
+      "warnings": ""
+    },
+    "cone-5.stl": {
+      "sha256": "20559461d4201e90d0413a0fae601586a7170ef36a9f1d79126f2eb86c4f11d9",
+      "size_mm": [
+        107.5,
+        107.5,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 40533.46,
+      "warnings": ""
+    },
+    "cone-6.stl": {
+      "sha256": "281815acb84a93535ce04195dd2c0ea648979dcbff3d81a1ad2d897f75139444",
+      "size_mm": [
+        160,
+        160,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 67586.57,
+      "warnings": ""
+    },
+    "cone-7.stl": {
+      "sha256": "a861be1da4c4cda8f1cd4d4a5353accf1c0beebc58dc43a3a6beffbc8cd9de03",
+      "size_mm": [
+        107.5,
+        107.5,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 40533.16,
+      "warnings": ""
+    },
+    "cone-8.stl": {
+      "sha256": "9a15f9d4eb7dd0036a53c99346c668a0bd80f9620942e2c1be006fa53d6973c1",
+      "size_mm": [
+        160,
+        160,
+        160
+      ],
+      "layers": 571,
+      "filament_mm": 67586.04,
+      "warnings": ""
+    },
+    "scroll-1.stl": {
+      "sha256": "051c35cc13d688fc52b599274c822b6fd09076ee8ec031cb02d660c8e57a4723",
+      "size_mm": [
+        172.5,
+        159.51,
+        135
+      ],
+      "layers": 765,
+      "filament_mm": 112872.17,
+      "warnings": ""
+    },
+    "scroll-2.stl": {
+      "sha256": "c5a857097fdc7430060eadd1429c1dea26ce6841f409a92cc396f79917f3ed88",
+      "size_mm": [
+        172.5,
+        159.51,
+        135
+      ],
+      "layers": 597,
+      "filament_mm": 93593.58,
+      "warnings": ""
+    },
+    "scroll-3.stl": {
+      "sha256": "625e103d015792c9ff157c1fe33664c2d976cc0c3e94472de72577b3493537ee",
+      "size_mm": [
+        147.5,
+        159.51,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 65014.01,
+      "warnings": ""
+    },
+    "scroll-4.stl": {
+      "sha256": "6b14383028d41b37b07071b682555fd241fa95e1269facedcf1ec52622bbafad",
+      "size_mm": [
+        147.5,
+        159.51,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 65014.01,
+      "warnings": ""
+    },
+    "scroll-5.stl": {
+      "sha256": "9d694912ef24d0c8212f79d55ee192bbf6aa90f07d8ed7658a41c90409cffbe4",
+      "size_mm": [
+        172.5,
+        160,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 71945.9,
+      "warnings": ""
+    },
+    "scroll-6.stl": {
+      "sha256": "b5b05ee5e32fbef2baa134f66532323ba12b482c61d63b24a91bfacc5c47e5ea",
+      "size_mm": [
+        172.5,
+        160,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 71945.9,
+      "warnings": ""
+    },
+    "scroll-7.stl": {
+      "sha256": "9cf768be519249b98e320f9374e1ebddd35a6e099e9b4e94d39741f9f40c2df2",
+      "size_mm": [
+        172.5,
+        160,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 71945.34,
+      "warnings": ""
+    },
+    "scroll-8.stl": {
+      "sha256": "773540860c5c7355eb0ae1d2d4ffc9e09cde20f60661efa28bdcf24be38f485d",
+      "size_mm": [
+        172.5,
+        160,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 71945.34,
+      "warnings": ""
+    },
+    "roof-1.stl": {
+      "sha256": "29042580f6f8b8b90276e23ce97caf8c1b84fea33a2f0417055700e7948d7246",
+      "size_mm": [
+        166,
+        166,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 41171.88,
+      "warnings": ""
+    },
+    "roof-2.stl": {
+      "sha256": "b7445cd122773842ab8f84662cb87a7251ac95161ddfdc120f122d5a1dc37a62",
+      "size_mm": [
+        166,
+        166,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 41163.12,
+      "warnings": ""
+    },
+    "roof-3.stl": {
+      "sha256": "7ee5a43a32da009a96dc5e925f8f6b8eab0b18ce5e5ae66913ed9ff65bcbe2ba",
+      "size_mm": [
+        166,
+        166,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 41180.56,
+      "warnings": ""
+    },
+    "roof-4.stl": {
+      "sha256": "35b2d16901aca0bb31a403f0c193e492ee69989d2042310031a47558df23095e",
+      "size_mm": [
+        166,
+        166,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 41172.93,
+      "warnings": ""
+    },
+    "finder-1.stl": {
+      "sha256": "71e2b5449a7e8acdb0fdbef697f904517b4d5ab34c1943db571e52cbdba36b08",
+      "size_mm": [
+        130,
+        130,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 108720.09,
+      "warnings": ""
+    },
+    "finder-2.stl": {
+      "sha256": "31886cbe0df25cc7067901e464258afca34c01c996fbb539c64eaaf7b82523f0",
+      "size_mm": [
+        130,
+        130,
+        135
+      ],
+      "layers": 482,
+      "filament_mm": 108720.07,
+      "warnings": ""
+    },
+    "test-collar.stl": {
+      "sha256": "cca24bd60760731545e92b45733a8a1c336388be11dd98912382eb96efc7f50c",
+      "size_mm": [
+        125,
+        125,
+        12
+      ],
+      "layers": 43,
+      "filament_mm": 9321.67,
+      "warnings": ""
+    }
+  }
+}
