@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10161c">
+  <title>Cart shop manual · Leafire</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#manual">Skip to manual</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M28 3C14 4 1 7 4 22L19 11 7 25c15 5 22-7 21-22Z"/><path d="M3 29 14 17" stroke="currentColor" stroke-width="2.6"/></svg>Leafire</a>
+      <nav aria-label="Site"><a href="../index.html">Cart</a><a href="./index.html" aria-current="page">Guide</a><a href="../line/index.html">Line</a></nav>
+      <button type="button" id="print" aria-label="Print manual" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg><span>Print manual</span>
+      </button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside>
+      <nav aria-label="Manual sections">
+        <span class="eyebrow">Contents</span>
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#flow">Airflow</a>
+        <a href="#fit">Dimensions &amp; fit</a>
+        <a href="#parts">Bill of materials</a>
+        <a href="#assembly">Assembly</a>
+        <a href="#power">Flail wiring</a>
+        <a href="#test">Test procedure</a>
+        <a href="#claims">Field estimates</a>
+      </nav>
+      <a class="return" href="../index.html">View cart model ↗</a>
+    </aside>
+    <main id="manual">
+      <section id="overview">
+        <div class="eyebrow">01 &nbsp;/&nbsp; Leaf collection &emsp;<span class="caution">Prototype</span></div>
+        <h1>Cart shop manual</h1>
+        <p class="intro">Two blowers drive one pickup wand. Build the air path first, measure what reaches the hose, then decide whether to add the mulcher.</p>
+        <figure class="plate">
+          <img src="cart.svg" width="920" height="448" alt="Side cutaway of the wood wagon. A wand feeds a barrel with two downstream blower jets, followed by a mulcher and cyclone. Air exits through a filter; solids fall into a removable white can inside the orange can.">
+          <figcaption><span>01 / System cutaway</span><span class="key"><b>Pickup</b><b>Drive air</b><b>Solids</b></span></figcaption>
+        </figure>
+        <h2>Follow the air</h2>
+        <p>Leaves enter a 4 ft wand, pass through one 2½ in hose and expand into a 4 in barrel. Two independent Milwaukee 2724 blowers inject clean air downstream at successive stations. Their fans are outside the debris path. The second jet receives the first jet’s air <em>and</em> the entrained flow.</p>
+        <p>After the nylon-line chamber, a sleeved reducer and riser feed the cyclone along its wall. Material spirals down the cone into the 10 gal insert. Air turns up through the central tube (the vortex finder), passes through a sealed filter box and leaves through the exposed clean face. The 32 gal BRUTE surrounds the insert; it is not a pressure vessel.</p>
+        <div class="warning"><strong>Start with an unpowered mock-up.</strong> Milwaukee specifies only recommended attachments. This manifold and trigger linkage are experimental, not approved accessories. Establish compatibility, containment, stop controls and pressure limits before powered work. Without those checks, keep the tools off and use a rated air-test rig. Never power a printed flail rotor.</div>
+      </section>
+
+      <section id="flow">
+        <div class="eyebrow">02 &nbsp;/&nbsp; Design decision</div>
+        <h2>One hose or two?</h2>
+        <p>Start with one hose for one operator. It concentrates whatever suction the ejectors deliver at a single mouth. Two hoses can cover more ground, but each branch needs enough velocity to carry leaves. Neither layout has a measured performance advantage yet.</p>
+        <figure class="plate">
+          <img src="flow.svg" width="900" height="230" loading="lazy" alt="One pickup path with two jets in sequence compared with two separate equal pickup paths, each with its own jet. Both layouts feed a common separator.">
+          <figcaption><span>02 / Equal total pickup</span><span>Q excludes blower air</span></figcaption>
+        </figure>
+        <div class="calculator">
+          <div class="control"><label for="cfm">Total pickup flow</label><output id="total" for="cfm">200 CFM</output></div>
+          <input type="range" id="cfm" min="50" max="300" step="5" value="200" aria-describedby="basis">
+          <div class="scale"><span>50</span><span>300 CFM</span></div>
+          <div class="bars" aria-live="polite">
+            <div class="control"><span>One hose · <span id="singleQ">200</span> CFM</span><output id="single">5,867 fpm</output></div>
+            <div class="track"><div id="singleBar" style="width:66.667%"></div></div>
+            <div class="control"><span>Each of two · <span id="splitQ">100</span> CFM</span><output id="split">2,934 fpm</output></div>
+            <div class="track"><div id="splitBar" style="width:33.333%"></div></div>
+          </div>
+          <p id="basis">Assumes equal split, true 2.50 in bore. The tick marks 5,500 fpm, a trial target. Changing flow here does not predict blower output.</p>
+        </div>
+        <p>Area A = π(2.5/24)² = 0.03409 ft². Mean speed in feet per minute = pickup CFM ÷ A. The original 4,500 and 5,500 fpm targets require <strong>153.4 and 187.5 CFM per hose</strong>. Two such hoses need about 375 CFM total for the higher target. Debris size, moisture, bends and mouth clearance change what actually moves.</p>
+        <table>
+          <caption>Original estimates converted to speed · not test results</caption>
+          <thead><tr><th>Arrangement</th><th>Open CFM</th><th>Pile CFM</th><th>Pile fpm</th></tr></thead>
+          <tbody>
+            <tr><td>One blower</td><td>190</td><td>110</td><td>3,227</td></tr>
+            <tr><td>Two serial jets</td><td>240</td><td>200</td><td>5,867</td></tr>
+            <tr><td>Two independent hoses</td><td>190 each</td><td>110 each</td><td>3,227 each</td></tr>
+          </tbody>
+        </table>
+        <p>The two-hose claim is <strong>220 CFM total</strong>, not 110. At 110 per branch, both mouths are slower than the single 200 CFM case. With a common separator, branches interact; a free mouth can steal flow from a buried one. Test both simultaneously. A jet can even drive air back out the wand if downstream resistance wins.</p>
+        <h3>Can a 2.79 in jet deliver 450 CFM?</h3>
+        <p><a href="https://www.milwaukeetool.com/products/details/m18-fuel-blower-tool-only/2724-20">Milwaukee’s 2724-20 listing</a> gives 450 CFM maximum and 120 mph maximum. The <a href="https://documents.milwaukeetool.com/58-14-0088d3.pdf">operator’s manual</a> specifies 18 V DC, 295 CFM low and 450 CFM high. These are neither a fan pressure curve nor a vacuum rating. Treating both maxima as one uniform jet gives √(4Q/πv) ≈ 71 mm (2.79 in), not a measured nozzle.</p>
+        <p>The model uses a <strong>2.79 in ID (70.9 mm)</strong> throat. At a hypothetical 450 CFM through that area, mean speed would be 53.8 m/s. Velocity pressure q = ½ρv² would be 1.74 kPa, or 6.98 in H₂O at air density 1.2 kg/m³. At 200 CFM per jet that falls to 344 Pa (1.38 in H₂O). These are kinetic energy per unit volume, not available static suction. Fan pressure must also cover losses and downstream static pressure. The actual operating point is unknown.</p>
+        <p>The new 45° branch puts only cos 45° ≈ 71% of jet momentum along the barrel, versus 97% at the original 15°, for equal jet speed and flow. At 217 mm, the stages are only about 2.1 barrel diameters apart. Mixing, wall strikes and backpressure can erase any gain. Compare interchangeable throats and a shallower branch on a rated rig; stop if restriction heats or trips a blower.</p>
+        <h3>Pressure checks before cutting a reducer</h3>
+        <ol>
+          <li><strong>Pickup resistance.</strong> For 8 ft hose + 4 ft wand, assume a constant 2½ in bore, Darcy friction factor 0.03 and fitting loss coefficient ΣK = 1.5. Loss = (fL/D + ΣK)q ≈ 3.23q. At 110 versus 200 CFM that is 2.1 versus 6.9 in H₂O, before pile resistance or the velocity head at the tap. Corrugations may cost much more. Going from 110 to 200 needs 3.31× the pressure loss, not 2×. Even doubling suction at fixed resistance would give just 156 CFM.</li>
+          <li><strong>Discharge resistance.</strong> Suppose each jet actually passes 100 CFM and the wand draws 200. The 4 in barrel then carries 400 CFM at 4,584 fpm. The 2½ in inlet must pass that same 400 at 11,734 fpm (q ≈ 8.56 in H₂O); a 2.281 in reducer bore raises that to about 14,092 fpm. Velocity head is not all lost, but every local K = 1 there costs a full head. The downstream neck is the first suspect if pickup falls.</li>
+          <li><strong>Riser elbows.</strong> The two 90° bends have a centerline radius of 95 mm, about 1.5 times the 63.5 mm bore. If K were 0.3 per bend, their combined loss at 400 CFM would be 2 × 0.3 × 8.56 = 5.1 in H₂O (1.28 kPa). At 200 CFM combined it would be 1.28 in H₂O. These are sensitivity examples; add straight-run friction, solids lift, reducer, cyclone and filter losses. Measure pressure before and after the riser.</li>
+        </ol>
+        <p class="note">Sanity check: adding 450 + 450 + 200 gives 1,100 CFM, or 32,269 fpm in the 2½ in throat. Even a rough incompressible estimate gives 16 kPa of velocity head. A K = 1 restriction there would dissipate about 8.4 kW (Δp × flow), versus just 0.74 kW of jet kinetic power at the assumed maxima. Compressibility matters at this speed. Do not size for that sum. Measure all inlet flows and pressures, and investigate a larger cyclone inlet if the restriction dominates.</p>
+      </section>
+
+      <section id="fit">
+        <div class="eyebrow">03 &nbsp;/&nbsp; Layout</div>
+        <h2>Dimensions &amp; fit</h2>
+        <p>These are model references, not drilling templates. Measure the actual tools, molded handles, taper and cuffs first. ID means clear inside diameter; OD means outside diameter. Coordinates are in millimeters: the deck spans X −500.6 to +744 and Y ±311.15, with Z up from its top. To mark X from the upstream edge, add 500.6.</p>
+        <table>
+          <caption>Cart model · millimeters</caption>
+          <thead><tr><th>Station</th><th>Reference</th><th>Check on the bench</th></tr></thead>
+          <tbody>
+            <tr><td>Wood deck</td><td>1,244.6 × 622.3<br>Ø330.2 wheels</td><td>49 × 24½ in; 13 in wheels. Check full steering travel.</td></tr>
+            <tr><td>Barrel &amp; jets</td><td>Y −120, Z 390<br>X −550 / −333</td><td>4 in path, two ID 70.9 throats at 45° downstream. Pitch 217.</td></tr>
+            <tr><td>Line chamber</td><td>X −153 · ID 180</td><td>4 in ports. The chamber itself is larger than the duct. Allow guard and motor clearance.</td></tr>
+            <tr><td>Riser</td><td>ID 63.5 · R 95<br>X 57 → 152 → 247</td><td>From the reducer, sweep up at X 152 and turn back to horizontal at the cyclone inlet.</td></tr>
+            <tr><td>Cyclone</td><td>X 432, Y 0<br>ID 310 × 270</td><td>320 cone, ID 100 / OD 110 spout, ID 120 finder. Tangent offset ≈ 155 − 31.75 = 123.25; check the 120 offset for a smooth entry.</td></tr>
+            <tr><td>Filter</td><td>Top Z 1,562</td><td>12 × 12 × 1 in MERV 8 panel. Measure actual frame; seal the perimeter, leave the clean face open.</td></tr>
+            <tr><td>Collection</td><td>Outer Ø556.77 × 705.36</td><td>Spout tip 50 below insert rim. Clear the spout before lifting the insert.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gauge the blower, not the drawing</h3>
+        <p>The <a href="https://www.milwaukeetool.com/products/details/m18-fuel-blower-kit/2724-21hd">2724-21HD kit</a> includes the 2724-20; published tool dimensions are 33.8 × 5.87 × 9.7 in (L × W × H). Milwaukee identifies <a href="https://documents.milwaukeetool.com/54-05-2705.pdf">tube 43-24-0401, item 1</a>. A <a href="https://www.amazon.com/Pcs-Exhaust-Tube-Compatible-43-24-0401/dp/B0F47MP9GH">third-party replacement</a> lists 22.5 in length. With an assumed 2 in overlap, 33.8 − 22.5 + 2 = <strong>13.3 in</strong>. The 13.3 × 5.87 × 9.7 in housing envelope is provisional, not an OEM bare-body specification.</p>
+        <p>Remove the packs. Follow the manual to release only the detachable tube. Measure axial overlap, latch projection and two perpendicular diameters at each end of the intended seating land. Dry-fit a split gauge centered on <strong>4.5 in / 114.3 mm</strong>, then size a lined collar to those readings. A replacement tube’s 4.23 in socket ID is not the bare outlet OD. The old 66–78 mm nozzle gauge tests the narrow end, not this interface. Never force a collar over the latch or block motor vents.</p>
+        <h3>Choose the base</h3>
+        <p><strong>GOR1201B.</strong> <a href="https://gorillamade.com/product/gor1201b/">Gorilla specifies a 49 × 24½ in bed</a>, not a 40 in finished cart. The listed unit is 56½ in long before equipment. A <a href="https://www.homedepot.com/p/questions/GORILLA-CARTS-1-200-lbs-Heavy-Duty-Steel-Utility-Garden-Cart-7-cu-ft-Capacity-13-in-Pneumatic-Tires-2-in-1-Pull-or-Tow-Handle-GOR1201B/206867546/2">supplier answer</a> reports 45 × 23 in. Measure unobstructed rail spacing on yours before cutting. Use a removable wood plate clamped to structural rails, not just the mesh.</p>
+        <p><strong>Wood and casters.</strong> A 36 × 24 in deck loses 13 in of length and ½ in of width. A centered 22.64 in can leaves only 0.68 in per side; orient its longer handles fore–aft. Keeping the upstream edge fixed would put the cyclone center 18.2 mm past the far end. It needs a new layout and supports. Use the full-size wood plan for this arrangement. Six-inch casters change ground clearance and handling; the linked pneumatic swivel has no brake.</p>
+        <div class="warning"><strong>Check both ends for overhang.</strong> On the shifted full deck, 744 − 432 − 556.77/2 ≈ 33.6 mm of rim clearance remains, but the modeled handles clear by only 2 mm. A centered 25.39 in overall span could extend 10.5 mm beyond the end. Trace and fully support the bottom bearing ring. Protect the projecting blower housings. Check empty and full stability before moving; a load rating is not a tip test.</div>
+        <p>The manufacturer lists the <a href="https://www.rubbermaidcommercial.com/utility-refuse/brute-containers/brute-vented-containers/32-gallon/">orange 2119308</a> at 25.39 × 22.64 × 27.87 in overall and the <a href="https://www.rubbermaidcommercial.com/utility-refuse/brute-containers/brute-vented-containers/10-gallon/">white FG261000WHT</a> at 15.68 × 18 × 17.38 in (≈398 × 457 × 441 mm). A nominal Ø396 × 435 insert omits handle sweep. Test nesting, clearance at the tapered bottom and straight lift-out with both real cans.</p>
+      </section>
+
+      <section id="parts">
+        <div class="eyebrow">04 &nbsp;/&nbsp; Procurement</div>
+        <h2>Bill of materials</h2>
+        <p>Quantities are for one cart. Product links go to Home Depot US; check the model and local stock. The listings identify parts, not approval for this assembly. Buy the measuring and mock-up parts before committing to the powered hardware.</p>
+        <table class="bom">
+          <caption>Stock parts · choose one chassis</caption>
+          <thead><tr><th>Qty</th><th>Product</th><th>Use / limitation</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td><a href="https://www.homedepot.com/p/Milwaukee-M18-FUEL-120-MPH-450-CFM-18V-Lithium-Ion-Brushless-Cordless-Handheld-Blower-Tool-Only-2724-20/302752040">Milwaukee 2724-20</a></td><td>Tool only. Reuse matching tools; retain both original tubes.</td></tr>
+            <tr><td>2–4</td><td><a href="https://www.homedepot.com/p/Milwaukee-M18-18-Volt-Lithium-Ion-HIGH-OUTPUT-XC-8-0-Ah-Battery-48-11-1880/307848596">M18 XC8.0 · 48-11-1880</a></td><td>One per blower. A second charged pair is optional.</td></tr>
+            <tr><td>1+</td><td><a href="https://www.homedepot.com/p/Milwaukee-M12-and-M18-12-Volt-18-Volt-Lithium-Ion-Multi-Voltage-Rapid-Battery-Charger-48-59-1808/206211757">Rapid charger · 48-59-1808</a></td><td>One M18 bay. Charge away from debris.</td></tr>
+            <tr><td>1</td><td><a href="https://www.homedepot.com/p/Milwaukee-2-1-2-in-16-ft-Flexible-Hose-for-Wet-Dry-Shop-Vacuums-1-Piece-49-90-2004/319230377">2½ in × 16 ft hose · 49-90-2004</a></td><td>8 ft trial lead only if a new cuff can be secured. Otherwise measure the full run.</td></tr>
+            <tr><td>1</td><td><a href="https://www.homedepot.com/p/2-1-2-in-x-10-ft-PVC-Schedule-40-Conduit-67504/100355472">2½ in conduit · 67504</a></td><td>Cut 48 in of straight stock for the wand. Measure bore and OD, exclude bell. Not a pressure pipe.</td></tr>
+            <tr><td>1 set</td><td><a href="https://www.homedepot.com/p/POWERTEC-4-in-x-2-1-2-in-Cone-Reducer-for-Dust-Collection-Systems-70136/207144972">POWERTEC 70136</a> + <a href="https://www.homedepot.com/p/POWERTEC-4-in-Dust-Control-Flex-Cuff-with-Hose-Clamps-for-Dust-Collection-Systems-70149/207148698">70149</a> + <a href="https://www.homedepot.com/p/POWERTEC-2-1-2-in-Dust-Control-Flex-Cuff-with-Hose-Clamps-for-Dust-Collection-Systems-70148/207148697">70148</a></td><td>One reducer, two cuffs, four clamps. For matching port ODs only; check actual bore and length.</td></tr>
+            <tr><td>1 + 1</td><td><a href="https://www.homedepot.com/p/Rubbermaid-Commercial-Products-Brute-32-Gal-Orange-Round-Trash-Can-RCP2119308/315432770">Orange BRUTE · 2119308</a> + <a href="https://www.homedepot.com/p/Rubbermaid-Commercial-Products-Brute-32-Gal-White-Round-Vented-Trash-Can-Lid-RCP2631WHI/203920762">32 gal lid · RCP2631WHI</a></td><td>Outer shell and removable lid. Confirm snap fit. Carry the cyclone on a separate frame.</td></tr>
+            <tr><td>1–2</td><td><a href="https://www.homedepot.com/p/Rubbermaid-Commercial-Products-Brute-10-Gal-White-Plastic-Round-Trash-Can-RCP2610WHI/204656673">White 10 gal · RCP2610WHI</a></td><td>Item 204656673. One open insert; optional spare for swaps.</td></tr>
+            <tr><td>1 + spare</td><td><a href="https://www.homedepot.com/p/HDX-12-in-x-12-in-x-1-in-Standard-Pleated-Air-Filter-FPR-5-MERV-8-HDX1P5-011212/314671521">HDX MERV 8 · HDX1P5-011212</a></td><td>Nominal 12 × 12 × 1 in. HVAC reference for the box, not rated dust containment.</td></tr>
+            <tr><td>1</td><td><a href="https://www.homedepot.com/p/GORILLA-CARTS-1-200-lbs-Heavy-Duty-Steel-Utility-Cart-GOR1201B/315979458">GOR1201B · 315979458</a></td><td>Rolling base option with handle and 13 in wheels. Add chocks.</td></tr>
+            <tr><td>1 sheet</td><td><a href="https://www.homedepot.com/p/3-4-in-x-4-ft-x-8-ft-Sanded-Plywood-Actual-0-703-in-x-48-in-x-96-in-690053/100478798">Nominal ¾ in plywood · 690053</a></td><td>4 × 8 ft. Deck, lid doubler, trigger bar and templates. Verify actual thickness; seal cut edges.</td></tr>
+            <tr><td>4</td><td><a href="https://www.homedepot.com/p/SNAP-LOC-Air-Ride-6-in-Pneumatic-Swivel-Plate-Caster-with-300-lbs-Load-Rating-SLAC6ARS/206603238">6 in pneumatic</a> or <a href="https://www.homedepot.com/p/SNAP-LOC-6-in-All-Terrain-Solid-Rubber-Swivel-Caster-with-Brake-SLAC6ATSB/206603239">braked solid</a></td><td>DIY chassis only. Match heights; choose brakes and use chocks. Neither is the modeled 13 in wheel.</td></tr>
+            <tr><td>1 pair</td><td><a href="https://www.homedepot.com/p/Everbilt-3-in-Zinc-Plated-Non-Removable-Pin-Narrow-Utility-Hinge-2-Pack-29337/314151495">3 in hinges · 29337</a></td><td>For a removable, spring-return mock-up, not a latch.</td></tr>
+            <tr><td>1 roll</td><td><a href="https://www.homedepot.com/p/MaxPower-0-095-in-Dia-855-ft-L-Round-Trimmer-Line-333695/316131010">0.095 in round line · 333695</a></td><td>≈2.4 mm. Only use nylon specified for the validated head.</td></tr>
+            <tr><td>1 spool</td><td><a href="https://www.homedepot.com/p/Weller-Electrical-Solder-Wire-1-6mm-0-063-in-85g-3-oz-WLWIREL1630/335953663">Weller electrical solder</a></td><td>Rosin core, lead-free. Flail motor tabs only if solder-rated.</td></tr>
+          </tbody>
+        </table>
+        <h3>Fabricate or specify separately</h3>
+        <ul>
+          <li><strong>Chassis:</strong> for the wood option allow three 8 ft 2×4s for frame and blocking, plus stock for the handle, braced mast and end supports. For the wagon use fitted rail clamps and backing plates. Both need rated restraints, through-bolts, locking nuts, large washers, chocks, two padded saddles, two return springs, two stops and two trigger pads.</li>
+          <li><strong>Air path:</strong> one stand-off mouth, wand adapter, expander, two jet barrels, two cones, two lined split collars, one cleanout and a removable straight spool in place of the mill. Add two swept elbows, a riser cut to suit and a releasable upper coupling. One gasket per flange, two clamps per sleeve. Match bolt length to the actual stack, not a blanket M4 × 16 callout.</li>
+          <li><strong>Separation:</strong> one tangent inlet, straight cyclone, cone, spout, lid plate, finder and sealed panel box with removable retaining frame. Include three insert locators, replaceable seals, pressure taps, independently sized pressure protection and a removable head support. Obtain filter flow/pressure data before ordering.</li>
+          <li><strong>Optional flail:</strong> one documented 12 V 775 motor, matched precision hub, rated line head and retention, balanced shaft support, metal containment and interlocked guards. Add one enclosed supply, DC fuse and holder, current-limiting drive, safety disconnect, stop circuit, strain reliefs, rated copper leads, terminals and heat-shrink. Select ratings using <a href="#power">the checks below</a>.</li>
+          <li><strong>Shop kit:</strong> calipers, square, saw, drill, deburring tools, clamps, torque tools, meter, current probe, tachometer, pressure tubes, low-range differential gauge, calibrated flow instrument, scale, timer and appropriate protective equipment.</li>
+        </ul>
+      </section>
+
+      <section id="assembly">
+        <div class="eyebrow">05 &nbsp;/&nbsp; Mechanical work</div>
+        <h2>Assembly order</h2>
+        <p>Remove both packs and disconnect the motor supply. Make a full-size cardboard plan including handles, steering, service access and the projected center of gravity. Mark each mating pair. A dry fit should come apart without prying.</p>
+        <p class="note"><strong>Stock correction.</strong> The original 24 × 24 in plywood square cannot cover even the short deck. That version needs at least a 36 × 24 in top and 2 × 36 + 3 × 21 = 135 in of 2×4 before saw cuts: 11 ft 3 in, or two 8 ft boards minimum. The full plan below needs 162½ in for the bare frame. Two 8 ft boards can supply it; the third covers blocking and waste.</p>
+        <ol class="steps">
+          <li><h3>Build a level rolling base</h3><p>For the full wood deck, mark a 49 × 24½ in rectangle. With 1½ in actual rail thickness, cut two 49 in rails and three 21½ in crosspieces between them. Square by comparing diagonals, block the caster plates, brace the corners, then glue and screw the top. Through-bolt wheels and handle into framing with backing plates. On the wagon instead, template the clear bed, cut the plate to fit and clamp it at distributed rail points. Check the handle at full lock.</p></li>
+          <li><h3>Locate the receiver and supports</h3><p>Trace the outer bearing ring and support any projection before fastening. Fit low cleats and straps without distorting the wall. Center the empty insert with three low guides; leave handles free. Brace the short trestle to both rails. Set saddle height from the 390 mm centerline minus the actual seat radius and pad thickness. Check sump access, frame deflection under the loaded tools and clearance to every moving part. Support the riser and separator independently of the thin lid. Rehearse the lift before drilling.</p></li>
+          <li><h3>Fit the pickup and both jets</h3><p>Deburr both ends of the 48 in wand. Fit the mouth so its skids hold an air gap against a flat surface. Secure the flexible hose and provide a broad bend and strain relief. Align the expander, upstream and downstream barrels on a straightedge. Point both cones toward the cyclone, flush with the internal wall, with no exposed threads in the stream. Make the low cleanout removable; a rock cup cannot guarantee stone removal.</p></li>
+          <li><h3>Restrain tools without altering them</h3><p>Mock up both housings in padded saddles with separate straps and open fan intakes. Use a non-powered XC8.0 template to check latch access and the entire slide-out path on each tool with its neighbor strapped down. Support the collars, not the blower noses. Hinge a nominal ¾ in plywood bar to the frame; fit one soft adjustable pad per variable trigger, two return springs and travel stops. Keep both lock-on buttons completely clear. With packs absent, release from every position and verify both triggers return fully, even if one pad sticks or the other tool is removed. Any binding means redesign. A bar over lock buttons is not a dead-man control.</p></li>
+          <li><h3>Bypass the flail for first tests</h3><p>Install the straight spool with sealed flanges. For the mill mock-up, keep 4 in entry and exit ports on axis with the 180 mm chamber. The nominal Ø42 × 66 mm 775 body and 5 mm shaft need actual measurements. A 6 mm rotor bore on that shaft leaves 1 mm diametral play. Use a purpose-rated matching hub and retention, never tape, an improvised shim or a lone set screw.</p></li>
+        </ol>
+        <figure class="plate">
+          <img src="joints.svg" width="900" height="300" loading="lazy" alt="Two sleeve joints clamp the cone reducer between matching outside diameters. A separate section shows the sealed vortex finder leading to filter media and the 100 mm solids spout entering the removable insert below its rim.">
+          <figcaption><span>03 / Service joints</span><span>Diagram · not to scale</span></figcaption>
+        </figure>
+        <ol class="steps" start="6">
+          <li><h3>Sleeve the reducer into the tangent port</h3><p>The 70136 ends are approximately 3.953 and 2.469 in OD, with 3.641 and 2.281 in bores. They are hose spigots, not sockets. Match each to a measured stub with a cuff and a clamp on each land. A 4 in ID port with a thick wall or 4½ in OD plumbing pipe needs an adapter. Check axial space for both clamp lands. Blend internal steps, preserve the tangential direction and support the transition against separation.</p></li>
+          <li><h3>Separate the two exit paths</h3><p>Seat the cyclone barrel on the cone. Transfer the spout center to the reinforced lid with the insert in place. Cut to the actual bulkhead and gasket pattern, not the 100 mm flow ID. Seal the lid penetration and receiver against air bypass. Extend the drop tube below the insert rim; mark a maximum fill line well below the tip. Connect the finder directly to the filter box. Point the panel arrow out, gasket all four edges and retain the frame against lift. The clean side must vent freely to atmosphere, away from people and blower intakes.</p></li>
+          <li><h3>Rehearse the can swap</h3><p>Isolate all power, wait for zero motion and pressure, support the entire head and release the upper inlet cuff. Lift lid, spout and separator together by more than the 50 mm overlap until the spout clears the inner rim. Continue lifting until the spout clears the outer rim before moving the head to a stable stand. Lift the white can straight out. Refit it empty, inspect the seal and reconnect. Do not lift by a printed fitting or reach under a suspended head.</p></li>
+        </ol>
+        <div class="warning"><strong>Containment is a separate design job.</strong> A 90 mm chamber radius minus the old 10 mm clearance gives an 80 mm tip radius, not a line cut length. At an illustrative 10,000 rpm that tip travels 84 m/s. Runout, flex and a detached hub can defeat a printed wall. Require rated retention, verified balance, overspeed protection, steel containment and guarded inlet and outlet. Melted line ends and a hand-spin check do not qualify a rotor.</div>
+      </section>
+
+      <section id="power">
+        <div class="eyebrow">06 &nbsp;/&nbsp; Independent 12 V circuit</div>
+        <h2>Flail wiring only</h2>
+        <p>Leave both 2724s, their electronics and M18 packs untouched. Do not bridge triggers, solder battery tabs or feed an 18 V pack into a 12 V motor circuit. The optional cutter needs its own protected supply and a stop independent of the blower linkage.</p>
+        <figure class="plate">
+          <img src="wiring.svg" width="900" height="238" loading="lazy" alt="12 V positive goes through a source fuse and DC safety disconnect to the drive. Supply negative returns directly to the drive. Motor leads go only to M+ and M−. Interlocks and the emergency stop control the safety disconnect.">
+          <figcaption><span>04 / Functional wiring</span><span>DC side only</span></figcaption>
+        </figure>
+        <h3>Why the proposed 15 A brick is not enough information</h3>
+        <p>12 V × 15 A = <strong>180 W electrical maximum</strong>, not shaft power. “775” describes a motor family. Obtain rated voltage, continuous current, cold stall current, speed limit and permitted start time for the exact winding. At standstill I ≈ V/R: a hypothetical 0.20 Ω winding would demand 60 A from a stiff source. Never deliberately stall it to find out.</p>
+        <ul>
+          <li><strong>Supply and PWM.</strong> A 15 A supply may fold back, trip or cycle during a start. Use an enclosed, isolated, current-limited supply with known surge behavior and an appropriate outdoor rating. Check that the loaded motor starts within the limit. A “20 A” PWM label is not thermal or stall protection. Require documented continuous and peak ratings, motor-current sensing, controlled ramp, inductive suppression, overload shutdown and no automatic restart. At low duty the motor current can exceed supply current.</li>
+          <li><strong>Fuse and stop.</strong> A 20 A fuse may never open on a 15 A current-limited fault. Choose a DC fuse at the source by its time-current curve, fault interrupt rating and the weakest lead or connector, coordinating normal starts and fault clearing. Use separate electronic jam/thermal protection. A latching stop and guard interlocks must remove drive power through a rated safety circuit, require manual reset and prevent access during coast-down. A PWM knob at zero is not isolation.</li>
+          <li><strong>Wire.</strong> For 6 ft total round trip at 15 A, 16 AWG copper at ≈4.02 Ω/1,000 ft drops 0.36 V and dissipates 5.4 W. With 12 AWG at ≈1.59 Ω/1,000 ft it is 0.14 V and 2.1 W. These are room-temperature examples, not ampacity ratings. Check insulation, bundling, flex, hot resistance, terminals and protection together. Do not assume 16 AWG is protected at 20 A.</li>
+        </ul>
+        <h3>Solder the motor pigtails</h3>
+        <ol>
+          <li>Unplug the enclosed supply. Remove the fuse and both blower packs, disconnect the drive, wait for capacitors to discharge and verify zero volts. Remove the line head. Work away from dust on a nonflammable bench with eye protection, fume extraction and an iron stand. Do not open the mains supply.</li>
+          <li>Identify the motor’s marked tabs and controller terminals. Label red M+ and black M−. Cut equal flexible copper leads with a service loop. Slide insulating sleeves and heat-shrink onto each lead; park them away from heat. Strip only the tab’s engagement length without nicking strands.</li>
+          <li>Use solder only on tabs intended for it. Clean and lightly tin the iron, wire and tab with electronics-grade rosin-core solder, never plumbing flux. Hold the insulated motor securely, keep solder out of vents and use a heat sink at the tab if specified. Use the maker’s temperature and dwell limits.</li>
+          <li>Seat the wire in the lug, heat both surfaces together and feed solder at the joint until it wets both. Remove solder, then iron. Hold still until cool. Stop if insulation retreats or the tab loosens. Inspect all sides for bridges and loose strands, then gently tug each joint.</li>
+          <li>Cover each cooled joint separately, shrink with controlled hot air and clamp the cable jacket so leads cannot flex at the solder. Route through a grommet away from the shaft. Use the specified crimp or ferrule for screw terminals, not solder-tinned strands. Torque to the device instructions.</li>
+          <li>With power still out, check polarity, end-to-end continuity, isolation from the case and absence of unintended cross-connections with the motor disconnected. Low resistance across a connected motor is expected. Connect M+/M− only to the drive outputs; do not bypass the switched negative. Have the protection reviewed before fitting the selected fuse.</li>
+        </ol>
+        <p class="note">Keep AC connections dry and protected by a GFCI, with suitable cord protection and strain relief. If the supply, drive or motor has no credible rating or the guards are incomplete, stop with the passive spool installed.</p>
+      </section>
+
+      <section id="test">
+        <div class="eyebrow">07 &nbsp;/&nbsp; Commissioning</div>
+        <h2>Measure before feeding leaves</h2>
+        <div class="warning"><strong>Stop conditions:</strong> reverse flow, dust escaping, loose joints, unusual vibration, rubbing, rising current or heat, a cycling supply, loss of suction, lid movement or can deformation. Release both triggers, stop the drive, disconnect every source, wait for all motion and pressure to cease. Never blast a clog back through the wand.</div>
+        <h3>Set the test boundary</h3>
+        <p>Use an open outdoor area on level ground, chock the wheels, keep bystanders at least 50 ft away and keep clear of discharge and the rotor plane. Wear impact-rated eye protection, hearing protection, closed footwear and appropriate respiratory protection. Secure hair and loose clothing. Exclude stones, glass, wire, wet material, ash, embers, chemicals and hazardous or explosive dust. Brushed motors can spark; isolate them from debris and dust. Do not operate in a combustible dust cloud or near ignition sources.</p>
+        <p>The ejectors can pressurize the receiver if the filter plugs. A pressure of just 1 in H₂O on a 557 mm disk produces about 61 N (14 lbf) of lift. That is an example, <em>not</em> a safe limit. BRUTEs have no established pressure rating here. Use a rated test receiver and independently engineered relief and shutdown for the worst blocked-filter case. Never seal all outlets or use compressed air to proof-test plastic parts.</p>
+        <h3>Read a manometer correctly</h3>
+        <figure class="plate">
+          <img src="pressure.svg" width="900" height="246" loading="lazy" alt="A flush wall tap and trap connect to the high-water side of a U-tube. Measure the height difference to the ambient side. For velocity, use a Pitot-static probe with the total port facing upstream.">
+          <figcaption><span>05 / Clean-air tests</span><span>Two distinct readings</span></figcaption>
+        </figure>
+        <p>Fit a flush, deburred side tap in the straight wand upstream of both jets, away from elbows. With power off, zero a differential gauge to ambient. For a water U-tube, clip clear tubing upright against a scale, half-fill with colored water, leave one leg open and connect the other through a liquid trap. Keep enough range to avoid aspiration. Read the <strong>vertical difference between both surfaces</strong>, not the travel of one. A rise on the connected side means suction; 1 in H₂O ≈ 249 Pa. Add separate taps on each side of the filter for its differential.</p>
+        <p>Wall static pressure alone cannot give CFM. For clean air, use a calibrated flow station or a Pitot-static traverse in a straight test section, ideally with at least 10 diameters upstream and 5 downstream free of disturbances. Face the total port upstream and connect it to +, static to −. At each equal-area point calculate v = √(2Δp/ρ); average the velocities and multiply by measured area. At 1.2 kg/m³, 5,500 fpm corresponds to roughly 1.88 in H₂O <em>velocity</em> pressure. Remove intrusive probes before debris tests.</p>
+        <h3>Run the comparison</h3>
+        <ol>
+          <li><strong>Cold checks.</strong> Inspect guards, seals, fasteners, open exhaust and tip stability. Test trigger return with packs absent. Confirm pressure cutoffs, relief, stop and restart protection on a suitable bench rig. Do not proceed without approved air sources and a safe receiver.</li>
+          <li><strong>Clean air, no rotor.</strong> Use the straight spool. Begin at low flow with one jet and a sealed blank in the unused branch, not a dormant blower. Record pickup direction, CFM, wand static, receiver pressure and filter differential. Shut down and isolate before changing any joint.</li>
+          <li><strong>Compare like for like.</strong> Repeat with both jets, then two equal hoses with one ejector per branch. Keep hose length, filter, inlet restriction, battery charge and instrument position fixed. Measure both branches, not just their sum. Compare an open mouth with a reproducible partial restriction, never a full blockage. Repeat three times; report the range and instrument accuracy.</li>
+          <li><strong>Motor separately.</strong> With the motor secured, shaft guarded and line head removed, verify the stop circuit first. Use limited current to check rotation, no-load current, speed and temperature against the data sheet. Test interlocks and manual reset without reaching inside. Fit a cutting assembly only after competent containment and balance validation.</li>
+          <li><strong>Material trial.</strong> Once those gates pass, use small weighed lots of clean, dry leaves. Hold the mouth above the pile; do not bury or seal it. Time pickup, weigh what lands in the insert, note jams and inspect the filter after isolation. Stop before material approaches the spout. Keep the second jet only if repeatable pickup improves beyond measurement scatter without unsafe loading.</li>
+        </ol>
+        <table class="log">
+          <caption>Print a clean sheet for each restriction and repeat</caption>
+          <thead><tr><th>Setup</th><th>Pickup CFM</th><th>Wand Pa</th><th>Can Pa</th><th>Filter ΔPa</th><th>g/min</th></tr></thead>
+          <tbody>
+            <tr><td>One jet</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Serial</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Dual A / B</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p>Record hose ID and length, jet bore, pack IDs, starting charge, test duration, leaf condition, ambient temperature and trips. If pickup weakens, isolate power, check the mouth, sump, throat and spout, then compare filter pressure drop to the clean baseline. Remove clogs mechanically through the disconnected cleanout. Replace damaged media; never blow dust off it.</p>
+      </section>
+
+      <section id="claims">
+        <div class="eyebrow">08 &nbsp;/&nbsp; Field estimates</div>
+        <h2>Can it clear a pile in 25 minutes?</h2>
+        <p>The <a href="https://cosmic-zenith-jade-zippy.grok.me/">original Tinderworks concept</a> estimates 25 minutes for a 6 ft diameter, 18 in tall cone. Geometry supports the volume, not the rate. Here is what a timed field test would have to show.</p>
+        <dl>
+          <dt>14.14 ft³</dt><dd>Loose cone volume = π × 3² × 1.5 / 3. At an assumed 3.5 lb/ft³, that is 49.5 lb wet or 29.7 lb dry at 40% wet-basis moisture. Weigh a sample; this is not a recommendation to collect wet leaves.</dd>
+          <dt>1.98 lb/min</dt><dd>Required pickup including stops and swaps: 49.5 ÷ 25, or 0.565 loose ft³ per minute. The original timer divided pounds by 2 or 0.7 lb/min to get about 25 or 71 minutes. Those were fixed rates, not measurements derived from air CFM.</dd>
+          <dt>10.6 fills</dt><dd>About 106 loose gallons divided by 10. The original rounded pounds ÷ 11 up to five fills, assuming 11 lb per insert. Five full inserts would need at least 2.12:1 volume reduction, more with spout clearance. Count actual partial fills and weigh each one.</dd>
+          <dt>4 × XC8.0</dt><dd>At 18 V nominal, 8 Ah means 144 Wh per pack. Four give 576 Wh nameplate. For 25 minutes continuous, that permits at most 1,382 W combined average before losses, or about 691 W per blower if balanced. The flail is separate.</dd>
+        </dl>
+        <p>Two tools run together, so four charged packs give <strong>two paired runs</strong>. If the original 12–18 minute assumption holds, that is 24–36 minutes, not a guaranteed 25. Each pair needs to last at least 12½ minutes for continuous duty. Time the weaker pack under actual load and allow for temperature, cooldown and swaps. Start charged; do not count on replenishing packs mid-run.</p>
+        <h3>What changed from the original</h3>
+        <p>The earlier drawing used 15° jets and a nozzle-end gauge. This cart uses 45° branches and a housing fit check. Parallel axes at 217 mm pitch give 217 sin 45° − 5.87 × 25.4 ≈ <strong>4.3 mm nominal casing gap</strong> before straps, ribs and movement. Check both tools together. A tight static gap is not vibration clearance.</p>
+        <p>The original mesh audit found a 1 mm web blocking jet entry, a 64 mm passage instead of 70.9 mm and a mismatched gasket pitch-circle diameter. Section the ports, sight through each opening and overlay every bolt circle before printing. Two 7 mm flanges plus a 2.2 mm gasket already total 16.2 mm before washers and a locking nut. M4 × 16 is too short. Measure the compressed stack, add the nut, washers and required exposed threads, then check internal clearance.</p>
+        <p>At 400 CFM the nominal one-square-foot MERV 8 face sees at least 400 fpm; the frame reduces usable area. MERV is a particle-efficiency classification, not a pressure-drop curve. A large MERV 13 element can be less restrictive than a small loaded MERV 8. Select by published drop at combined flow, dust suitability, area and seal quality. Neither rating alone makes exhaust safe indoors. Keep dust collection separate from any heated work. For the downstream bench, see the <a href="../line/index.html">Line guide</a>.</p>
+      </section>
+      <footer><a href="#top">Back to top ↑</a><a href="../index.html">Cart model ↗</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#8ea7b7"/></pattern>
+    <pattern id="media" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 4.5 0 9 12" stroke="#fbd8a8" stroke-width="2"/></pattern>
+    <g id="clamp" stroke="#a5bdcb" fill="#536a7b">
+      <rect x="-4" y="-7" width="8" height="15" rx="1"/><rect x="-7" y="-11" width="14" height="6" rx="1"/>
+    </g>
+    <g id="top">
+      <path d="M29 95h86v10H29m90-10h39l138 26h37v9h-38l-137-25h-39Zm218 26h79v9h-79Z" fill="url(#hatch)" stroke="#bdd4df" stroke-width="2"/>
+      <path d="M77 95V82h78v13m143 26v-13h78v13" stroke="#537b98" fill="#284b66" stroke-width="2"/>
+      <use href="#clamp" x="93" y="86"/><use href="#clamp" x="138" y="86"/>
+      <use href="#clamp" x="313" y="112"/><use href="#clamp" x="360" y="112"/>
+    </g>
+  </defs>
+  <path d="M450 20V280" stroke="#3a4b58" stroke-dasharray="4 4"/>
+  <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#edf4f9">
+    <text x="28" y="35">Sleeved reducer</text><text x="478" y="35">Sealed collector</text>
+  </g>
+  <use href="#top"/><use href="#top" transform="translate(0 310) scale(1 -1)"/>
+  <path d="M34 155H401" stroke="#c3f56a" stroke-width="3"/><path d="m407 155-13-6v12Z" fill="#c3f56a"/>
+  <path d="M117 80V58h20m200 47V84h-21" stroke="#859da9" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="16" fill="#b4ccd9">
+    <text x="143" y="64">4″ cuff</text><text x="310" y="89" text-anchor="end">2½″ cuff</text>
+    <text x="28" y="273">Clamp on lands, not across gaps</text>
+  </g>
+
+  <g stroke="#a1b9c6" stroke-width="2">
+    <path d="M583 59h-97v36l36 34v32l21 40v53h28v-53l21-40v-32l36-34V59Z" fill="#243d49"/>
+    <path d="M522 129h70v32l-21 40v53h-28v-53l-21-40Z" fill="#192a37"/>
+    <path d="M543 96v54h28V96" fill="#192a37"/>
+    <path d="M486 59h142v14H486Z" fill="url(#media)"/>
+    <path d="M486 76h142M485 209h58m28 0h59M485 216h58m28 0h59"/>
+    <path d="M496 237h13l4 47m105-47h-13l-4 47" stroke="#edf0f0" stroke-width="4"/>
+  </g>
+  <path d="M542 212h-9m39 0h9" stroke="#65d2db" stroke-width="9"/>
+  <path d="M557 160V84" stroke="#55deff" stroke-width="3"/>
+  <path d="M557 81l-6 12h12Z" fill="#55deff"/>
+  <path d="M557 179v92" stroke="#ffb669" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M557 278l-6-12h12Z" fill="#ffb669"/>
+  <g stroke="#8399a9" stroke-width="1.5">
+    <path d="M631 66h30M573 118h88m-74 94h74M572 253h89"/>
+  </g>
+  <g font-family="monospace" font-size="16" fill="#b4ccd9">
+    <text x="669" y="71">12″ panel + seal</text>
+    <text x="669" y="123" fill="#55deff">ID 120 · finder</text>
+    <text x="669" y="217">Lid + gasket</text>
+    <text x="669" y="258" fill="#ffb669">ID 100 · solids</text>
+  </g>
+</svg>

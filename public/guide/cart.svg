@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="pipe" x2="0" y2="1">
+      <stop stop-color="#557586"/><stop offset=".18" stop-color="#395160"/><stop offset=".6" stop-color="#1f333f"/><stop offset="1" stop-color="#111e26"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#304552"/><stop offset=".27" stop-color="#688699"/><stop offset=".6" stop-color="#405e70"/><stop offset="1" stop-color="#1c303d"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff6757"/><stop offset=".4" stop-color="#dc433a"/><stop offset="1" stop-color="#821f29"/>
+    </linearGradient>
+    <linearGradient id="bin">
+      <stop stop-color="#d36220"/><stop offset=".23" stop-color="#ff9943"/><stop offset="1" stop-color="#793f25"/>
+    </linearGradient>
+    <pattern id="pleat" width="10" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 5 0l5 14" stroke="#e4cf9e" stroke-width="2"/>
+    </pattern>
+    <marker id="lime" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="6" refY="4" orient="auto"><path d="m0 0 8 4-8 4 2-4Z" fill="#c3f56a"/></marker>
+    <marker id="cyan" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="6" refY="4" orient="auto"><path d="m0 0 8 4-8 4 2-4Z" fill="#55deff"/></marker>
+    <marker id="gold" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="6" refY="4" orient="auto"><path d="m0 0 8 4-8 4 2-4Z" fill="#ffb669"/></marker>
+    <g id="wheel" stroke="#688094">
+      <circle r="35" fill="#111820" stroke-width="2"/>
+      <circle r="31" stroke-width="5" stroke-dasharray="4 3" stroke="#2e3b47"/>
+      <circle r="21" fill="#253440"/><circle r="17" fill="#182631"/>
+      <path d="M0-16V16M-16 0H16M-11-11 11 11M-11 11 11-11" stroke="#3e5262" stroke-width="4"/>
+      <circle r="8" fill="#b1bdc6"/><circle r="4" fill="#384853"/>
+    </g>
+    <g id="blower" transform="rotate(45)">
+      <path d="M-75-14-41-11 2-11V11H-41L-75 14Z" fill="url(#pipe)" stroke="#92adbf" stroke-width="1.6"/>
+      <path d="M-71-17h10v34h-10ZM-54-15h6v30h-6Z" fill="#60798b" stroke="#91adc0"/>
+      <path d="M-152-13v-23q0-6 8-6h38l21 22h-14l-13-12h-28v18Z" fill="url(#red)" stroke="#ffa098"/>
+      <path d="M-149-36h32" stroke="#13212a" stroke-width="6"/>
+      <path d="M-151-21h40q8 0 13 3l25 4v28l-27 7h-51l-13-10v-22Z" fill="url(#red)" stroke="#ff8879" stroke-width="1.5"/>
+      <path d="M-146-16h26l11 9h25M-145 15h35l17-5" stroke="#901a24" stroke-width="2.5"/>
+      <path d="m-112-15 8-10 6 7ZM-132-31h10l-5 8h-6Z" fill="#17232c"/>
+      <path d="M-166-14h17v28h-17l-4-5V-9Z" fill="#101923" stroke="#7e94a5"/>
+      <path d="M-164-10v20m5-20v20m5-20v20" stroke="#5b7182" stroke-width="2"/>
+      <path d="M-152 20h31v14h-34v-9Z" fill="#1c2631" stroke="#7d93a3"/>
+      <path d="M-151 29h25" stroke="#db433b" stroke-width="3"/>
+      <path d="M-139-8v13m6-13V5m6-13V5" stroke="#70212c" stroke-width="3"/>
+      <path d="M-117-2h32l-10 4 3-3-12 1" stroke="#ffc9b8" stroke-width="2"/>
+      <path d="M-51 0H-6" stroke="#55deff" stroke-width="3" marker-end="url(#cyan)"/>
+    </g>
+  </defs>
+
+  <!-- A low timber trestle supports the mixing barrel independently of the riser. -->
+  <g stroke="#8e775d" stroke-width="1.5" fill="#685441">
+    <path d="M249 335v-67h12v67Zm164 0v-67h12v67Zm112 0v-67h12v67Z"/>
+    <path d="m257 323 70-55h16l-83 67Zm162-4-63-51h-17l79 66Z"/>
+    <path d="M227 265H545v9H227Z" fill="#a8875b"/>
+  </g>
+  <g stroke="#71879a" stroke-width="1.5">
+    <path d="M230 345v15h62l18 17h363l25-17h54v-15Z" fill="#293c4b"/>
+    <path d="M230 352H748M325 370h303" stroke="#182431" stroke-width="4"/>
+    <path d="M260 352v30h21v-30M693 352v30h22v-30" fill="#405366"/>
+    <path d="M204 334H780v14H204z" fill="#ac8050" stroke="#e7b57e"/>
+    <path d="M212 341H772" stroke="#805933"/>
+    <path d="M214 336h8v10h-8Zm539 0h8v10h-8Z" fill="#a7bbc5"/>
+  </g>
+  <use href="#wheel" x="272" y="379"/><use href="#wheel" x="704" y="379"/>
+  <path d="M183 415H806" stroke="#51606e" stroke-dasharray="3 5"/>
+
+  <!-- Receiver section with open insert and submerged spout. -->
+  <path d="M603 212h155l-11 118-7 4H622l-8-4Z" fill="url(#bin)" stroke="#ffa25c" stroke-width="2"/>
+  <path d="M607 219h-17v10h19m145-10h17v10h-17" stroke="#e87d31" stroke-width="5"/>
+  <path d="M620 229h122l-9 101H629Z" fill="#362d26"/>
+  <path d="M632 259h98l-7 68h-84Z" fill="#31404a" stroke="#e3e9ed" stroke-width="4"/>
+  <path d="M626 257h24m63 0h22" stroke="#e3e9ed" stroke-width="6"/>
+  <path d="M640 309l12-5 9 4 16-10 10 6 12-2 10 8 14-4-2 18h-80Z" fill="#aa7139"/>
+  <path d="m647 312 10 4m9-6 8-5m8 15 11-6m7-5 8 3" stroke="#e6ad62" stroke-width="3"/>
+  <path d="M599 209h163v8H599Z" fill="#c5d1d7" stroke="#f6f8fa"/>
+  <path d="M665 185h32v88h-32Z" fill="#203440" stroke="#91abbc" stroke-width="2"/>
+  <path d="M656 206h49v13h-49Z" stroke="#c4d7e4" fill="#405665"/>
+  <path d="M668 206h26v14h-26Z" fill="#203440"/>
+
+  <!-- Outlet box and cyclone. -->
+  <path d="M631 89h100v53l-34 59h-32l-34-59Z" fill="url(#metal)" stroke="#97b5c8" stroke-width="2"/>
+  <path d="M636 95h90v44l-32 56h-26l-32-56Z" fill="#192d39"/>
+  <path d="M626 136h110v8H626ZM625 85h112v8H625Z" fill="#537184" stroke="#acc4d2"/>
+  <path d="M665 61v56h32V61" fill="#1c353f" stroke="#91b8cd" stroke-width="2"/>
+  <path d="M627 45h108v30H627Z" fill="#324b59" stroke="#98b9ca" stroke-width="2"/>
+  <path d="M630 44h102v14H630Z" fill="url(#pleat)" stroke="#f1d393" stroke-width="2"/>
+  <path d="M644 38V20m37 18V20m37 18V20" stroke="#55deff" stroke-width="2.6" marker-end="url(#cyan)"/>
+  <path d="M681 138V67" stroke="#55deff" stroke-width="3" marker-end="url(#cyan)"/>
+  <path d="M681 148v41m0 9v36m0 10v45" stroke="#ffb669" stroke-width="3" marker-end="url(#gold)" stroke-dasharray="5 3"/>
+  <path d="M655 115c-4-15 70-15 66 1s-85 11-76 27 66 2 58 17c-4 7-15 10-23 15" stroke="#ffb669" stroke-width="2.6" marker-end="url(#gold)"/>
+
+  <!-- The two 45° branches are projected apart for legibility. -->
+  <use href="#blower" x="270" y="244"/><use href="#blower" x="383" y="244"/>
+  <path d="M126 289C136 226 143 211 167 234Q181 245 215 245" stroke="#6b8395" stroke-width="21"/>
+  <path d="M126 289C136 226 143 211 167 234Q181 245 215 245" stroke="#1a2a36" stroke-dasharray="4 2.5" stroke-width="19"/>
+  <path d="m45 380 78-98 12 10-78 99Z" fill="#698192" stroke="#c5d5e0" stroke-width="2"/>
+  <path d="m30 397 7-12 13-10 13 10 3 12Z" fill="#425d70" stroke="#a5becc" stroke-width="2"/>
+  <path d="M197 234h21l15-7h255v36H233l-15-7h-21Z" fill="url(#pipe)" stroke="#8eacbe" stroke-width="2"/>
+  <path d="M208 231v28m28-36v44m93-44v44m83-44v44" stroke="#899fae" stroke-width="6"/>
+  <path d="M276 234l-8-8m119 8-8-8" stroke="#55deff" stroke-width="4"/>
+  <path d="M473 228h24l35 7h5v20h-5l-35 7h-24Z" fill="url(#pipe)" stroke="#95adbc" stroke-width="2"/>
+  <path d="M529 245h15q30 0 30-30v-75q0-29 29-29h35" stroke="#9cb4c3" stroke-width="24"/>
+  <path d="M529 245h15q30 0 30-30v-75q0-29 29-29h35" stroke="#283f50" stroke-width="20"/>
+  <path d="M544 232v26M560 205h28m-28-56h28m25-52v28m-121 99v42" stroke="#819aaa" stroke-width="5"/>
+  <path d="M58 374l56-70M143 241q7-22 23-5 10 10 43 9m17 0h85m28 0h65m82 0h50m13 0q25-2 25-30v-39m0-15v-22q0-28 30-28h41" stroke="#c3f56a" stroke-width="3" marker-end="url(#lime)"/>
+  <path d="M431 211v-14h28v14" fill="#5c7989" stroke="#91adbe" stroke-width="2"/>
+  <rect x="417" y="211" width="57" height="59" rx="10" fill="#344a5b" stroke="#9bb2c1" stroke-width="2"/>
+  <circle cx="445.5" cy="241" r="23" fill="#152533" stroke="#668598" stroke-width="2"/>
+  <path d="M432 227l27 28m0-28-27 28" stroke="#ffb669" stroke-width="3"/>
+  <circle cx="445.5" cy="241" r="7" fill="#97adbd" stroke="#223949" stroke-width="2"/>
+
+  <!-- Leaders remain clear of the flow arrows. -->
+  <g stroke="#7893a5" stroke-width="1.4">
+    <path d="M173 108V80H78M285 108V80H173M445 190v-50h-62M490 234l21-25v-21M135 280H87l-26-26H33M736 55h47m-48 61h48M748 236h35M727 289h56"/>
+    <path d="M334 277v25M576 252v44H523"/>
+  </g>
+  <g fill="#bacddb">
+    <circle cx="173" cy="108" r="3"/><circle cx="285" cy="108" r="3"/><circle cx="445" cy="190" r="3"/>
+    <circle cx="490" cy="234" r="3"/><circle cx="135" cy="280" r="3"/><circle cx="334" cy="277" r="3"/>
+    <circle cx="576" cy="252" r="3"/><circle cx="748" cy="236" r="3"/><circle cx="727" cy="289" r="3"/>
+  </g>
+  <g fill="#edf5fa" font-family="system-ui,sans-serif" font-size="16" font-weight="600">
+    <text x="78" y="52">Two 2724 blowers</text>
+    <text x="33" y="232">Wand</text>
+    <text x="383" y="129">Line mulcher</text>
+    <text x="511" y="178" text-anchor="middle">Reducer</text>
+    <text x="334" y="320" text-anchor="middle">4″ barrel</text>
+    <text x="512" y="302" text-anchor="end">Riser</text>
+    <text x="794" y="60">Filter box</text>
+    <text x="794" y="121">Cyclone</text>
+    <text x="794" y="241">32 gal</text>
+    <text x="794" y="294">10 gal</text>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#a9c0ce">
+    <text x="78" y="71">45° / 2.79″ ID</text>
+    <text x="33" y="248">2½″</text>
+    <text x="794" y="80">MERV 8</text>
+    <text x="794" y="261">Outer</text>
+    <text x="794" y="314">Lift out</text>
+    <text x="487" y="399" text-anchor="middle">49″ × 24½″ DECK</text>
+  </g>
+</svg>

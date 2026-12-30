@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 246" fill="none">
+  <defs>
+    <g id="wand">
+      <path d="M0 0H202V53H0Z" fill="#20333f"/>
+      <path d="M0 0H202M0 53H202" stroke="#81a1b5" stroke-width="4"/>
+      <path d="M14 26h50" stroke="#c3f56a" stroke-width="3"/>
+      <path d="m70 26-13-7v14Z" fill="#c3f56a"/>
+    </g>
+  </defs>
+  <path d="M449 22V222" stroke="#526474" stroke-dasharray="4 5"/>
+  <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#f1f5f7">
+    <text x="26" y="34">Wall tap · suction</text>
+    <text x="478" y="34">Pitot-static probe · velocity</text>
+  </g>
+  <use href="#wand" x="26" y="68"/>
+  <path d="M130 120v27h61m26 0h37V72h35v123a37 25 0 0 0 74 0V75" stroke="#b3c7d1" stroke-width="11"/>
+  <path d="M130 119v28h61m26 0h37V72h35v123a37 25 0 0 0 74 0V75" stroke="#172530" stroke-width="7"/>
+  <rect x="188" y="138" width="34" height="34" rx="4" fill="#182a37" stroke="#b3c7d1" stroke-width="2"/>
+  <path d="M289 112v83a37 25 0 0 0 74 0v-24" stroke="#55deff" stroke-width="7"/>
+  <path d="M292 112h102m-29 59h29m-6 0v-59" stroke="#ffb669" stroke-width="1.5"/>
+  <path d="M388 112l-4 8h8Zm0 59-4-8h8Z" fill="#ffb669"/>
+  <use href="#wand" x="480" y="68"/>
+  <path d="M569 95h40v59h136" stroke="#a7b8c5" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M568 93h43v58h134" stroke="#14232d" stroke-width="4"/>
+  <path d="M589 101v-4h18v69h138" stroke="#55deff" stroke-width="3"/>
+  <rect x="730" y="124" width="132" height="67" fill="#1b2d37" stroke="#a1b4c1" stroke-width="2" rx="4"/>
+  <g font-size="16" font-family="monospace" fill="#b8ccda">
+    <text x="25" y="171">Flush tap</text>
+    <text x="184" y="196">Trap</text>
+    <text x="329" y="59">Ambient</text>
+    <text x="396" y="148" fill="#ffb669">Δh</text>
+    <text x="738" y="155">+</text><text x="738" y="174" fill="#55deff">−</text>
+    <text x="763" y="164">Δp (Pa)</text>
+    <text x="481" y="190">Total → +</text>
+    <text x="481" y="213" fill="#55deff">Static → −</text>
+  </g>
+</svg>
