@@ -26,338 +26,195 @@
     "3"
   ],
   "parts": {
-    "plate-1.stl": {
-      "sha256": "07312a05bc9822776405a8e9b69ad90e4a810adffc9831fe73283099a83be915",
+    "spout-low.stl": {
+      "sha256": "3caf99cfacf4285d197801a5a1d2f197be116f8b752ffb5035f466d2f8e267c6",
       "size_mm": [
-        174,
-        174,
-        12
+        148,
+        148,
+        194
       ],
-      "layers": 43,
-      "filament_mm": 47725.95,
+      "layers": 1097,
+      "filament_mm": 268917.32,
       "warnings": ""
     },
-    "plate-2.stl": {
-      "sha256": "1bd98644f42c5b0fa3d90dcd40273795a653db6d429c3b0ff05be383ab73e281",
+    "spout-high.stl": {
+      "sha256": "1986f4ed59f5949ecde0bd35131a5533421fe05f9e3f6ca320e07316ba060a47",
       "size_mm": [
-        174,
-        174,
-        12
+        204,
+        204,
+        193
       ],
-      "layers": 43,
-      "filament_mm": 47712.97,
+      "layers": 1069,
+      "filament_mm": 371204.81,
       "warnings": ""
     },
-    "plate-3.stl": {
-      "sha256": "d7f5dea74efcc78851b48705dfaaf5778bc2969df860b82ea8343ac915dc9543",
+    "cone-low-1.stl": {
+      "sha256": "a492077225c2d8a012928c7514c57c6c725fb140386046f7678052487810713e",
       "size_mm": [
-        174,
-        174,
-        12
+        135.96,
+        135.96,
+        162
       ],
-      "layers": 43,
-      "filament_mm": 47727.28,
+      "layers": 937,
+      "filament_mm": 116313.27,
       "warnings": ""
     },
-    "plate-4.stl": {
-      "sha256": "7c67c944e2b3d3ac5aaa89d817cf76dc3e6f0812eeda5a6238195b9e0ff17930",
+    "cone-low-2.stl": {
+      "sha256": "dc3ab209f394de1b3a3caf9667ce23ce0c4a93e03ae07a59c1f4b5fca0c3e888",
       "size_mm": [
-        174,
-        174,
-        12
+        135.96,
+        135.96,
+        162
       ],
-      "layers": 43,
-      "filament_mm": 47722.27,
+      "layers": 937,
+      "filament_mm": 116470.93,
       "warnings": ""
     },
-    "spout-1.stl": {
-      "sha256": "89321977080ecd9d0d8931bb5d9bea1d558dd6d3ac05b7b38ca3d775de34e23e",
+    "cone-low-3.stl": {
+      "sha256": "e064f8177b4efc41652158341c468810601b8fcaf39762dd59b0383b6fc72011",
       "size_mm": [
-        110,
-        110,
-        191.5
+        135.96,
+        135.96,
+        162
       ],
-      "layers": 684,
-      "filament_mm": 129587.41,
+      "layers": 937,
+      "filament_mm": 116350.41,
       "warnings": ""
     },
-    "spout-2.stl": {
-      "sha256": "bd9677abb9ad28a9167d240a819476caaaa60d8597ad77e2a146eea2a523055d",
+    "cone-low-4.stl": {
+      "sha256": "421cc4e7562cb04245afd190051779cf1877e0ba39a0a5edf579dbdccb58891b",
       "size_mm": [
-        190,
-        190,
-        191.5
+        135.96,
+        135.96,
+        162
       ],
-      "layers": 1036,
-      "filament_mm": 264065.96,
+      "layers": 937,
+      "filament_mm": 116479.17,
       "warnings": ""
     },
-    "cone-1.stl": {
-      "sha256": "99bb2f63f43411b22e453406cc0e6c8b83827e34a7b0665d09e72771d6a35a6b",
+    "cone-high-1.stl": {
+      "sha256": "12321da9eddbbfbbb4ee7f416e2d3a73c7d3ce9ae0c1ffd5de3f7c27a61dfecc",
       "size_mm": [
-        107.5,
-        107.5,
-        160
+        198.96,
+        198.96,
+        163
       ],
-      "layers": 571,
-      "filament_mm": 40533.02,
+      "layers": 942,
+      "filament_mm": 177190.37,
       "warnings": ""
     },
-    "cone-2.stl": {
-      "sha256": "f01fa3bfef1d14f5dff2483863984723094e24de3ef843f775ba5bf85036a176",
+    "cone-high-2.stl": {
+      "sha256": "80725e210d9bdbb18d72f4f963847913468ec588f587d7205761cfa6b05e07e0",
       "size_mm": [
-        160,
-        160,
-        160
+        198.96,
+        198.96,
+        163
       ],
-      "layers": 571,
-      "filament_mm": 67585.98,
+      "layers": 942,
+      "filament_mm": 175968.9,
       "warnings": ""
     },
-    "cone-3.stl": {
-      "sha256": "1dc179653eb877abbd1feda7e08edd017916296b6908cc7403e08fdee3568747",
+    "cone-high-3.stl": {
+      "sha256": "3e501def9b95603fb2a6adadc36d06f45d6bfaa8832ee21e8b03f77b766a71e9",
       "size_mm": [
-        107.5,
-        107.5,
-        160
+        198.96,
+        198.96,
+        163
       ],
-      "layers": 571,
-      "filament_mm": 40533.31,
+      "layers": 942,
+      "filament_mm": 177112.97,
       "warnings": ""
     },
-    "cone-4.stl": {
-      "sha256": "77530987d64a529ce0b06d192bee3bf1032f2dc472bcd865b1b827652855978d",
+    "cone-high-4.stl": {
+      "sha256": "5f216f4ba24ec49dd96b7e576dc341f4352529cc801163ed445aa25265e5202f",
       "size_mm": [
-        160,
-        160,
-        160
+        198.96,
+        198.96,
+        163
       ],
-      "layers": 571,
-      "filament_mm": 67586.62,
-      "warnings": ""
-    },
-    "cone-5.stl": {
-      "sha256": "20559461d4201e90d0413a0fae601586a7170ef36a9f1d79126f2eb86c4f11d9",
-      "size_mm": [
-        107.5,
-        107.5,
-        160
-      ],
-      "layers": 571,
-      "filament_mm": 40533.46,
-      "warnings": ""
-    },
-    "cone-6.stl": {
-      "sha256": "281815acb84a93535ce04195dd2c0ea648979dcbff3d81a1ad2d897f75139444",
-      "size_mm": [
-        160,
-        160,
-        160
-      ],
-      "layers": 571,
-      "filament_mm": 67586.57,
-      "warnings": ""
-    },
-    "cone-7.stl": {
-      "sha256": "a861be1da4c4cda8f1cd4d4a5353accf1c0beebc58dc43a3a6beffbc8cd9de03",
-      "size_mm": [
-        107.5,
-        107.5,
-        160
-      ],
-      "layers": 571,
-      "filament_mm": 40533.16,
-      "warnings": ""
-    },
-    "cone-8.stl": {
-      "sha256": "9a15f9d4eb7dd0036a53c99346c668a0bd80f9620942e2c1be006fa53d6973c1",
-      "size_mm": [
-        160,
-        160,
-        160
-      ],
-      "layers": 571,
-      "filament_mm": 67586.04,
+      "layers": 942,
+      "filament_mm": 175958.81,
       "warnings": ""
     },
     "scroll-1.stl": {
-      "sha256": "051c35cc13d688fc52b599274c822b6fd09076ee8ec031cb02d660c8e57a4723",
+      "sha256": "66ecbc79d14b6187d6c3991b17990ca2a25f7dccebe103f6bb95dd57c36fdc9b",
       "size_mm": [
-        172.5,
-        159.51,
-        135
+        198.96,
+        198.96,
+        198
       ],
-      "layers": 765,
-      "filament_mm": 112872.17,
+      "layers": 1142,
+      "filament_mm": 230447.61,
       "warnings": ""
     },
     "scroll-2.stl": {
-      "sha256": "c5a857097fdc7430060eadd1429c1dea26ce6841f409a92cc396f79917f3ed88",
+      "sha256": "26f7dee6c58270960b9bec340eca238a14eb7f0ec36faafef5fe655514276ab2",
       "size_mm": [
-        172.5,
-        159.51,
-        135
+        198.96,
+        198.96,
+        198
       ],
-      "layers": 597,
-      "filament_mm": 93593.58,
+      "layers": 1142,
+      "filament_mm": 229025.88,
       "warnings": ""
     },
     "scroll-3.stl": {
-      "sha256": "625e103d015792c9ff157c1fe33664c2d976cc0c3e94472de72577b3493537ee",
+      "sha256": "3e2aacae3fed74d70e3a25c672eeb9b398b509187db94018af35b4743f752532",
       "size_mm": [
-        147.5,
-        159.51,
-        135
+        204,
+        198.96,
+        198
       ],
-      "layers": 482,
-      "filament_mm": 65014.01,
+      "layers": 1271,
+      "filament_mm": 295579.63,
       "warnings": ""
     },
     "scroll-4.stl": {
-      "sha256": "6b14383028d41b37b07071b682555fd241fa95e1269facedcf1ec52622bbafad",
+      "sha256": "f3e505b18a14eb34fa7cc7c3f65bf8ce30dddca1bf6d3656e852ba08461f5276",
       "size_mm": [
-        147.5,
-        159.51,
-        135
+        198.96,
+        198.96,
+        198
       ],
-      "layers": 482,
-      "filament_mm": 65014.01,
+      "layers": 1142,
+      "filament_mm": 229024.36,
       "warnings": ""
     },
-    "scroll-5.stl": {
-      "sha256": "9d694912ef24d0c8212f79d55ee192bbf6aa90f07d8ed7658a41c90409cffbe4",
+    "finder.stl": {
+      "sha256": "88abc4350a9297e256b7a1bdb56605a6a78f9b9d946e6438d4ea4ca52f801578",
       "size_mm": [
-        172.5,
         160,
-        135
-      ],
-      "layers": 482,
-      "filament_mm": 71945.9,
-      "warnings": ""
-    },
-    "scroll-6.stl": {
-      "sha256": "b5b05ee5e32fbef2baa134f66532323ba12b482c61d63b24a91bfacc5c47e5ea",
-      "size_mm": [
-        172.5,
         160,
-        135
+        205
       ],
-      "layers": 482,
-      "filament_mm": 71945.9,
-      "warnings": ""
-    },
-    "scroll-7.stl": {
-      "sha256": "9cf768be519249b98e320f9374e1ebddd35a6e099e9b4e94d39741f9f40c2df2",
-      "size_mm": [
-        172.5,
-        160,
-        135
-      ],
-      "layers": 482,
-      "filament_mm": 71945.34,
-      "warnings": ""
-    },
-    "scroll-8.stl": {
-      "sha256": "773540860c5c7355eb0ae1d2d4ffc9e09cde20f60661efa28bdcf24be38f485d",
-      "size_mm": [
-        172.5,
-        160,
-        135
-      ],
-      "layers": 482,
-      "filament_mm": 71945.34,
-      "warnings": ""
-    },
-    "roof-1.stl": {
-      "sha256": "29042580f6f8b8b90276e23ce97caf8c1b84fea33a2f0417055700e7948d7246",
-      "size_mm": [
-        166,
-        166,
-        12
-      ],
-      "layers": 43,
-      "filament_mm": 41171.88,
-      "warnings": ""
-    },
-    "roof-2.stl": {
-      "sha256": "b7445cd122773842ab8f84662cb87a7251ac95161ddfdc120f122d5a1dc37a62",
-      "size_mm": [
-        166,
-        166,
-        12
-      ],
-      "layers": 43,
-      "filament_mm": 41163.12,
-      "warnings": ""
-    },
-    "roof-3.stl": {
-      "sha256": "7ee5a43a32da009a96dc5e925f8f6b8eab0b18ce5e5ae66913ed9ff65bcbe2ba",
-      "size_mm": [
-        166,
-        166,
-        12
-      ],
-      "layers": 43,
-      "filament_mm": 41180.56,
-      "warnings": ""
-    },
-    "roof-4.stl": {
-      "sha256": "35b2d16901aca0bb31a403f0c193e492ee69989d2042310031a47558df23095e",
-      "size_mm": [
-        166,
-        166,
-        12
-      ],
-      "layers": 43,
-      "filament_mm": 41172.93,
-      "warnings": ""
-    },
-    "finder-1.stl": {
-      "sha256": "71e2b5449a7e8acdb0fdbef697f904517b4d5ab34c1943db571e52cbdba36b08",
-      "size_mm": [
-        130,
-        130,
-        135
-      ],
-      "layers": 482,
-      "filament_mm": 108720.09,
-      "warnings": ""
-    },
-    "finder-2.stl": {
-      "sha256": "31886cbe0df25cc7067901e464258afca34c01c996fbb539c64eaaf7b82523f0",
-      "size_mm": [
-        130,
-        130,
-        135
-      ],
-      "layers": 482,
-      "filament_mm": 108720.07,
+      "layers": 1176,
+      "filament_mm": 278856.79,
       "warnings": ""
     },
     "barrel-upstream.stl": {
-      "sha256": "452b0f1c12ba7a75ed3665448d986cfbf322b3d9b656fafa216673d3b647e420",
+      "sha256": "cf46b4decf16d6ecb3a6f880ae69dcc38842017a2f7f686156ec8889154736a4",
       "size_mm": [
-        149,
-        151.67,
+        193,
+        170.1,
         109.6
       ],
-      "layers": 755,
-      "filament_mm": 210960.47,
+      "layers": 766,
+      "filament_mm": 286582.65,
       "warnings": ""
     },
     "barrel-downstream.stl": {
-      "sha256": "1c28408141a8c3de21fce57d447ef4fef1d4f9e719b35b4b68dddb9d38185673",
+      "sha256": "d92d97aec30c048fa58fbb6a001399aad436952fe410c561f7db7723adee7533",
       "size_mm": [
-        164,
-        151.67,
+        190,
+        170.1,
         109.6
       ],
-      "layers": 756,
-      "filament_mm": 224700.69,
+      "layers": 766,
+      "filament_mm": 285328.18,
       "warnings": ""
     },
     "barb.stl": {
-      "sha256": "411a5b951efd75c79f875b4755582cc4ce243b5f35582ee3d51db457e4de26f9",
+      "sha256": "9a96c9955af6c7f646853b1dc37d137bfc073e50b17cdbe3c2af2e8d5f89148c",
       "size_mm": [
         111,
         109.6,
@@ -368,58 +225,47 @@
       "warnings": ""
     },
     "collar-1.stl": {
-      "sha256": "253deeb0d0a5213b0d2ac253890102c096aacecbda7f689eb752c8e556da767d",
+      "sha256": "faa53c1b21c5b3914dc9cfdac16b061dd4dce69e8e00bc7145304e562c7bb185",
       "size_mm": [
         129.75,
         102.28,
         125
       ],
       "layers": 873,
-      "filament_mm": 117401.26,
+      "filament_mm": 117402.52,
       "warnings": ""
     },
     "saddle-1.stl": {
-      "sha256": "607f908d06632f7bf495fd7e31e7f78a5ed034f32059ef2b48a0823c414aab2e",
+      "sha256": "45092f04a11544059d5e2375f8cd1ec9b9a76b606138b1fcaf2310c8dc8d449c",
       "size_mm": [
         144.54,
         83.36,
         42
       ],
       "layers": 150,
-      "filament_mm": 44132.82,
+      "filament_mm": 44129.73,
       "warnings": ""
     },
     "collar-2.stl": {
-      "sha256": "d4df9c2fae8449c72f1da786ce69d40f27b4c38a22e11077f779f9b861ea9275",
+      "sha256": "d889b359ddd5abf2c36b46e30f956c9e3b9bb88ffbbe1893286a7fb87a771dcf",
       "size_mm": [
         129.75,
         102.28,
         125
       ],
       "layers": 873,
-      "filament_mm": 117413.33,
+      "filament_mm": 117408.35,
       "warnings": ""
     },
     "saddle-2.stl": {
-      "sha256": "e349813793d2436e2179da475c34f0acfcbad285c85d25beb628afc7afd47965",
+      "sha256": "40f560a0f9140160d3953ef954ccc6ff955ce352af9b2b5bd74328c6e225edae",
       "size_mm": [
         144.54,
         83.36,
         42
       ],
       "layers": 150,
-      "filament_mm": 44133.57,
-      "warnings": ""
-    },
-    "reducer.stl": {
-      "sha256": "4a94fc540041add25fd9821db5e67593c71af04937f3b74941a3e16737bf3dfd",
-      "size_mm": [
-        124,
-        119.6,
-        119.6
-      ],
-      "layers": 852,
-      "filament_mm": 156954.83,
+      "filament_mm": 44132.11,
       "warnings": ""
     },
     "cradle-547.stl": {

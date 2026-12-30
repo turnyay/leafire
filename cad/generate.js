@@ -5,7 +5,7 @@ import { BufferGeometry, BufferAttribute, Mesh } from 'three'
 import { STLExporter } from 'three/addons/exporters/STLExporter.js'
 import parts from './assembly.js'
 import { tube } from './solid.js'
-import { socketR, fit } from './layout.js'
+import { socketR, fit, cycloneX } from './layout.js'
 
 // The viewer and the archive consume the very same binary STLs (mm, Z up).
 const output = 'public/model'
@@ -16,38 +16,31 @@ const manifest = []
 const gauge = { id: 'test-collar', name: '2724 fit gauge · print first',
   solid: tube(0, 12, socketR + fit, socketR + fit + 5), fabricate: true, group: 'gauge' }
 
-// Divide large shells into flat bond faces for a 220 mm build volume.
-// Preserve world coordinates so reassembly never depends on a second layout.
-function tiles({ solid, ...part }) {
-  if (!part.fabricate) return [{ solid, ...part }]
-  let sections = [solid]
-  for (let i = 0; i < 3; i++) {
-    const normal = [0, 0, 0]
-    normal[i] = 1
-    sections = sections.flatMap(s => {
-      const { min, max } = s.boundingBox()
-      const length = max[i] - min[i]
-      const count = Math.ceil(length / 212)
-      const pieces = []
-      for (let k = 1; k < count; k++) {
-        const [above, below] = s.splitByPlane(normal, min[i] + length * k / count)
-        pieces.push(below)
-        s = above
-      }
-      return [...pieces, s]
-    })
-  }
-  sections = sections.flatMap(s => s.decompose())
-  const total = sections.reduce((sum, s) => sum + s.volume(), 0)
-  if (Math.abs(total - solid.volume()) > 0.1) throw Error(`Bad split: ${part.id}`)
-  return sections.map((s, i) => ({ solid: s, ...part, parent: part.id,
-    id: sections.length === 1 ? part.id : `${part.id}-${i+1}` }))
+// Sheet patterns are derived from the modeled compressed seals, including
+// the bolt and pin holes. A course uses four copies of its side profile.
+function pattern(solid,side) {
+  if(side) solid=solid.decompose().find(s=>s.boundingBox().min[0]>cycloneX).rotate([-90,0,0])
+  const {min,max}=solid.boundingBox()
+  const paths=solid.slice((min[2]+max[2])/2).toPolygons().map(poly=>
+    'M'+poly.map(([x,y])=>`${(x-min[0]+1).toFixed(3)},${(max[1]-y+1).toFixed(3)}`).join('L')+'Z')
+  const [w,h]=[0,1].map(i=>(max[i]-min[i]+2).toFixed(3))
+  return strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><path fill="none" stroke="black" stroke-width="0.1" d="${paths.join('')}"/></svg>`)
 }
 
-for (const { solid, ...part } of [...parts, gauge].flatMap(tiles)) {
+for (const { solid, ...part } of [...parts, gauge]) {
   if (solid.status() !== 'NoError' || solid.volume() <= 0) throw Error(`Invalid solid: ${part.id}`)
   const { min, max } = solid.boundingBox()
   const size = min.map((v, i) => +(max[i] - v).toFixed(2))
+  if(part.fabricate && (size.some(n=>n>212) || solid.decompose().length!==1)) {
+    throw Error(`Redesign ${part.id}: printable pieces must be connected and fit with bed margin`)
+  }
+  const side=part.id.endsWith('-seals')
+  if(side || part.id.startsWith('seal-') || ['plate-seal','gasket','seal'].includes(part.id)){
+    part.pattern=`${part.id}.svg`
+    const bytes=pattern(solid,side)
+    archive[`gaskets/${part.pattern}`]=bytes
+    writeFileSync(`${output}/${part.pattern}`,bytes)
+  }
   const { vertProperties, triVerts } = solid.getMesh()
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new BufferAttribute(vertProperties, 3))
@@ -64,7 +57,7 @@ const json = JSON.stringify(manifest, null, 2)
 writeFileSync(`${output}/parts.json`, json)
 archive['parts.json'] = strToU8(json)
 const bom = ['ID,part,name,group,source,x_mm,y_mm,z_mm,filename', ...manifest.map(p =>
-  [p.number,p.id,`"${p.name}"`,p.group,p.fabricate ? 'print' : 'reference',...p.size,p.fabricate ? p.file : ''].join(','))].join('\n')
+  [p.number,p.id,`"${p.name}"`,p.group,p.fabricate ? 'print' : p.pattern ? 'sheet' : 'reference',...p.size,p.fabricate ? p.file : p.pattern || ''].join(','))].join('\n')
 archive['bom.csv'] = strToU8(bom)
 writeFileSync(`${output}/bom.csv`,bom)
 if (existsSync('validation.json')) {

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import parts from '../cad/assembly.js'
 import { cycloneX as X, deck, Y, Z, drumH, railZ, jets, jetAngle, jetPoint, injection,
-  arcCenter, arcPoint, turnR, turnStart, mountShift, barrelStations } from '../cad/layout.js'
+  arcCenter, arcPoint, turnR, turnStart, mountShift, barrelStations, panelClear } from '../cad/layout.js'
+import { courses, seamCenters } from '../cad/courses.js'
 import { M, Mesh, cyl, box, alongX } from '../cad/solid.js'
 import { leafPath, airPath } from '../src/flow.js'
 
@@ -134,28 +135,89 @@ test('motion centerlines clear the entire assembly; only air crosses media', () 
   }
 })
 
-test('open tangential inlet, closed far wall and continuous dust chute', () => {
-  for (const offset of [-31, 0, 31]) {
-    assert.equal(hits('scroll', [240, Y+offset, Z], [X, Y+offset, Z]).length, 0)
-    assert.equal(hits('scroll', [X, Y+offset, Z], [650, Y+offset, Z]).length, 2)
+test('101 mm swept probe clears exported 4 in discharge, both bends and tangential entry', () => {
+  const circle = Array.from({length:80},(_,i)=>[120+50.5*Math.cos(i*Math.PI/40),50.5*Math.sin(i*Math.PI/40)])
+  const bend = (a,x,z)=>M.revolve(circle,80,90).rotate([0,0,a]).rotate([90,0,0]).translate([x,Y,z])
+  const probes = [
+    alongX(cyl(-100,-40,50.5)).translate([0,Y,390]),bend(-90,-40,510),
+    cyl(510,1080,50.5).translate([80,Y,0]),bend(90,200,1080),
+    alongX(cyl(200,X,50.5)).translate([0,Y,1200]),
+  ]
+  for(const file of ['riser.bin','shield.bin','disconnect.bin','discharge.bin','scroll-3.stl','finder.stl']) {
+    const s=reimport(file)
+    for(const probe of probes) assert.ok(s.intersect(probe).volume()<0.01,file)
   }
-  for (const id of ['cone','plate','spout','disk','lid','finder','roof','filter-base']) {
-    assert.equal(hits(id, [X+49,0,200], [X+49,0,1490]).length, 0, id)
+  for(const x of [210,245]) {
+    const id=x===210?'riser':'scroll-3'
+    assert.equal(hits(id,[x,Y,Z],[x,Y,Z+50.6]).length,0)
+    assert.equal(hits(id,[x,Y,Z],[x,Y,Z+55]).length,2)
   }
-  assert.ok(get('spout').boundingBox().min[2] < get('inner-can').boundingBox().max[2])
+  for (const offset of [-50, 0, 50]) {
+    assert.equal(hits('scroll-3', [210, Y+offset, Z], [X, Y+offset, Z]).length, 0)
+    assert.equal(hits('scroll-4', [X, Y+offset, Z], [650, Y+offset, Z]).length, 2)
+  }
+})
+
+test('registered quarters: mating pilot, seam dowels, fastener clearance and seal templates', () => {
+  const prints=manifest.filter(p=>p.fabricate && p.group==='cyclone')
+  assert.equal(prints.length,15)
+  const bundle=unzipSync(model('leafire-cart.zip'))
+  for(const {pattern} of manifest.filter(p=>p.pattern)) {
+    const svg=model(pattern)
+    assert.deepEqual(Buffer.from(bundle[`gaskets/${pattern}`]),svg)
+    assert.match(svg.toString(),/mm" height="[\d.]+mm"/)
+    const loops=svg.toString().match(/M/g).length
+    if(pattern.endsWith('-seals.svg')) assert.equal(loops,6,pattern)
+    if(/^seal-\d/.test(pattern)) assert.equal(loops,10,pattern)
+  }
+  for(const c of courses) {
+    const {id,bottom,top,large,small}=c
+    const pieces=[1,2,3,4].map(q=>reimport(`${id}-${q}.stl`))
+    assert.equal(get(`${id}-locks`).decompose().length,20)
+    assert.equal(get(`${id}-seals`).decompose().length,4)
+    for(const [i,p] of pieces.entries()) {
+      const angle=i*Math.PI/2
+      const point=(r,t,z,a=angle)=>[X+r*Math.cos(a)-t*Math.sin(a),r*Math.sin(a)+t*Math.cos(a),z]
+      for(const {x,z} of seamCenters(c)) {
+        const a=point(x,-10,z),b=point(x,10,z)
+        assert.equal(p.rayCast(a,b).length,0)
+        assert.equal(pieces[(i+3)%4].rayCast(a,b).length,0)
+        assert.equal(get(`${id}-locks`).rayCast(point(x,-15,z),point(x,20,z)).length,2)
+        assert.equal(get(`${id}-seals`).rayCast(point(x-5,-2,z),point(x-5,2,z)).length,2)
+      }
+      for(const a of [angle+Math.PI/8,angle+3*Math.PI/8]){
+        for(const [r,z] of [[small,bottom],[large,top]]) {
+          assert.equal(p.rayCast(point(r+16,0,z-9,a),point(r+16,0,z+9,a)).length,0)
+        }
+      }
+      const axial=(r,z0,z1)=>p.rayCast(point(r,0,z0,angle+0.4),point(r,0,z1,angle+0.4))
+      assert.equal(axial(large+4,top+1,top+5).length,1)
+      assert.equal(axial(small+4,bottom-1,bottom+2.1).length,0)
+      assert.equal(axial(small+4,bottom-1,bottom+3).length,1)
+    }
+  }
+})
+
+test('dust chute clears lid stack and ends 50 mm inside the removable bin', () => {
+  for (const {id,solid} of parts.filter(p=>p.group==='cyclone'||['disk','lid','filter-base'].includes(p.id))) {
+    assert.ok(solid.intersect(cyl(200,1340,49.5).translate([X,0,0])).volume()<0.01,id)
+  }
+  assert.equal(get('inner-can').boundingBox().max[2]-get('spout-low').boundingBox().min[2],50)
   assert.equal(get('inner-can').boundingBox().min[2], 6)
   assert.equal(get('lid').boundingBox().max[2], drumH+12)
-  assert.equal(get('disk').boundingBox().max[2], get('plate').boundingBox().min[2])
+  assert.equal(get('disk').boundingBox().max[2], get('plate-seal').boundingBox().min[2])
   assert.ok(get('brute').boundingBox().max[0] < 744)
   assert.ok(get('brute').boundingBox().max[1] < deck[1]/2)
 })
 
 test('no direct bypass around media, finder or plenum; top open', () => {
-  for (let x = -158.7; x < 160; x += 2.3) {
+  for (let x = -263.7; x < 264; x += 2.3) {
     const blocked = ['media','frame','plenum'].some(id => hits(id,[X+x,0,1411],[X+x,0,1565]).length)
     assert.ok(blocked, `bypass at x=${x}`)
-    assert.equal(hits('filter-base',[X+x,0,1390],[X+x,0,1411]).length > 0, Math.abs(x) > 65)
+    assert.equal(hits('filter-base',[X+x,0,1296],[X+x,0,1316]).length > 0, Math.abs(x) > 65)
   }
-  assert.equal(hits('outlet',[X,0,1540],[X,0,1700]).length, 0)
-  assert.equal(get('finder').boundingBox().max[2], get('filter-base').boundingBox().max[2])
+  assert.equal(panelClear,480)
+  assert.equal(hits('outlet',[X+239,0,1500],[X+239,0,1700]).length, 0)
+  assert.equal(hits('outlet',[X+241,0,1500],[X+241,0,1700]).length, 2)
+  assert.equal(get('seal').boundingBox().max[2], get('filter-base').boundingBox().max[2])
 })
