@@ -1,4 +1,5 @@
 * { box-sizing: border-box }
+[hidden] {display:none!important}
 :root { color-scheme: dark; --ink: #f3f6f8; --muted: #a0acb5; --edge: #ffffff24; --lime: #c3f56a }
 body { margin: 0; color: var(--ink); font: 14px system-ui,sans-serif; background: #10161c }
 header, nav, strong, button, a, .row, #toolbar, #transport, .legend, #modes { display:flex; align-items:center; gap:9px }
@@ -24,6 +25,14 @@ p { margin:0; color:var(--muted) }
 aside { right:3vw; top:calc(4% + 49px); width:min(360px,94vw); background:#10171ef5; border:1px solid var(--edge); border-radius:12px; z-index:3; max-height:72%; overflow:auto; padding:14px }
 .row { justify-content:space-between; gap:6px; padding:7px 0 }
 #panel button { text-align:left; width:100% }
+#panel sub { display:block; font-size:12px; margin-top:4px; color:var(--muted) }
+#panel p { font-size:13px; margin:10px 0 }
+#panel a, #explode { color:var(--lime) }
+#panel label { text-transform:capitalize; cursor:pointer; border-bottom:1px solid var(--edge) }
+#panel input { width:18px; height:18px; accent-color:var(--lime) }
+#explode { top:calc(4% + 60px); left:50%; transform:translateX(-50%) }
+#hint { bottom:32px; left:3vw; font-size:12px; color:var(--muted); max-width:155px; line-height:1.7; pointer-events:none }
+@media(max-width:1200px) { #hint { display:none } }
 #loading,#modes,#transport,#caption { left:50%; transform:translateX(-50%) }
 #loading { top:50% }
 #tip { pointer-events:none; background:#0d141cfa; border:1px solid var(--edge); padding:10px 13px; border-radius:6px; letter-spacing:0; z-index:5 }
@@ -42,7 +51,8 @@ aside { right:3vw; top:calc(4% + 49px); width:min(360px,94vw); background:#10171
 @media(max-width:960px) {
   header { height:56px; gap:4vw }
   main { height:calc(100dvh - 56px) }
-  #modes { top:100px }
+  #modes { top:82px }
+  #explode { top:133px }
   #heading,#toolbar { top:14px }
   #heading p,.download span,#toolbar svg { display:none }
   #home svg { display:block }

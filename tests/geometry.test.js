@@ -5,6 +5,7 @@ import { unzipSync } from 'fflate'
 import parts from '../cad/assembly.js'
 import { cycloneX as X, deck, Y, Z, drumH, railZ, jets, jetAngle, jetPoint, injection, arcCenter, arcPoint, turnR } from '../cad/layout.js'
 import { M, Mesh, cyl, box, alongX } from '../cad/solid.js'
+import { leafPath, airPath } from '../src/flow.js'
 
 const get = id => parts.find(p => p.id === id).solid
 const hits = (id, a, b) => get(id).rayCast(a, b)
@@ -112,6 +113,22 @@ test('no nominal solid interference', () => {
     }
   }
   assert.deepEqual(collisions, [])
+})
+
+test('motion centerlines clear the entire assembly; only air crosses media', () => {
+  for (const path of [leafPath, airPath]) {
+    const samples = path.getSpacedPoints(480).map(p => p.toArray())
+    const crossed = new Set()
+    for (const { solid, id } of parts) {
+      const { min, max } = solid.boundingBox()
+      for (let i=1;i<samples.length;i++) {
+        const [a,b] = [samples[i-1], samples[i]]
+        if (a.some((n,k)=>Math.min(n,b[k])>max[k]||Math.max(n,b[k])<min[k])) continue
+        if (solid.rayCast(a,b).length) crossed.add(id)
+      }
+    }
+    assert.deepEqual([...crossed],path===leafPath ? [] : ['media'])
+  }
 })
 
 test('open tangential inlet, closed far wall and continuous dust chute', () => {

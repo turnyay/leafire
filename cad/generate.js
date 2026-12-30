@@ -56,13 +56,17 @@ for (const { solid, ...part } of [...parts, gauge].flatMap(tiles)) {
   const file = `${part.id}.${part.fabricate ? 'stl' : 'bin'}`
   writeFileSync(`${output}/${file}`, bytes)
   if (part.fabricate) archive[`stl/${file}`] = bytes
-  manifest.push({ ...part, size, file, triangles: triVerts.length / 3,
+  manifest.push({ ...part, number: String(manifest.length+1).padStart(3,'0'), size, file, triangles: triVerts.length / 3,
     sha256: createHash('sha256').update(bytes).digest('hex'),
     volumeCm3: +(solid.volume() / 1000).toFixed(2) })
 }
 const json = JSON.stringify(manifest, null, 2)
 writeFileSync(`${output}/parts.json`, json)
 archive['parts.json'] = strToU8(json)
+const bom = ['ID,part,name,group,source,x_mm,y_mm,z_mm,filename', ...manifest.map(p =>
+  [p.number,p.id,`"${p.name}"`,p.group,p.fabricate ? 'print' : 'reference',...p.size,p.fabricate ? p.file : ''].join(','))].join('\n')
+archive['bom.csv'] = strToU8(bom)
+writeFileSync(`${output}/bom.csv`,bom)
 if (existsSync('validation.json')) archive['validation.json'] = readFileSync('validation.json')
 for (const file of ['README.md', 'package.json', 'package-lock.json', ...readdirSync('cad').map(f => `cad/${f}`)]) {
   archive[file] = readFileSync(file)
