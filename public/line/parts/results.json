@@ -1,0 +1,359 @@
+{
+  "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+  "options": [
+    "--bed-shape",
+    "0x0,220x0,220x220,0x220",
+    "--center",
+    "110,110",
+    "--nozzle-diameter",
+    "0.6",
+    "--filament-diameter",
+    "1.75",
+    "--first-layer-height",
+    "0.28",
+    "--layer-height",
+    "0.28",
+    "--perimeters",
+    "4",
+    "--top-solid-layers",
+    "4",
+    "--bottom-solid-layers",
+    "4",
+    "--skirts",
+    "0",
+    "--brim-width",
+    "0",
+    "--no-support-material",
+    "--threads",
+    "2"
+  ],
+  "fill": "30% gyroid except 100% rectilinear piston",
+  "bench": [
+    {
+      "file": "nest-a.stl",
+      "sha256": "6b07a089f99dbe5f2036a27a9ac7237c720ca642a4b89e2e74b74633cb21b255",
+      "mm": [
+        140.0,
+        160.0,
+        16.8
+      ],
+      "triangles": 476,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 48.938,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 60,
+      "extrusion_moves": 44212,
+      "filament_mm": 18481.26,
+      "warnings": []
+    },
+    {
+      "file": "nest-b.stl",
+      "sha256": "cbf03349fe1d241a1d8c3c6dc76b6bfa46d07447e02ca88df3547f1e634f4210",
+      "mm": [
+        140.0,
+        160.0,
+        16.8
+      ],
+      "triangles": 476,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 48.938,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 60,
+      "extrusion_moves": 44330,
+      "filament_mm": 18481.12,
+      "warnings": []
+    }
+  ],
+  "assembly": [
+    {
+      "opening_mm": [
+        274,
+        116.0
+      ],
+      "rail_gap_mm": 6.0,
+      "rail_rail_carton_fastener_intersections_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "opening_mm": [
+        304,
+        116.0
+      ],
+      "rail_gap_mm": 36.0,
+      "rail_rail_carton_fastener_intersections_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "opening_mm": [
+        334,
+        116.0
+      ],
+      "rail_gap_mm": 66.0,
+      "rail_rail_carton_fastener_intersections_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "archive_sha256": "eb76a45b9cf5a75d653dcf056bb799c95941b1eed69cace16b16040626671127",
+  "comparison_only": [
+    {
+      "file": "hopper_gate.stl",
+      "sha256": "e541b3fb0bab0bec572d91be8faaacd297cb6a3808bcc4ce2032ce0d3040c2fd",
+      "mm": [
+        180.0,
+        130.0,
+        38.0
+      ],
+      "triangles": 354,
+      "components": 2,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 255.764,
+      "manifold": "NoError",
+      "mesh_pass": false,
+      "slice_pass": true,
+      "layers": 136,
+      "extrusion_moves": 449452,
+      "filament_mm": 57949.29,
+      "warnings": []
+    },
+    {
+      "file": "gate_blade.stl",
+      "sha256": "e8363b945324c080d77bea23493535e54f0ee2c4aed253ab83c7ff984ee71113",
+      "mm": [
+        120.0,
+        86.0,
+        3.2
+      ],
+      "triangles": 64,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 32.978,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 11,
+      "extrusion_moves": 22112,
+      "filament_mm": 11604.95,
+      "warnings": []
+    },
+    {
+      "file": "auger_section.stl",
+      "sha256": "52214da668cad0ff5f5b46bbe8e29fd311b3fd69d51d72ef013df5a6a0e84dfa",
+      "mm": [
+        35.18,
+        35.184,
+        150.0
+      ],
+      "triangles": 1808,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 30.198,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 536,
+      "extrusion_moves": 178707,
+      "filament_mm": 12458.96,
+      "warnings": [
+        "print warning: Detected print stability issues:"
+      ]
+    },
+    {
+      "file": "mix_paddle.stl",
+      "sha256": "751773c24681c377ab0adc39552bd3b06ad6934c24ca64dd552e9194118b9da0",
+      "mm": [
+        70.0,
+        70.0,
+        50.0
+      ],
+      "triangles": 452,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 36.642,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 179,
+      "extrusion_moves": 71418,
+      "filament_mm": 13599.56,
+      "warnings": [
+        "print warning: Detected print stability issues:"
+      ]
+    },
+    {
+      "file": "carton_nest_a.stl",
+      "sha256": "79a64809e7b5aec6d9bdd36c8616ef2b44f8c9232e3e16deebbfbb0b093a2946",
+      "mm": [
+        173.0,
+        156.0,
+        16.0
+      ],
+      "triangles": 288,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 191.696,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 57,
+      "extrusion_moves": 263661,
+      "filament_mm": 51576.21,
+      "warnings": []
+    },
+    {
+      "file": "carton_nest_b.stl",
+      "sha256": "632fe5a5ada1f2a4ae3432b5808db4e6f7c98fb5087c11bdb67494eb11c45dcd",
+      "mm": [
+        173.0,
+        156.0,
+        16.0
+      ],
+      "triangles": 284,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 191.696,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 57,
+      "extrusion_moves": 263863,
+      "filament_mm": 51573.14,
+      "warnings": []
+    },
+    {
+      "file": "nema17_plate.stl",
+      "sha256": "212019906613d60b124065397b4e22f4c176039a4328b6a7f8028421f07733b9",
+      "mm": [
+        64.0,
+        64.0,
+        6.0
+      ],
+      "triangles": 592,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 21.493,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 21,
+      "extrusion_moves": 53822,
+      "filament_mm": 6523.29,
+      "warnings": []
+    },
+    {
+      "file": "piston_cup.stl",
+      "sha256": "54a21e0798ed517ac8d227c7fd724b5ce36484182fd5721e015f6dccead36ecd",
+      "mm": [
+        33.0,
+        33.0,
+        28.0
+      ],
+      "triangles": 1324,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 16.325,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 100,
+      "extrusion_moves": 55190,
+      "filament_mm": 6996.43,
+      "warnings": [
+        "print warning: Detected print stability issues:"
+      ]
+    },
+    {
+      "file": "heater_jacket_a.stl",
+      "sha256": "4f94dd4687ce1af15560273630ae12e313476ba1e41ff8c893ce1d8b65bfa89f",
+      "mm": [
+        52.0,
+        28.0,
+        70.0
+      ],
+      "triangles": 580,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 26.544,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 250,
+      "extrusion_moves": 70960,
+      "filament_mm": 10897.6,
+      "warnings": [
+        "print warning: Detected print stability issues:"
+      ]
+    },
+    {
+      "file": "heater_jacket_b.stl",
+      "sha256": "4e384b669c3035729bb51384a1b240286696a4a95ab8c85bcca927c832d0986b",
+      "mm": [
+        52.0,
+        28.0,
+        70.0
+      ],
+      "triangles": 452,
+      "components": 1,
+      "watertight": true,
+      "winding": true,
+      "degenerates": 0,
+      "duplicate_faces": 0,
+      "volume_cm3": 34.576,
+      "manifold": "NoError",
+      "mesh_pass": true,
+      "slice_pass": true,
+      "layers": 250,
+      "extrusion_moves": 101248,
+      "filament_mm": 12842.79,
+      "warnings": []
+    }
+  ],
+  "retired_overlap_mm3": 4951.68
+}
